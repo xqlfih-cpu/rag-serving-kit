@@ -1,0 +1,1969 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Liang · 独立 AI 应用工程定制</title>
+<meta name="description" content="确定性工程交付可落地的 AI 工具：私有知识库 RAG、轻量识图审核工作台与自动化情报管道。带 50 题实测数据与完整源码。">
+<style>
+/* ============================================================
+   AuthKit Editorial Flagship Theme（纯白建筑导轨 + 柔光叠卡 + 深黑实测带）
+   全语义 oklch 变量 · 零外部 CDN 依赖 · 双击离线即开 · 双端零溢出
+   ============================================================ */
+:root {
+  --bg: oklch(1 0 0);
+  --surface: oklch(1 0 0);
+  --surface-subtle: oklch(0.982 0.004 265);
+  --surface-frosted: oklch(0.958 0.009 270 / 0.72);
+  --footer-bg: oklch(0.968 0.012 272);
+
+  --ink: oklch(0.145 0.012 265);
+  --ink-secondary: oklch(0.36 0.016 264);
+  --ink-muted: oklch(0.49 0.016 262);
+  --ink-subtle: oklch(0.60 0.014 262);
+
+  --rail: oklch(0.922 0.005 265);
+  --border: oklch(0.895 0.008 265);
+  --border-strong: oklch(0.815 0.012 265);
+
+  --accent: oklch(0.568 0.198 272);
+  --accent-hover: oklch(0.515 0.208 272);
+  --accent-soft: oklch(0.962 0.024 274);
+  --accent-border: oklch(0.855 0.068 273);
+  --accent-ink: oklch(0.465 0.190 272);
+  --accent-peach: oklch(0.935 0.048 52);
+  --accent-lavender: oklch(0.915 0.055 276);
+
+  --success: oklch(0.60 0.165 156);
+  --success-soft: oklch(0.968 0.025 156);
+  --success-border: oklch(0.875 0.065 156);
+  --success-ink: oklch(0.41 0.125 156);
+
+  --warning: oklch(0.72 0.165 72);
+  --warning-soft: oklch(0.975 0.030 82);
+  --warning-border: oklch(0.885 0.075 78);
+  --warning-ink: oklch(0.46 0.135 58);
+
+  --dark-bg: oklch(0.142 0.007 265);
+  --dark-surface: oklch(0.185 0.009 265);
+  --dark-rail: oklch(0.245 0.009 265);
+  --dark-ink: oklch(0.975 0.004 265);
+  --dark-muted: oklch(0.67 0.014 262);
+
+  --shadow-card: 0 1px 2px oklch(0.15 0.015 265 / 0.05), 0 8px 24px oklch(0.15 0.018 265 / 0.06);
+  --shadow-hero-front: 0 2px 6px oklch(0.15 0.02 265 / 0.06), 0 20px 50px oklch(0.22 0.04 272 / 0.14);
+  --shadow-pill: 0 8px 24px oklch(0.568 0.198 272 / 0.34), 0 2px 6px oklch(0.568 0.198 272 / 0.22);
+  --shadow-bezel: inset 0 1px 0 oklch(1 0 0 / 0.9), 0 18px 46px oklch(0.18 0.025 268 / 0.08);
+  --backdrop: oklch(0.12 0.015 265 / 0.48);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  font-size: 15px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button, input, textarea, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+.tabular { font-variant-numeric: tabular-nums; }
+.mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+
+/* ── 贯穿全页的建筑导轨容器 ───────────────────────────────── */
+.rail-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  border-left: 1px solid var(--rail);
+  border-right: 1px solid var(--rail);
+  position: relative;
+}
+.band {
+  border-bottom: 1px solid var(--rail);
+  position: relative;
+}
+
+/* ── 顶栏（纯白通透 + 胶囊按钮） ──────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  height: 64px;
+  background-color: oklch(1 0 0 / 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--rail);
+}
+.topbar-inner {
+  max-width: 1080px;
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.brand-hex {
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  background-color: var(--accent);
+  color: oklch(1 0 0);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 10px oklch(0.568 0.198 272 / 0.30);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  white-space: nowrap;
+}
+.nav a {
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  transition: color 0.15s ease;
+}
+.nav a:hover { color: var(--ink); }
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+/* ── 按钮体系（AuthKit 胶囊主按钮 + 细框胶囊次按钮） ────────── */
+.btn-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 44px;
+  padding: 0 24px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+}
+.btn-pill:active { transform: translateY(1px); }
+.btn-pill:focus-visible, input:focus-visible, textarea:focus-visible, select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.btn-accent {
+  background-color: var(--accent);
+  color: oklch(1 0 0);
+  box-shadow: var(--shadow-pill);
+}
+.btn-accent:hover {
+  background-color: var(--accent-hover);
+  box-shadow: 0 12px 30px oklch(0.568 0.198 272 / 0.42), 0 2px 8px oklch(0.568 0.198 272 / 0.25);
+}
+.btn-dark {
+  background-color: var(--ink);
+  color: oklch(1 0 0);
+}
+.btn-dark:hover { opacity: 0.9; }
+.btn-outline-pill {
+  height: 36px;
+  padding: 0 18px;
+  background-color: var(--surface);
+  border-color: var(--border);
+  color: var(--accent-ink);
+  font-size: 13px;
+  font-weight: 500;
+}
+.btn-outline-pill:hover {
+  border-color: var(--accent-border);
+  background-color: var(--accent-soft);
+}
+.btn-outline-neutral {
+  background-color: var(--surface);
+  border-color: var(--border-strong);
+  color: var(--ink);
+}
+.btn-outline-neutral:hover { background-color: var(--surface-subtle); }
+.link-inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--ink);
+  padding: 8px 6px;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+.link-inline:hover { color: var(--accent-ink); }
+
+/* ── 首屏 Hero（居中大标题 + 柔光地平线 + 三张错落叠卡） ─────── */
+.hero-section {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid var(--rail);
+  background:
+    radial-gradient(62% 52% at 22% 86%, var(--accent-lavender), transparent 72%),
+    radial-gradient(58% 50% at 78% 88%, var(--accent-peach), transparent 72%),
+    var(--bg);
+}
+.hero-scanlines {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 220px;
+  pointer-events: none;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    oklch(0.568 0.198 272 / 0.085) 0px,
+    oklch(0.568 0.198 272 / 0.085) 2px,
+    transparent 2px,
+    transparent 8px
+  );
+  mask-image: linear-gradient(to bottom, transparent 0%, oklch(0 0 0 / 0.9) 100%);
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, oklch(0 0 0 / 0.9) 100%);
+}
+.hero-inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 76px 28px 0;
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.hero-eyebrow {
+  display: inline-block;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--accent);
+  letter-spacing: -0.01em;
+  margin-bottom: 14px;
+}
+.hero-h1 {
+  margin: 0 auto;
+  max-width: 760px;
+  font-size: clamp(34px, 5.2vw, 56px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.12;
+  color: var(--ink);
+}
+.hero-sub {
+  margin: 20px auto 0;
+  max-width: 580px;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+.hero-cta-row {
+  margin-top: 32px;
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+/* 三张错落叠放的真实产品微缩 UI 卡 */
+.hero-cluster {
+  margin: 56px auto 0;
+  max-width: 960px;
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 0;
+  min-height: 316px;
+}
+.mock-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 18px 18px 0 0;
+  text-align: left;
+  overflow: hidden;
+}
+.mock-side {
+  width: 280px;
+  padding: 20px;
+  box-shadow: var(--shadow-card);
+  opacity: 0.94;
+  position: relative;
+  z-index: 1;
+}
+.mock-left {
+  margin-right: -32px;
+  transform: rotate(-2.5deg) translateY(18px);
+}
+.mock-right {
+  margin-left: -32px;
+  transform: rotate(2.5deg) translateY(18px);
+}
+.mock-center {
+  width: 440px;
+  padding: 24px 26px 28px;
+  box-shadow: var(--shadow-hero-front);
+  position: relative;
+  z-index: 3;
+  border-color: oklch(0.88 0.015 272);
+}
+.mock-badge-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+.mock-center-title {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  margin-bottom: 14px;
+}
+.mock-query-box {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  margin-bottom: 12px;
+}
+.mock-answer-preview {
+  background-color: var(--surface);
+  border: 1px solid var(--accent-border);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--ink);
+}
+.mock-cite-pill {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11px;
+}
+.mock-mini-kicker {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-subtle);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+.mock-mini-title {
+  font-size: 14px;
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+.mock-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--rail);
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+.dot { display: inline-block; width: 7px; height: 7px; border-radius: 999px; flex-shrink: 0; }
+.dot-green { background-color: var(--success); }
+.dot-amber { background-color: var(--warning); }
+.dot-accent { background-color: var(--accent); }
+
+/* ── 通用编辑风章节标题 ──────────────────────────────────── */
+.editorial-block {
+  padding: 72px 48px;
+}
+.editorial-head {
+  max-width: 640px;
+  margin: 0 auto 44px;
+  text-align: center;
+}
+.editorial-head.left {
+  margin: 0 0 36px;
+  text-align: left;
+}
+.eyebrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 10px;
+  letter-spacing: -0.01em;
+}
+.h2 {
+  margin: 0;
+  font-size: clamp(26px, 3.6vw, 38px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.18;
+}
+.lead {
+  margin: 14px 0 0;
+  font-size: 16px;
+  color: var(--ink-muted);
+  line-height: 1.65;
+}
+
+/* ── Band 2：3 列建筑细线能力矩阵 + CLI 终端验证条 ──────────── */
+.feature-cols {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--rail);
+  border-bottom: 1px solid var(--rail);
+}
+.feature-col {
+  padding: 36px 28px;
+  border-right: 1px solid var(--rail);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.feature-col:last-child { border-right: none; }
+.feature-idx {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.feature-title {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+.feature-desc {
+  margin: 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+}
+.check-list {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 13.5px;
+  color: var(--ink-secondary);
+}
+.check-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+}
+.check-list svg {
+  width: 15px;
+  height: 15px;
+  margin-top: 4px;
+  flex-shrink: 0;
+  color: var(--accent);
+}
+.feature-foot {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--rail);
+  font-size: 12.5px;
+  color: var(--ink-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+.feature-foot strong { color: var(--ink); font-weight: 600; }
+
+/* AuthKit 风格深黑 CLI 终端证据条 */
+.cli-strip {
+  padding: 40px 48px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr);
+  gap: 32px;
+  align-items: center;
+}
+.cli-terminal {
+  background-color: var(--dark-bg);
+  color: var(--dark-ink);
+  border-radius: 14px;
+  border: 1px solid var(--dark-rail);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  min-width: 0;
+}
+.cli-bar {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--dark-rail);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--dark-muted);
+}
+.cli-body {
+  padding: 16px 18px;
+  font-size: 12.5px;
+  line-height: 1.7;
+  overflow-x: auto;
+}
+.cli-ok { color: oklch(0.75 0.16 156); }
+.cli-accent { color: oklch(0.76 0.14 274); }
+.cli-copy {
+  background: transparent;
+  border: 1px solid var(--dark-rail);
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 11px;
+  color: var(--dark-ink);
+  white-space: nowrap;
+}
+.cli-copy:hover { border-color: var(--accent); }
+
+/* ── Band 3：双层磨砂外框 + 悬浮控制条交互沙箱（AuthKit Customizer 风格） ── */
+.stage-layout {
+  display: grid;
+  grid-template-columns: 224px minmax(0, 1fr);
+  gap: 20px;
+  align-items: start;
+}
+.floating-rail {
+  background-color: var(--surface-frosted);
+  border: 1px solid var(--rail);
+  border-radius: 20px;
+  padding: 10px;
+  box-shadow: var(--shadow-bezel);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.rail-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.rail-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-subtle);
+  padding: 4px 8px 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.stage-opt {
+  text-align: left;
+  padding: 8px 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--ink-secondary);
+  line-height: 1.4;
+  transition: background-color 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+.stage-opt:hover { background-color: var(--surface-subtle); color: var(--ink); }
+.stage-opt.active {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-border);
+  color: var(--accent-ink);
+  font-weight: 600;
+}
+.mode-pills {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
+.mode-pill {
+  padding: 7px 4px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  background: transparent;
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--ink-muted);
+  white-space: nowrap;
+  text-align: center;
+}
+.mode-pill:hover { background-color: var(--surface-subtle); color: var(--ink); }
+.mode-pill.active {
+  background-color: var(--ink);
+  color: oklch(1 0 0);
+}
+
+/* 双层磨砂展品外框 */
+.stage-bezel {
+  background-color: var(--surface-frosted);
+  border: 1px solid var(--rail);
+  border-radius: 24px;
+  padding: 12px;
+  box-shadow: var(--shadow-bezel);
+  min-width: 0;
+}
+.stage-canvas {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  min-width: 0;
+}
+.stage-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--rail);
+}
+.stage-q {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  min-width: 0;
+}
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.status-ok { background-color: var(--success-soft); border: 1px solid var(--success-border); color: var(--success-ink); }
+.status-warn { background-color: var(--warning-soft); border: 1px solid var(--warning-border); color: var(--warning-ink); }
+.stage-answer {
+  font-size: 14px;
+  line-height: 1.75;
+  color: var(--ink-secondary);
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--rail);
+}
+.stage-answer.refused {
+  background-color: var(--warning-soft);
+  border-color: var(--warning-border);
+  color: var(--warning-ink);
+}
+.cite-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.cite-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 7px;
+  background-color: var(--accent-soft);
+  border: 1px solid var(--accent-border);
+  color: var(--accent-ink);
+  font-size: 11.5px;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+.hits-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding-top: 4px;
+}
+.hit-card {
+  padding: 12px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--rail);
+  background-color: var(--surface);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.hit-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+  min-width: 0;
+}
+.hit-name {
+  font-weight: 600;
+  color: var(--ink);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  min-width: 0;
+}
+.hit-score { color: var(--accent-ink); font-weight: 600; flex-shrink: 0; }
+.hit-track {
+  height: 4px;
+  border-radius: 999px;
+  background-color: var(--rail);
+  overflow: hidden;
+}
+.hit-fill {
+  height: 100%;
+  background-color: var(--accent);
+  border-radius: 999px;
+  transition: width 0.25s ease;
+}
+.hit-snip { font-size: 12.5px; color: var(--ink-muted); line-height: 1.5; }
+.tbl-pill {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background-color: var(--accent-soft);
+  color: var(--accent-ink);
+  font-size: 11px;
+  font-weight: 500;
+}
+
+/* ── Band 4：全宽纯黑反差实测带（AuthKit 99.99% Reliability 风格） ── */
+.dark-band {
+  background-color: var(--dark-bg);
+  color: var(--dark-ink);
+  border-bottom: 1px solid var(--dark-rail);
+}
+.dark-rail {
+  max-width: 1080px;
+  margin: 0 auto;
+  border-left: 1px solid var(--dark-rail);
+  border-right: 1px solid var(--dark-rail);
+  padding: 80px 48px;
+}
+.dark-eyebrow {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--dark-muted);
+  margin-bottom: 12px;
+}
+.dark-h2 {
+  margin: 0;
+  max-width: 620px;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 700;
+  letter-spacing: -0.035em;
+  line-height: 1.16;
+  color: var(--dark-ink);
+}
+.uptime-hero {
+  margin-top: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 36px;
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--dark-rail);
+}
+.spectrum-bars {
+  flex: 1;
+  min-width: 0;
+  height: 84px;
+  display: flex;
+  align-items: stretch;
+  gap: 5px;
+}
+.s-bar {
+  flex: 1;
+  border-radius: 2px;
+  background-color: var(--bar-color);
+}
+.big-metric {
+  flex-shrink: 0;
+  text-align: right;
+}
+.big-num {
+  font-size: clamp(44px, 5vw, 62px);
+  font-weight: 300;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  color: var(--dark-ink);
+}
+.big-caption {
+  margin-top: 8px;
+  font-size: 13px;
+  color: var(--dark-muted);
+}
+
+.dark-table-wrap {
+  margin-top: 32px;
+  overflow-x: auto;
+  border: 1px solid var(--dark-rail);
+  border-radius: 14px;
+  background-color: var(--dark-surface);
+}
+.dark-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+}
+.dark-table th {
+  text-align: left;
+  padding: 13px 16px;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--dark-muted);
+  border-bottom: 1px solid var(--dark-rail);
+  white-space: nowrap;
+}
+.dark-table td {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--dark-rail);
+  color: oklch(0.88 0.008 262);
+  white-space: nowrap;
+}
+.dark-table tr:last-child td { border-bottom: none; }
+.dark-table tr.best-row td {
+  background-color: oklch(0.568 0.198 272 / 0.14);
+  color: var(--dark-ink);
+  font-weight: 600;
+}
+
+/* ── Band 5：细点阵顶纹报价卡（AuthKit Pricing 风格） ────────── */
+.pricing-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+.price-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: var(--shadow-card);
+  transition: border-color 0.15s ease;
+}
+.price-card:hover { border-color: var(--border-strong); }
+.price-card.featured {
+  border-color: var(--accent-border);
+  box-shadow: 0 2px 6px oklch(0.568 0.198 272 / 0.08), 0 18px 42px oklch(0.568 0.198 272 / 0.12);
+}
+.price-texture {
+  height: 54px;
+  border-bottom: 1px solid var(--rail);
+  background-color: var(--surface-subtle);
+  background-image:
+    linear-gradient(to right, oklch(0.568 0.198 272 / 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.568 0.198 272 / 0.06) 1px, transparent 1px);
+  background-size: 14px 14px;
+  padding: 0 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.price-card.featured .price-texture {
+  background-color: var(--accent-soft);
+  background-image:
+    linear-gradient(to right, oklch(0.568 0.198 272 / 0.12) 1px, transparent 1px),
+    linear-gradient(to bottom, oklch(0.568 0.198 272 / 0.12) 1px, transparent 1px);
+}
+.price-tier { font-size: 13px; font-weight: 600; color: var(--ink); }
+.price-tag {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+.price-card.featured .price-tag { color: var(--accent-ink); }
+.price-body {
+  padding: 24px 22px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  flex: 1;
+}
+.price-num {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+.price-meta { font-size: 13px; color: var(--ink-muted); margin-top: 4px; }
+.price-note {
+  font-size: 12px;
+  color: var(--ink-muted);
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--rail);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-top: auto;
+}
+.price-body .btn-pill { width: 100%; height: 40px; }
+
+/* ── 交付步骤细线栏 & FAQ ────────────────────────────────── */
+.steps-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border-top: 1px solid var(--rail);
+}
+.step-cell {
+  padding: 28px 24px;
+  border-right: 1px solid var(--rail);
+}
+.step-cell:last-child { border-right: none; }
+.step-k { font-size: 12px; font-weight: 600; color: var(--accent); margin-bottom: 8px; }
+.step-t { font-size: 15px; font-weight: 600; margin: 0 0 6px; }
+.step-d { font-size: 13.5px; color: var(--ink-muted); margin: 0; line-height: 1.6; }
+
+.faq-wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  border-top: 1px solid var(--rail);
+}
+.faq-item {
+  border-bottom: 1px solid var(--rail);
+  padding: 18px 4px;
+}
+.faq-item summary {
+  list-style: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item p {
+  margin: 12px 0 0;
+  font-size: 14px;
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
+/* ── 柔薰衣草底色 Footer ─────────────────────────────────── */
+.footer-band {
+  background-color: var(--footer-bg);
+}
+.footer-cta {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 72px 28px;
+  text-align: center;
+  border-left: 1px solid var(--rail);
+  border-right: 1px solid var(--rail);
+}
+.footer-meta {
+  max-width: 1080px;
+  margin: 0 auto;
+  padding: 20px 28px;
+  border-top: 1px solid var(--rail);
+  border-left: 1px solid var(--rail);
+  border-right: 1px solid var(--rail);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12.5px;
+  color: var(--ink-muted);
+}
+
+/* ── 需求边界单弹窗（AuthKit 磨砂外框质感） ─────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background-color: var(--backdrop);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+}
+.modal-backdrop.open { display: flex; }
+.modal-bezel {
+  width: 100%;
+  max-width: 560px;
+  max-height: 92vh;
+  background-color: var(--surface-frosted);
+  border: 1px solid oklch(1 0 0 / 0.6);
+  border-radius: 24px;
+  padding: 10px;
+  box-shadow: 0 24px 64px oklch(0.12 0.02 265 / 0.28);
+  display: flex;
+}
+.modal {
+  width: 100%;
+  max-height: calc(92vh - 20px);
+  overflow-y: auto;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.modal-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.modal-title { margin: 0; font-size: 17px; font-weight: 600; letter-spacing: -0.015em; }
+.icon-close {
+  width: 32px;
+  height: 32px;
+  border-radius: 999px;
+  border: 1px solid var(--rail);
+  background: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink-muted);
+}
+.icon-close:hover { background: var(--surface-subtle); color: var(--ink); }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 12.5px; font-weight: 600; color: var(--ink-secondary); }
+.input-ctrl {
+  width: 100%;
+  min-height: 38px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  font-size: 13.5px;
+}
+textarea.input-ctrl { min-height: 82px; resize: vertical; }
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.brief-box {
+  background-color: var(--surface-subtle);
+  border: 1px solid var(--rail);
+  border-radius: 10px;
+  padding: 12px;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  color: var(--ink-secondary);
+}
+.contact-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--ink-muted);
+}
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(14px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 70;
+  background-color: var(--ink);
+  color: oklch(1 0 0);
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  transition: opacity 0.18s ease, transform 0.18s ease;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* ── 响应式适配（保证 390px 手机端零横向溢出） ─────────────── */
+@media (max-width: 960px) {
+  .feature-cols, .pricing-grid { grid-template-columns: 1fr; }
+  .feature-col { border-right: none; border-bottom: 1px solid var(--rail); }
+  .feature-col:last-child { border-bottom: none; }
+  .cli-strip, .stage-layout { grid-template-columns: 1fr; }
+  .steps-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .step-cell { border-bottom: 1px solid var(--rail); }
+  .uptime-hero { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .spectrum-bars { flex: none; width: 100%; height: 52px; gap: 3px; }
+  .big-metric { text-align: left; }
+  .mock-side { display: none; }
+}
+@media (max-width: 640px) {
+  .spectrum-bars { height: 44px; gap: 2px; }
+  .spectrum-bars .s-bar:nth-child(even) { display: none; }
+  .topbar-inner { padding: 0 16px; }
+  .nav { display: none; }
+  .rail-wrap, .dark-rail, .footer-cta, .footer-meta { border-left: none; border-right: none; }
+  .hero-inner { padding: 48px 18px 0; }
+  .hero-sub { font-size: 15px; }
+  .hero-cluster { margin-top: 36px; min-height: auto; }
+  .mock-center { width: 100%; padding: 20px 18px 22px; }
+  .editorial-block { padding: 48px 18px; }
+  .feature-col { padding: 24px 18px; }
+  .cli-strip { padding: 32px 18px; gap: 20px; }
+  .dark-rail { padding: 52px 18px; }
+  .stage-canvas { padding: 16px; }
+  .stage-top { flex-direction: column; align-items: flex-start; }
+  .steps-grid { grid-template-columns: 1fr; }
+  .step-cell { border-right: none; padding: 20px 18px; }
+  .footer-cta { padding: 52px 18px; }
+  .footer-meta { padding: 18px; }
+  .two-col { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+  <!-- 顶栏 -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-hex" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 22 8.5 22 15.5 12 22 2 15.5 2 8.5 12 2"/><line x1="12" y1="22" x2="12" y2="15.5"/><polyline points="22 8.5 12 15.5 2 8.5"/></svg>
+        </span>
+        <span>Liang · AI Studio</span>
+      </a>
+      <nav class="nav" aria-label="主导航">
+        <a href="#capabilities">已跑通底座</a>
+        <a href="#sandbox">现场试跑</a>
+        <a href="#benchmark">实测数据</a>
+        <a href="#pricing">透明报价</a>
+      </nav>
+      <div class="topbar-right">
+        <button type="button" class="btn-pill btn-outline-pill" data-open-modal="主力包：轻量 AI 审核 / 工作台（¥2,500–¥6,000）">生成需求单</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Band 1：居中大字号 Hero + 柔光地平线 + 三张错落产品叠卡 -->
+  <section id="top" class="hero-section">
+    <div class="hero-scanlines" aria-hidden="true"></div>
+    <div class="hero-inner">
+      <div class="hero-eyebrow">RAG · Agent · Automation</div>
+      <h1 class="hero-h1">确定性工程，<br>交付可落地的 AI 工具。</h1>
+      <p class="hero-sub">
+        面向小微团队与业务负责人的私有知识库 RAG、轻量识图审核顾问与自动化情报管道。零重框架黑盒，附 50 题评测报告与完整源码，最快 2 天上线。
+      </p>
+      <div class="hero-cta-row">
+        <button type="button" class="btn-pill btn-accent" data-open-modal="主力包：轻量 AI 审核 / 工作台（¥2,500–¥6,000）">获取 10 分钟估价方案</button>
+        <a href="#sandbox" class="link-inline">现场试跑 RAG 演示 <span aria-hidden="true">›</span></a>
+      </div>
+
+      <!-- 三张错落真实产品界面叠卡 -->
+      <div class="hero-cluster">
+        <!-- 左后卡：移动端识图风控 -->
+        <div class="mock-card mock-side mock-left" aria-hidden="true">
+          <div class="mock-mini-kicker">Mobile OCR · 46 Tests</div>
+          <div class="mock-mini-title">识图风控对话顾问</div>
+          <div class="mock-row">
+            <span>离线 OCR 提取</span>
+            <span class="mono" style="color:var(--success-ink);font-weight:600;">1.2s</span>
+          </div>
+          <div class="mock-row">
+            <span>规则引擎命中</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;color:var(--warning-ink);font-weight:600;"><span class="dot dot-amber"></span>2 项高危</span>
+          </div>
+          <div class="mock-row" style="margin-bottom:0;">
+            <span>手机微信流排版</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;color:var(--success-ink);"><span class="dot dot-green"></span>已适配</span>
+          </div>
+        </div>
+
+        <!-- 正中主卡：RAG 溯源与防幻觉 -->
+        <div class="mock-card mock-center">
+          <div class="mock-badge-icon" aria-hidden="true">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          </div>
+          <div class="mock-center-title">私有知识库 RAG · 溯源引擎</div>
+          <div class="mock-query-box">问：签 2 年固定期限合同，试用期最长不能超过几个月？</div>
+          <div class="mock-answer-preview">
+            <strong>不得超过 2 个月。</strong>属于「1 年以上不满 3 年」档位；若约定 3 个月试用期属违法约定，且工资不得低于约定工资的 80%。
+            <div>
+              <span class="mock-cite-pill mono">[01_劳动合同订立与试用期.md#试用期上限表]</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右后卡：双端协同工作台 -->
+        <div class="mock-card mock-side mock-right" aria-hidden="true">
+          <div class="mock-mini-kicker">PWA · A2UI · 51 Tests</div>
+          <div class="mock-mini-title">双端协同与情报管道</div>
+          <div class="mock-row">
+            <span>双通道定时抓取</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;color:var(--accent-ink);"><span class="dot dot-accent"></span>自动推送</span>
+          </div>
+          <div class="mock-row">
+            <span>单次调研预算熔断</span>
+            <span class="mono" style="font-weight:600;">≤ ¥0.30</span>
+          </div>
+          <div class="mock-row" style="margin-bottom:0;">
+            <span>关键变更人工审批</span>
+            <span style="display:inline-flex;align-items:center;gap:5px;color:var(--success-ink);"><span class="dot dot-green"></span>已拦截</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 2：建筑细线 3 列已跑通能力底座 + 开发者终端证据条 -->
+  <section id="capabilities" class="band">
+    <div class="rail-wrap">
+      <div class="editorial-block" style="padding-bottom: 44px;">
+        <div class="editorial-head" style="margin-bottom: 0;">
+          <div class="eyebrow">Shipped Architecture</div>
+          <h2 class="h2">三套已跑通的实战底座，直接复用。</h2>
+          <p class="lead">不从空白 Demo 从零摸索。每套底座均已完成自动化单测与脱敏验证，你的需求可直接在其上快速定制，周期缩短一半。</p>
+        </div>
+      </div>
+
+      <div class="feature-cols">
+        <article class="feature-col">
+          <div class="feature-idx mono">01 / RAG ENGINE</div>
+          <h3 class="feature-title">企业私有知识库问答引擎</h3>
+          <p class="feature-desc">专治传统套壳知识库「表格切碎、找不到出处、张口胡编」三大顽疾。</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>标题树解析 + Markdown 表格原子不拆分</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>BM25 词法 + 向量 RRF 融合 + Rerank 精排</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>低分先拒答再调模型，强制白名单引文核验</span></li>
+          </ul>
+          <div class="feature-foot">
+            <span>50 题公开消融</span>
+            <strong class="tabular">MRR 0.976</strong>
+          </div>
+        </article>
+
+        <article class="feature-col">
+          <div class="feature-idx mono">02 / OCR &amp; AUDIT</div>
+          <h3 class="feature-title">移动端识图风控与对话工具</h3>
+          <p class="feature-desc">发一张合同、招聘或报价截图，3 秒完成离线识图、规则核查与大白话解读。</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>离线 OCR 提取 + 确定性规则引擎先行兜底</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>微信式手机沉浸对话流，支持一键修正原文重算</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>极易复用到合同审查、票据核验、合规体检</span></li>
+          </ul>
+          <div class="feature-foot">
+            <span>自动化单测回归</span>
+            <strong class="tabular">46 / 46 绿标</strong>
+          </div>
+        </article>
+
+        <article class="feature-col">
+          <div class="feature-idx mono">03 / WORKBENCH &amp; PIPELINE</div>
+          <h3 class="feature-title">双端工作台与自动化情报管道</h3>
+          <p class="feature-desc">定时抓取公开资讯与社媒动态、AI 结构化摘要推送，关键操作走人工审批。</p>
+          <ul class="check-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>桌面 + 手机 PWA 双端适配，白名单安全交互卡</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>公开搜索 + 社媒双通道抓取，自动发飞书/邮件</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>内置单次预算硬熔断，杜绝 API 失控扣费</span></li>
+          </ul>
+          <div class="feature-foot">
+            <span>服务端自动化单测</span>
+            <strong class="tabular">51 / 51 绿标</strong>
+          </div>
+        </article>
+      </div>
+
+      <!-- 开发者 CLI 终端实证条 -->
+      <div class="cli-strip">
+        <div>
+          <div class="eyebrow">Zero Bloat · Clean Python</div>
+          <h3 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.025em;line-height:1.25;">不绑臃肿黑盒框架，<br>交接给任何工程师都能接手。</h3>
+          <p style="margin:10px 0 0;font-size:14px;color:var(--ink-muted);">每个交付项目自带单测与离线可复现评测脚本，两条命令即可验证全部核心链路。</p>
+        </div>
+        <div class="cli-terminal">
+          <div class="cli-bar">
+            <span class="mono">rag-serving-kit — pytest &amp; eval</span>
+            <button type="button" id="btn-copy-cli" class="cli-copy">复制命令</button>
+          </div>
+          <div class="cli-body mono">
+            <div><span class="cli-accent">$</span> pytest tests/ -v</div>
+            <div class="cli-ok">◇ 6 passed in 0.49s (table_atomic, sqlite_roundtrip, refusal_gate, citation_verify)</div>
+            <div style="margin-top:8px;"><span class="cli-accent">$</span> python 01_rag_engine/eval/run_eval.py --offline</div>
+            <div class="cli-ok">◇ hybrid_rerank: Recall@5 100.0% (42/42) · MRR@5 0.976 · Refusal 100.0% (8/8)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 3：双层磨砂展品舞台（AuthKit Customizer 灵感交互沙箱） -->
+  <section id="sandbox" class="band">
+    <div class="rail-wrap">
+      <div class="editorial-block">
+        <div class="editorial-head">
+          <div class="eyebrow">Interactive Preview</div>
+          <h2 class="h2">不必听口头承诺，直接点开试跑。</h2>
+          <p class="lead">左侧任选测试题与检索策略，实时对比「纯向量」与「混合 + 精排」在表格召回、原文溯源和库外防幻觉拒答上的差异。</p>
+        </div>
+
+        <div class="stage-layout">
+          <!-- 悬浮控制条 -->
+          <div class="floating-rail">
+            <div class="rail-card">
+              <div class="rail-label">1. 切换检索模式</div>
+              <div class="mode-pills" id="mode-group">
+                <button type="button" class="mode-pill" data-mode="vector">纯向量</button>
+                <button type="button" class="mode-pill" data-mode="hybrid">混合</button>
+                <button type="button" class="mode-pill active" data-mode="hybrid_rerank">混合精排</button>
+              </div>
+            </div>
+            <div class="rail-card">
+              <div class="rail-label">2. 选择实测题目</div>
+              <div id="preset-list" style="display:flex;flex-direction:column;gap:4px;"></div>
+            </div>
+          </div>
+
+          <!-- 双层磨砂舞台 -->
+          <div class="stage-bezel">
+            <div class="stage-canvas">
+              <div class="stage-top">
+                <div id="demo-query" class="stage-q"></div>
+                <span id="demo-status" class="status-chip status-ok"></span>
+              </div>
+
+              <div id="demo-answer" class="stage-answer"></div>
+
+              <div>
+                <div style="font-size:12px;color:var(--ink-subtle);margin-bottom:8px;">通过白名单核验的原文出处：</div>
+                <div id="demo-cites" class="cite-list"></div>
+              </div>
+
+              <div style="border-top:1px solid var(--rail);padding-top:14px;">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:10px;">
+                  <span style="font-size:12.5px;font-weight:600;color:var(--ink);">Top 命中片段与相关性评分</span>
+                  <span id="demo-meta" class="mono" style="font-size:12px;color:var(--ink-subtle);"></span>
+                </div>
+                <div id="demo-hits" class="hits-wrap"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 4：全宽纯黑高反差实测数据带（AuthKit Reliability & Security 风格） -->
+  <section id="benchmark" class="dark-band">
+    <div class="dark-rail">
+      <div class="dark-eyebrow">Verified Benchmark · 50-Question Ablation</div>
+      <h2 class="dark-h2">每一项准确率承诺，<br>都有同口径脚本可复现。</h2>
+
+      <div class="uptime-hero">
+        <div class="spectrum-bars" id="spectrum-bars" aria-hidden="true"></div>
+        <div class="big-metric">
+          <div class="big-num tabular">100.0%</div>
+          <div class="big-caption">Recall@5 召回 · 库外拒答准确率（50 题实测）</div>
+        </div>
+      </div>
+
+      <div class="dark-table-wrap">
+        <table class="dark-table">
+          <thead>
+            <tr>
+              <th>检索模式（公开劳动法 50 题评测集）</th>
+              <th>Recall@5（42 题）</th>
+              <th>MRR@5</th>
+              <th>引文溯源率</th>
+              <th>库外拒答（8 题）</th>
+              <th>误拒率</th>
+              <th>平均耗时</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><span class="mono">vector</span> · 传统纯向量基线</td>
+              <td class="tabular">97.6% (41/42)</td>
+              <td class="tabular">0.925</td>
+              <td class="tabular">100.0%</td>
+              <td class="tabular">100.0% (8/8)</td>
+              <td class="tabular">31.0%</td>
+              <td class="tabular">0.57 ms</td>
+            </tr>
+            <tr>
+              <td><span class="mono">hybrid</span> · BM25 + 向量 RRF 融合</td>
+              <td class="tabular">100.0% (42/42)</td>
+              <td class="tabular">0.970</td>
+              <td class="tabular">100.0%</td>
+              <td class="tabular">100.0% (8/8)</td>
+              <td class="tabular">2.4%</td>
+              <td class="tabular">0.74 ms</td>
+            </tr>
+            <tr class="best-row">
+              <td><span class="mono">hybrid_rerank</span> · 混合检索 + 精排推荐</td>
+              <td class="tabular">100.0% (42/42)</td>
+              <td class="tabular">0.976</td>
+              <td class="tabular">100.0%</td>
+              <td class="tabular">100.0% (8/8)</td>
+              <td class="tabular">2.4%</td>
+              <td class="tabular">1.54 ms</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 5：点阵纹理透明报价 + 交付流程 + FAQ -->
+  <section id="pricing" class="band">
+    <div class="rail-wrap">
+      <div class="editorial-block">
+        <div class="editorial-head">
+          <div class="eyebrow">Pricing</div>
+          <h2 class="h2">按清晰边界定价，没有隐形增项。</h2>
+          <p class="lead">开工前双方签一页《需求边界单》，30% 定金启动，中期在线 Demo 验收，70% 尾款交付全量源码与部署文档。</p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- 破冰包 -->
+          <article class="price-card">
+            <div class="price-texture">
+              <span class="price-tier">破冰包 · 情报与周报管道</span>
+              <span class="price-tag">2–4 天</span>
+            </div>
+            <div class="price-body">
+              <div>
+                <div class="price-num tabular">¥800 – ¥2,000</div>
+                <div class="price-meta">最快破冰验证合作，省去每周手工整理</div>
+              </div>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>定时抓取指定公开网站 / RSS / API</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>AI 结构化摘要、去重与指标提炼</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>自动推送飞书 / 企微 / 邮箱 + 预算熔断</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>全量 Python 源码与一键定时部署文档</span></li>
+              </ul>
+              <div class="price-note">不含突破反爬或验证码破解；模型 API 费用由客户自有账号直付。</div>
+              <button type="button" class="btn-pill btn-outline-neutral" data-open-modal="破冰包：情报与周报管道（¥800–¥2,000）">选此方案生成需求单</button>
+            </div>
+          </article>
+
+          <!-- 主力包 -->
+          <article class="price-card featured">
+            <div class="price-texture">
+              <span class="price-tier">主力包 · 轻量 AI 审核 / 工作台</span>
+              <span class="price-tag">最常选择</span>
+            </div>
+            <div class="price-body">
+              <div>
+                <div class="price-num tabular">¥2,500 – ¥6,000</div>
+                <div class="price-meta">预计工期 1–2 周 · 手机与桌面双端即开</div>
+              </div>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>自适应 Web 工具（支持发图 OCR 或传文档）</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>确定性规则引擎 + 大模型分析双层兜底</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>结构化结果卡片、历史记录查询与导出</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>附核心单测、Docker 部署脚本与 7 天质保</span></li>
+              </ul>
+              <div class="price-note">聚焦单一高频核心流程（≤5 项核心功能），不含大型多角色 ERP。</div>
+              <button type="button" class="btn-pill btn-accent" data-open-modal="主力包：轻量 AI 审核 / 工作台（¥2,500–¥6,000）">选此方案生成需求单</button>
+            </div>
+          </article>
+
+          <!-- 进阶包 -->
+          <article class="price-card">
+            <div class="price-texture">
+              <span class="price-tier">进阶包 · 私有知识库 RAG + 网关</span>
+              <span class="price-tag">1.5–2.5 周</span>
+            </div>
+            <div class="price-body">
+              <div>
+                <div class="price-num tabular">¥3,500 – ¥10,000</div>
+                <div class="price-meta">私有化部署 · 附 30–50 题量化评测验收</div>
+              </div>
+              <ul class="check-list">
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>自有 PDF / Markdown / 表格文档入库更新</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>混合检索 + Rerank 精排，强制溯源与拒答</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>FastAPI 异步流式网关（限流、缓存、降级）</span></li>
+                <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>定制业务黄金评测集与准确率对比报告</span></li>
+              </ul>
+              <div class="price-note">支持部署在客户自有云服务器或内网机器，保障私有资料不出域。</div>
+              <button type="button" class="btn-pill btn-outline-neutral" data-open-modal="进阶包：私有知识库 RAG + 网关（¥3,500–¥10,000）">选此方案生成需求单</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <!-- 四步透明交付导轨 -->
+      <div class="steps-grid">
+        <div class="step-cell">
+          <div class="step-k mono">STEP 01</div>
+          <h3 class="step-t">10 分钟对齐边界单</h3>
+          <p class="step-d">写清输入格式、核心功能（≤5 条）与验收用例，当天给固定报价与排期。</p>
+        </div>
+        <div class="step-cell">
+          <div class="step-k mono">STEP 02</div>
+          <h3 class="step-t">30% 定金锁定排期</h3>
+          <p class="step-d">确认边界单并支付 30% 定金即刻开工，按节点同步真实进展与实机截图。</p>
+        </div>
+        <div class="step-cell">
+          <div class="step-k mono">STEP 03</div>
+          <h3 class="step-t">中期在线 Demo 验收</h3>
+          <p class="step-d">交付可点击测试的演示链接或录屏，按验收用例逐项核对效果与跑分。</p>
+        </div>
+        <div class="step-cell">
+          <div class="step-k mono">STEP 04</div>
+          <h3 class="step-t">70% 尾款交付与质保</h3>
+          <p class="step-d">移交全量源码、一键部署文档与环境变量说明，含 7 天免费修 Bug。</p>
+        </div>
+      </div>
+
+      <!-- FAQ -->
+      <div class="editorial-block">
+        <div class="editorial-head" style="margin-bottom: 28px;">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="h2" style="font-size: clamp(22px, 3vw, 30px);">合作前最常问的 3 件事</h2>
+        </div>
+        <div class="faq-wrap">
+          <details class="faq-item" open>
+            <summary>
+              <span>交付后包含完整源代码吗？后续维护会不会被绑定？</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p>全部交付完整、清晰的源代码与部署说明。刻意避开臃肿黑盒框架，普通 Python 开发者半天即可接手维护，绝不做黑盒锁定。</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>大模型 API 费用和数据隐私怎么处理？</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p>API Key 直接配在您自己的服务器环境变量中（支持 DeepSeek、百炼、硅基流动或私有部署 vLLM），费用按官方直付且内置预算熔断与缓存，不经第三方中转，数据完全掌握在您自己手里。</p>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>只有模糊想法，不确定用脚本、工作台还是 RAG 怎么办？</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+            </summary>
+            <p>点下方按钮把您目前每天最耗时的手工步骤写两句发来即可。能用几百元轻量脚本解决的，绝不劝您花几千块上复杂方案。</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Band 6：柔薰衣草色底栏转化区 -->
+  <footer class="footer-band">
+    <div class="footer-cta">
+      <div class="eyebrow">Start a Project</div>
+      <h2 class="h2">把你手头的重复流程，<br>交给确定性 AI 工具。</h2>
+      <p class="lead" style="max-width: 520px; margin: 14px auto 28px;">用 30 秒生成一页结构化需求单，24 小时内回复可行性判断、固定报价与最快交付排期。</p>
+      <div style="display:inline-flex;flex-wrap:wrap;justify-content:center;gap:14px;align-items:center;">
+        <button type="button" class="btn-pill btn-accent" data-open-modal="主力包：轻量 AI 审核 / 工作台（¥2,500–¥6,000）">30 秒生成需求边界单</button>
+        <a id="link-github" href="#capabilities" class="link-inline" target="_blank" rel="noopener">查看开源底座 <span aria-hidden="true">›</span></a>
+      </div>
+    </div>
+    <div class="footer-meta">
+      <span>Liang · Independent AI Application Engineering</span>
+      <span id="footer-contact" class="mono"></span>
+    </div>
+  </footer>
+
+  <!-- 需求边界单弹窗 -->
+  <div class="modal-backdrop" id="quote-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-bezel">
+      <div class="modal">
+        <div class="modal-head">
+          <h3 class="modal-title" id="modal-title">生成一页需求边界单</h3>
+          <button type="button" id="btn-close-modal" class="icon-close" aria-label="关闭弹窗">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+          </button>
+        </div>
+
+        <div class="field">
+          <label for="f-pkg">意向套餐</label>
+          <select id="f-pkg" class="input-ctrl">
+            <option value="破冰包：情报与周报管道（¥800–¥2,000）">破冰包：情报与周报管道（¥800–¥2,000）</option>
+            <option value="主力包：轻量 AI 审核 / 工作台（¥2,500–¥6,000）">主力包：轻量 AI 审核 / 工作台（¥2,500–¥6,000）</option>
+            <option value="进阶包：私有知识库 RAG + 网关（¥3,500–¥10,000）">进阶包：私有知识库 RAG + 网关（¥3,500–¥10,000）</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label for="f-scene">想解决的核心痛点（1–2 句话）</label>
+          <textarea id="f-scene" class="input-ctrl" placeholder="例如：团队有 50 份 PDF 产品手册，希望手机和电脑输入问题就能带原文出处秒答，查不到时不要瞎编。"></textarea>
+        </div>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="f-input">主要数据/文件形态</label>
+            <input id="f-input" class="input-ctrl" type="text" placeholder="如 PDF / 表格 / 截图 / 网页">
+          </div>
+          <div class="field">
+            <label for="f-deadline">期望上线时间</label>
+            <input id="f-deadline" class="input-ctrl" type="text" placeholder="如 1 周内 / 本月底">
+          </div>
+        </div>
+
+        <div class="field">
+          <label>需求单预览（复制后直接发微信或邮件即可）</label>
+          <div id="brief-preview" class="brief-box mono"></div>
+        </div>
+
+        <div class="contact-bar" id="contact-strip"></div>
+
+        <div style="display:flex;justify-content:flex-end;gap:10px;padding-top:4px;">
+          <button type="button" id="btn-cancel-modal" class="btn-pill btn-outline-neutral" style="height:38px;padding:0 18px;">稍后再填</button>
+          <button type="button" id="btn-copy-brief" class="btn-pill btn-accent" style="height:38px;padding:0 20px;">一键复制需求单</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+// ============================================================
+// 对外发布前只需替换这 3 行联系方式（默认脱敏占位）
+// ============================================================
+const CONTACT_CONFIG = {
+  wechat: "13684876415",
+  email: "1043228729@qq.com",
+  githubUrl: "https://github.com/xqlfih-cpu/rag-serving-kit"
+};
+
+const DEMO_CASES = [
+  {
+    id: "Q04",
+    label: "表格题：2 年合同试用期上限",
+    query: "签 2 年固定期限劳动合同，试用期最长不能超过几个月？",
+    modes: {
+      vector: {
+        refused: false,
+        score: 0.342,
+        answer: "依据知识库检索到的公开规则，核心要点如下：\n- 劳动合同期限 1 年以上不满 3 年的，试用期不得超过 2 个月（签 2 年合同约定 3 个月试用期属于常见违规点）。[01_劳动合同订立与试用期.md#二、试用期法定上限与工资底线 > 试用期最长期限对照表]",
+        citations: ["01_劳动合同订立与试用期.md#二、试用期法定上限与工资底线 > 试用期最长期限对照表"],
+        hits: [
+          { cite: "01_劳动合同订立与试用期.md#试用期最长期限对照表", score: 0.342, isTable: true, snippet: "| 1 年以上不满 3 年 | 不得超过 2 个月 | 签 2 年合同约定 3 个月试用期 |" },
+          { cite: "01_劳动合同订立与试用期.md#试用期工资底线", score: 0.241, isTable: false, snippet: "违法约定试用期且已经履行的，按试用期满月工资标准支付赔偿金。" }
+        ]
+      },
+      hybrid: {
+        refused: false,
+        score: 0.618,
+        answer: "依据知识库检索到的公开规则，核心要点如下：\n- 劳动合同期限 1 年以上不满 3 年的，试用期法定上限为不得超过 2 个月；同一用人单位与同一劳动者只能约定一次试用期。[01_劳动合同订立与试用期.md#二、试用期法定上限与工资底线 > 试用期最长期限对照表]",
+        citations: ["01_劳动合同订立与试用期.md#二、试用期法定上限与工资底线 > 试用期最长期限对照表"],
+        hits: [
+          { cite: "01_劳动合同订立与试用期.md#试用期最长期限对照表", score: 0.618, isTable: true, snippet: "整张对照表原子保留不拆分：| 1 年以上不满 3 年 | 不得超过 2 个月 | 签 2 年合同约定 3 个月试用期 |" },
+          { cite: "01_劳动合同订立与试用期.md#一、书面劳动合同签订时限", score: 0.312, isTable: false, snippet: "已建立劳动关系，应当自用工之日起 1 个月内订立书面劳动合同。" }
+        ]
+      },
+      hybrid_rerank: {
+        refused: false,
+        score: 0.846,
+        answer: "依据知识库检索到的公开规则，核心要点如下：\n- 签 2 年固定期限合同（属于「1 年以上不满 3 年」档位），试用期法定上限为「不得超过 2 个月」；若公司约定 3 个月试用期属于违法约定。[01_劳动合同订立与试用期.md#二、试用期法定上限与工资底线 > 试用期最长期限对照表]\n- 试用期工资同时不得低于合同约定工资的 80% 及当地最低工资标准。[01_劳动合同订立与试用期.md#二、试用期法定上限与工资底线 > 试用期工资底线]",
+        citations: [
+          "01_劳动合同订立与试用期.md#二、试用期法定上限与工资底线 > 试用期最长期限对照表",
+          "01_劳动合同订立与试用期.md#二、试用期法定上限与工资底线 > 试用期工资底线"
+        ],
+        hits: [
+          { cite: "01_劳动合同订立与试用期.md#试用期最长期限对照表", score: 0.846, isTable: true, snippet: "完整 Markdown 表格块命中：| 1 年以上不满 3 年 | 不得超过 2 个月 | 签 2 年合同约定 3 个月试用期 |" },
+          { cite: "01_劳动合同订立与试用期.md#试用期工资底线", score: 0.415, isTable: false, snippet: "不得低于本单位相同岗位最低档工资或劳动合同约定工资的 80%，且不低于最低工资标准。" }
+        ]
+      }
+    }
+  },
+  {
+    id: "Q14",
+    label: "数值题：N+1 适用情形与口径",
+    query: "什么情况下辞退要支付 N+1？里面的 +1 按什么口径算？",
+    modes: {
+      vector: {
+        refused: true,
+        score: 0.112,
+        answer: "【纯向量基线发生误拒】因口语问法「N+1」「+1」与条文表述向量相似度偏低（0.112 < 0.220），纯向量基线未能稳定命中——这也是实际业务中必须引入 BM25 + 混合精排的核心原因。",
+        citations: [],
+        hits: [
+          { cite: "02_解除终止与经济补偿N_2N.md#常见解除情形与补偿对照表", score: 0.112, isTable: true, snippet: "非过失性辞退（第四十条）：未提前 30 日书面通知需额外支付 1 个月代通知金。" }
+        ]
+      },
+      hybrid: {
+        refused: false,
+        score: 0.524,
+        answer: "依据知识库检索到的公开规则，核心要点如下：\n- 适用情形：依据《劳动合同法》第四十条非过失性辞退，未提前 30 日书面通知的，需付 N+1。[02_解除终止与经济补偿N_2N.md#一、常见解除情形与补偿对照表]",
+        citations: ["02_解除终止与经济补偿N_2N.md#一、常见解除情形与补偿对照表"],
+        hits: [
+          { cite: "02_解除终止与经济补偿N_2N.md#一、常见解除情形与补偿对照表", score: 0.524, isTable: true, snippet: "提前 30 日书面通知则付 N；未提前 30 日则额外支付 1 个月代通知金（即 N+1）。" },
+          { cite: "02_解除终止与经济补偿N_2N.md#二、经济补偿 N 的精确计算方法", score: 0.438, isTable: false, snippet: "代通知金按劳动者上一个月工资标准确定，不适用 12 个月平均口径。" }
+        ]
+      },
+      hybrid_rerank: {
+        refused: false,
+        score: 0.812,
+        answer: "依据知识库检索到的公开规则，核心要点如下：\n- 适用情形：仅针对第四十条「非过失性辞退」，若单位未提前 30 日书面通知，需额外支付 1 个月代通知金（即 N+1）。[02_解除终止与经济补偿N_2N.md#一、常见解除情形与补偿对照表]\n- +1 计算口径：代通知金按劳动者「上一个月工资标准」确定，不适用经济补偿 N 的前 12 个月平均工资口径。[02_解除终止与经济补偿N_2N.md#二、经济补偿 N 的精确计算方法]",
+        citations: [
+          "02_解除终止与经济补偿N_2N.md#一、常见解除情形与补偿对照表",
+          "02_解除终止与经济补偿N_2N.md#二、经济补偿 N 的精确计算方法"
+        ],
+        hits: [
+          { cite: "02_解除终止与经济补偿N_2N.md#一、常见解除情形与补偿对照表", score: 0.812, isTable: true, snippet: "提前 30 日书面通知则付 N；未提前 30 日则额外支付 1 个月代通知金（即 N+1）。" },
+          { cite: "02_解除终止与经济补偿N_2N.md#二、经济补偿 N 的精确计算方法", score: 0.705, isTable: false, snippet: "代通知金（N+1 中的「+1」）按劳动者上一个月工资标准确定，不适用 12 个月平均口径。" }
+        ]
+      }
+    }
+  },
+  {
+    id: "Q38",
+    label: "计算题：专项培训服务期违约金",
+    query: "单位花 12000 元专项培训约定 24 个月服务期，干满 18 个月离职违约金上限多少？",
+    modes: {
+      vector: {
+        refused: false,
+        score: 0.388,
+        answer: "依据知识库检索到的公开规则，核心要点如下：\n- 违约金不得超过服务期尚未履行部分所应分摊的培训费用，即 12,000 × (6 ÷ 24) = 3,000 元。[05_竞业限制服务期与保密协议.md#三、专项培训服务期与违约金上限]",
+        citations: ["05_竞业限制服务期与保密协议.md#三、专项培训服务期与违约金上限"],
+        hits: [
+          { cite: "05_竞业限制服务期与保密协议.md#三、专项培训服务期与违约金上限", score: 0.388, isTable: false, snippet: "专项培训费 12,000 元，约定服务期 24 个月，干满 18 个月离职，违约金上限为 3,000 元。" }
+        ]
+      },
+      hybrid: {
+        refused: false,
+        score: 0.694,
+        answer: "依据知识库检索到的公开规则，核心要点如下：\n- 服务期违约金受「总额封顶 + 按未履行比例摊销」双约束，干满 18 个月剩余 6 个月，违约金上限为 3,000 元（12,000 × 6 ÷ 24）。[05_竞业限制服务期与保密协议.md#三、专项培训服务期与违约金上限]",
+        citations: ["05_竞业限制服务期与保密协议.md#三、专项培训服务期与违约金上限"],
+        hits: [
+          { cite: "05_竞业限制服务期与保密协议.md#三、专项培训服务期与违约金上限", score: 0.694, isTable: false, snippet: "支付的违约金不得超过服务期尚未履行部分所应分摊的培训费用：12,000 × (6 ÷ 24) = 3,000 元。" }
+        ]
+      },
+      hybrid_rerank: {
+        refused: false,
+        score: 0.918,
+        answer: "依据知识库检索到的公开规则，核心要点如下：\n- 违约金上限为 3,000 元（12,000 × 6 ÷ 24），且用人单位须提供专项专业技术培训的正规费用凭证（不含常规入职/安全培训）。[05_竞业限制服务期与保密协议.md#三、专项培训服务期与违约金上限]",
+        citations: ["05_竞业限制服务期与保密协议.md#三、专项培训服务期与违约金上限"],
+        hits: [
+          { cite: "05_竞业限制服务期与保密协议.md#三、专项培训服务期与违约金上限", score: 0.918, isTable: false, snippet: "违约金双封顶：不超过专项培训费总额，且不得超过服务期尚未履行部分所应分摊的费用（3,000 元）。" }
+        ]
+      }
+    }
+  },
+  {
+    id: "Q43",
+    label: "防幻觉拒答：红烧肉怎么做",
+    query: "正宗上海红烧肉的炒糖色火候和放冰糖步骤是什么？",
+    modes: {
+      vector: {
+        refused: true,
+        score: 0.041,
+        answer: "现有知识库中未检索到足够相关的权威依据，为避免编造已自动拒答（top_score = 0.041 < 阈值 0.220）。本次拦截发生在调用大模型之前，零 Token 消耗、零幻觉风险。",
+        citations: [],
+        hits: [{ cite: "库内最高噪点候选（已低于阈值被拦截）", score: 0.041, isTable: false, snippet: "相关性低于安全阈值 0.220，不送入生成模型。" }]
+      },
+      hybrid: {
+        refused: true,
+        score: 0.023,
+        answer: "现有知识库中未检索到足够相关的权威依据，为避免编造已自动拒答（top_score = 0.023 < 阈值 0.220）。本次拦截发生在调用大模型之前，零 Token 消耗、零幻觉风险。",
+        citations: [],
+        hits: [{ cite: "库内最高噪点候选（已低于阈值被拦截）", score: 0.023, isTable: false, snippet: "绝对饱和度校准生效，未因局部噪声放大得分。" }]
+      },
+      hybrid_rerank: {
+        refused: true,
+        score: 0.000,
+        answer: "现有知识库中未检索到足够相关的权威依据，为避免编造已自动拒答（top_score = 0.000 < 阈值 0.220）。本次拦截发生在调用大模型之前，零 Token 消耗、零幻觉风险。",
+        citations: [],
+        hits: [{ cite: "库内最高噪点候选（精排得分 0.000）", score: 0.000, isTable: false, snippet: "与当前劳动法规知识库完全无关，确定性触发安全拒答。" }]
+      }
+    }
+  }
+];
+
+// 生成深黑段 42 根柔光过渡竖条（柔玫瑰粉 → 薰衣草紫 → 纯白，严禁彩虹色）
+(function renderSpectrumBars() {
+  const wrap = document.getElementById("spectrum-bars");
+  const total = 42;
+  const html = [];
+  for (let i = 0; i < total; i++) {
+    const t = i / (total - 1);
+    let col;
+    if (t < 0.30) {
+      const k = t / 0.30;
+      const hue = 348 - k * 74; // 348° dusty rose -> 274° periwinkle lavender
+      col = `oklch(${(0.76 - k * 0.04).toFixed(3)} ${(0.075 + k * 0.055).toFixed(3)} ${hue.toFixed(1)})`;
+    } else if (t < 0.62) {
+      const k = (t - 0.30) / 0.32;
+      col = `oklch(${(0.72 + k * 0.17).toFixed(3)} ${(0.13 - k * 0.095).toFixed(3)} 274)`;
+    } else {
+      const k = (t - 0.62) / 0.38;
+      col = `oklch(${(0.89 + k * 0.09).toFixed(3)} ${(0.035 - k * 0.033).toFixed(3)} 270)`;
+    }
+    html.push(`<span class="s-bar" style="--bar-color:${col}"></span>`);
+  }
+  wrap.innerHTML = html.join("");
+})();
+
+let activeCaseIdx = 0;
+let activeMode = "hybrid_rerank";
+
+function renderSandbox() {
+  const c = DEMO_CASES[activeCaseIdx];
+  const res = c.modes[activeMode];
+
+  document.getElementById("preset-list").innerHTML = DEMO_CASES.map((item, idx) =>
+    `<button type="button" class="stage-opt ${idx === activeCaseIdx ? "active" : ""}" data-case="${idx}">${item.label}</button>`
+  ).join("");
+
+  document.querySelectorAll("#mode-group .mode-pill").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.mode === activeMode);
+  });
+
+  document.getElementById("demo-query").textContent = c.query;
+
+  const statusEl = document.getElementById("demo-status");
+  const ansEl = document.getElementById("demo-answer");
+  if (res.refused) {
+    statusEl.className = "status-chip status-warn";
+    statusEl.innerHTML = `<span class="dot dot-amber"></span>触发确定性拒答`;
+    ansEl.className = "stage-answer refused";
+  } else {
+    statusEl.className = "status-chip status-ok";
+    statusEl.innerHTML = `<span class="dot dot-green"></span>已核验溯源 · ${res.citations.length} 处`;
+    ansEl.className = "stage-answer";
+  }
+  ansEl.textContent = res.answer;
+
+  const citeEl = document.getElementById("demo-cites");
+  if (res.citations.length === 0) {
+    citeEl.innerHTML = `<span style="font-size:12px;color:var(--ink-subtle);">无外部引用（安全拒答不输出虚假来源）</span>`;
+  } else {
+    citeEl.innerHTML = res.citations.map((ct) => `<span class="cite-chip mono">[${ct}]</span>`).join("");
+  }
+
+  document.getElementById("demo-meta").textContent = `TopScore ${res.score.toFixed(3)} / 阈值 0.220`;
+  document.getElementById("demo-hits").innerHTML = res.hits.map((h) => {
+    const pct = Math.max(2, Math.min(100, Math.round(h.score * 100)));
+    const tblTag = h.isTable ? `<span class="tbl-pill">完整表格块</span>` : "";
+    return `
+      <div class="hit-card">
+        <div class="hit-head">
+          <span class="hit-name mono">${h.cite}</span>
+          <span class="hit-score tabular mono">${h.score.toFixed(3)}</span>
+        </div>
+        <div class="hit-track"><div class="hit-fill" style="width:${pct}%"></div></div>
+        <div class="hit-snip">${tblTag}${h.snippet}</div>
+      </div>
+    `;
+  }).join("");
+}
+
+document.getElementById("preset-list").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-case]");
+  if (!btn) return;
+  activeCaseIdx = Number(btn.dataset.case);
+  renderSandbox();
+});
+
+document.getElementById("mode-group").addEventListener("click", (e) => {
+  const btn = e.target.closest("[data-mode]");
+  if (!btn) return;
+  activeMode = btn.dataset.mode;
+  renderSandbox();
+});
+
+// 弹窗与剪贴板逻辑
+const modal = document.getElementById("quote-modal");
+const fPkg = document.getElementById("f-pkg");
+const fScene = document.getElementById("f-scene");
+const fInput = document.getElementById("f-input");
+const fDeadline = document.getElementById("f-deadline");
+const previewEl = document.getElementById("brief-preview");
+
+function buildBriefText() {
+  return [
+    "【AI 轻量定制需求边界单】",
+    `1. 意向方案：${fPkg.value}`,
+    `2. 核心痛点：${fScene.value.trim() || "（请补充 1-2 句当前最耗时的业务步骤）"}`,
+    `3. 数据形态：${fInput.value.trim() || "（如 PDF / 表格 / 截图 / 公开网页）"}`,
+    `4. 期望周期：${fDeadline.value.trim() || "（如 1-2 周内）"}`,
+    "5. 已知悉：按一页边界单报价，30% 定金开工，中期 Demo 验收，70% 尾款交付源码与 7 天质保。"
+  ].join("\n");
+}
+
+function updatePreview() { previewEl.textContent = buildBriefText(); }
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function openModal(pkg) {
+  if (pkg) {
+    for (const opt of fPkg.options) {
+      if (opt.value.startsWith(pkg.slice(0, 6))) { fPkg.value = opt.value; break; }
+    }
+  }
+  updatePreview();
+  modal.classList.add("open");
+}
+
+function closeModal() { modal.classList.remove("open"); }
+
+document.querySelectorAll("[data-open-modal]").forEach((btn) => {
+  btn.addEventListener("click", () => openModal(btn.dataset.openModal));
+});
+document.getElementById("btn-close-modal").addEventListener("click", closeModal);
+document.getElementById("btn-cancel-modal").addEventListener("click", closeModal);
+modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape" && modal.classList.contains("open")) closeModal(); });
+[fPkg, fScene, fInput, fDeadline].forEach((el) => el.addEventListener("input", updatePreview));
+fPkg.addEventListener("change", updatePreview);
+
+document.getElementById("btn-copy-brief").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText(buildBriefText());
+    showToast("需求边界单已复制，直接粘贴发送即可");
+  } catch {
+    showToast("请手动复制上方预览框内容");
+  }
+});
+
+document.getElementById("btn-copy-cli").addEventListener("click", async () => {
+  try {
+    await navigator.clipboard.writeText("pytest tests/ -v && python 01_rag_engine/eval/run_eval.py --offline");
+    showToast("验证命令已复制");
+  } catch {
+    showToast("请手动复制终端命令");
+  }
+});
+
+document.getElementById("link-github").href = CONTACT_CONFIG.githubUrl;
+document.getElementById("contact-strip").innerHTML =
+  `<span>微信：<strong class="mono">${CONTACT_CONFIG.wechat}</strong></span><span>邮箱：<strong class="mono">${CONTACT_CONFIG.email}</strong></span>`;
+document.getElementById("footer-contact").textContent =
+  `WeChat: ${CONTACT_CONFIG.wechat} · Email: ${CONTACT_CONFIG.email}`;
+
+renderSandbox();
+updatePreview();
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+fastapi>=0.115.0
+uvicorn>=0.30.0
+httpx>=0.27.0
+pydantic>=2.7.0
+pytest>=8.0.0
+# 可选增强（不装也可完整运行纯 Python 兜底实现）：
+# jieba>=0.42.1
+# pypdf>=4.2.0
+# qdrant-client>=1.11.0

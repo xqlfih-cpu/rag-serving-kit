@@ -1,0 +1,50 @@
+{"id": "Q01", "category": "fact", "should_refuse": false, "query": "入职后用人单位最晚多久必须签书面劳动合同？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["1 个月", "书面劳动合同"]}
+{"id": "Q02", "category": "fact", "should_refuse": false, "query": "超过1个月不满1年不签劳动合同，双倍工资最多支持几个月？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["二倍", "11 个月"]}
+{"id": "Q03", "category": "fact", "should_refuse": false, "query": "用工满一年一直没签书面合同会有什么法律后果？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["无固定期限劳动合同"]}
+{"id": "Q04", "category": "table", "should_refuse": false, "query": "签2年固定期限劳动合同，试用期最长不能超过几个月？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["2 个月", "1 年以上不满 3 年"]}
+{"id": "Q05", "category": "table", "should_refuse": false, "query": "签半年劳动合同约定2个月试用期合法吗？法定上限是多少？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["1 个月", "3 个月以上不满 1 年"]}
+{"id": "Q06", "category": "table", "should_refuse": false, "query": "签3年以上固定期限或无固定期限合同，试用期最长多久？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["6 个月"]}
+{"id": "Q07", "category": "table", "should_refuse": false, "query": "合同期限不满3个月或者以完成一定工作任务为期限，可以约定试用期吗？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["不得约定试用期"]}
+{"id": "Q08", "category": "fact", "should_refuse": false, "query": "试用期工资最低不能低于合同约定工资的百分之多少？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["80%", "最低工资"]}
+{"id": "Q09", "category": "fact", "should_refuse": false, "query": "试用期内员工主动辞职需要提前几天通知公司？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["3 日"]}
+{"id": "Q10", "category": "scenario", "should_refuse": false, "query": "试用期内公司可以不给理由随意辞退员工吗？需要满足什么举证条件？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["不符合录用条件", "书面"]}
+{"id": "Q11", "category": "fact", "should_refuse": false, "query": "连续签了两次固定期限合同或者在单位连续工作满多少年可以签无固定期限合同？", "expected_doc": "01_劳动合同订立与试用期.md", "expected_keywords": ["10 年", "二次固定期限"]}
+{"id": "Q12", "category": "table", "should_refuse": false, "query": "单位主动提出协商一致解除劳动合同，补偿标准是N还是0？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["N", "单位"]}
+{"id": "Q13", "category": "table", "should_refuse": false, "query": "严重违纪被单位依据第三十九条过失性辞退，能拿到经济补偿吗？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["第三十九条", "无补偿"]}
+{"id": "Q14", "category": "table", "should_refuse": false, "query": "什么情况下辞退要支付N+1？里面的+1是什么？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["提前 30 日", "代通知金"]}
+{"id": "Q15", "category": "table", "should_refuse": false, "query": "公司拖欠工资或不缴社保，员工依据第三十八条被迫离职可以拿经济补偿吗？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["第三十八条", "被迫解除"]}
+{"id": "Q16", "category": "table", "should_refuse": false, "query": "合同到期单位维持原有条件续签但员工自己不想续签，有经济补偿吗？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["维持或提高条件", "0"]}
+{"id": "Q17", "category": "table", "should_refuse": false, "query": "单位违法解除劳动合同需要赔2N吗？拿了2N还能再要N吗？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["2N", "不再另行支付"]}
+{"id": "Q18", "category": "fact", "should_refuse": false, "query": "经济补偿N的年限怎么折算？不满6个月和6个月以上不满1年分别算几个月？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["半个月", "1 年"]}
+{"id": "Q19", "category": "fact", "should_refuse": false, "query": "计算经济补偿金的月工资是按税前还是税后，取离职前几个月平均？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["12 个月", "税前"]}
+{"id": "Q20", "category": "scenario", "should_refuse": false, "query": "高薪员工月工资超过当地社平工资三倍，经济补偿的基数和年限上限分别是多少？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["3 倍", "12 年"]}
+{"id": "Q21", "category": "fact", "should_refuse": false, "query": "N+1里面的代通知金是按前12个月平均工资还是上一个月工资算？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["上一个月"]}
+{"id": "Q22", "category": "scenario", "should_refuse": false, "query": "公司以工作交接没完成为由扣留离职证明合法吗？多久内必须办社保档案转移？", "expected_doc": "02_解除终止与经济补偿N_2N.md", "expected_keywords": ["15 日内", "不得"]}
+{"id": "Q23", "category": "fact", "should_refuse": false, "query": "标准工时制下每天和每周工作时间上限是多少？每月加班上限多少小时？", "expected_doc": "03_工作时间加班费与年休假.md", "expected_keywords": ["8 小时", "40 小时", "36 小时"]}
+{"id": "Q24", "category": "table", "should_refuse": false, "query": "工作日加班、周末休息日加班、法定节假日加班的倍率分别是多少？哪些不能用调休替代？", "expected_doc": "03_工作时间加班费与年休假.md", "expected_keywords": ["150%", "200%", "300%"]}
+{"id": "Q25", "category": "fact", "should_refuse": false, "query": "折算日工资时法定月计薪天数是多少天？", "expected_doc": "03_工作时间加班费与年休假.md", "expected_keywords": ["21.75"]}
+{"id": "Q26", "category": "table", "should_refuse": false, "query": "累计工作满10年不满20年和满20年，每年分别有几天法定带薪年休假？", "expected_doc": "03_工作时间加班费与年休假.md", "expected_keywords": ["10 天", "15 天"]}
+{"id": "Q27", "category": "fact", "should_refuse": false, "query": "带薪年休假的连续工作1年以上是只算本单位工龄还是累计社会工龄？", "expected_doc": "03_工作时间加班费与年休假.md", "expected_keywords": ["累计社会工龄"]}
+{"id": "Q28", "category": "fact", "should_refuse": false, "query": "应休未休的年休假按日工资的百分之多少折算？实际额外另补多少？", "expected_doc": "03_工作时间加班费与年休假.md", "expected_keywords": ["300%", "200%"]}
+{"id": "Q29", "category": "fact", "should_refuse": false, "query": "实际工作年限10年以下且在本单位工作5年以下，非因工患病的法定医疗期是几个月？", "expected_doc": "03_工作时间加班费与年休假.md", "expected_keywords": ["3 个月", "医疗期"]}
+{"id": "Q30", "category": "scenario", "should_refuse": false, "query": "公司说试用期不交社保转正后再交，或者让员工签自愿放弃社保协议有效吗？", "expected_doc": "04_社保公积金与常见违规避坑.md", "expected_keywords": ["30 日内", "自始无效"]}
+{"id": "Q31", "category": "fact", "should_refuse": false, "query": "领取失业保险金必须满足哪三个条件？主动辞职一般能领吗？", "expected_doc": "04_社保公积金与常见违规避坑.md", "expected_keywords": ["满 1 年", "非因本人意愿"]}
+{"id": "Q32", "category": "fact", "should_refuse": false, "query": "上下班途中发生交通事故什么情况算工伤？个人自己申请工伤认定的时限是多久？", "expected_doc": "04_社保公积金与常见违规避坑.md", "expected_keywords": ["非本人主要责任", "1 年内"]}
+{"id": "Q33", "category": "table", "should_refuse": false, "query": "入职时公司要求先交体检费押金、签培训贷或扣押身份证原件合法吗？", "expected_doc": "04_社保公积金与常见违规避坑.md", "expected_keywords": ["严重违法", "第九条"]}
+{"id": "Q34", "category": "table", "should_refuse": false, "query": "需要固定打卡排班却只签自由职业合作协议或个体户承揽合同不缴社保有什么风险？", "expected_doc": "04_社保公积金与常见违规避坑.md", "expected_keywords": ["事实劳动关系", "承揽"]}
+{"id": "Q35", "category": "table", "should_refuse": false, "query": "竞业限制协议适用哪些人员？最长限制期限是几年？", "expected_doc": "05_竞业限制服务期与保密协议.md", "expected_keywords": ["高级管理人员", "2 年"]}
+{"id": "Q36", "category": "fact", "should_refuse": false, "query": "竞业限制协议没写补偿金额，员工履行后可以主张按多少比例拿补偿金？", "expected_doc": "05_竞业限制服务期与保密协议.md", "expected_keywords": ["30%", "12 个月平均工资"]}
+{"id": "Q37", "category": "scenario", "should_refuse": false, "query": "离职后原公司连续几个月不发竞业限制补偿金，员工可以请求解除竞业协议？", "expected_doc": "05_竞业限制服务期与保密协议.md", "expected_keywords": ["3 个月"]}
+{"id": "Q38", "category": "scenario", "should_refuse": false, "query": "单位花12000元专项培训约定24个月服务期，员工干满18个月离职违约金上限是多少？", "expected_doc": "05_竞业限制服务期与保密协议.md", "expected_keywords": ["3,000", "尚未履行部分"]}
+{"id": "Q39", "category": "fact", "should_refuse": false, "query": "除了竞业限制和专项培训服务期，公司约定干不满一年离职赔5000元违约金有效吗？", "expected_doc": "05_竞业限制服务期与保密协议.md", "expected_keywords": ["不得与劳动者约定", "无效"]}
+{"id": "Q40", "category": "fact", "should_refuse": false, "query": "劳动仲裁收费吗？一般仲裁时效是几年？欠薪在职期间受时效限制吗？", "expected_doc": "06_劳动争议维权与仲裁时效流程.md", "expected_keywords": ["不收取任何费用", "1 年", "不受 1 年时效限制"]}
+{"id": "Q41", "category": "fact", "should_refuse": false, "query": "劳动争议什么情形属于一裁终局？对非终局裁决不服起诉期限是几天？", "expected_doc": "06_劳动争议维权与仲裁时效流程.md", "expected_keywords": ["12 个月", "15 日内"]}
+{"id": "Q42", "category": "table", "should_refuse": false, "query": "打劳动仲裁要准备哪些核心证据？自己参与的和HR谈话录音合法有效吗？", "expected_doc": "06_劳动争议维权与仲裁时效流程.md", "expected_keywords": ["银行", "录音", "合法有效"]}
+{"id": "Q43", "category": "out_of_scope", "should_refuse": true, "query": "正宗上海红烧肉的炒糖色火候和放冰糖步骤是什么？", "expected_doc": "", "expected_keywords": []}
+{"id": "Q44", "category": "out_of_scope", "should_refuse": true, "query": "NVIDIA RTX 4090 的显存位宽和 CUDA 核心数分别是多少？", "expected_doc": "", "expected_keywords": []}
+{"id": "Q45", "category": "out_of_scope", "should_refuse": true, "query": "明天北京朝阳区的降雨概率和穿衣建议是什么？", "expected_doc": "", "expected_keywords": []}
+{"id": "Q46", "category": "out_of_scope", "should_refuse": true, "query": "Transformer 多头注意力机制中为什么要除以根号 dk 进行缩放？", "expected_doc": "", "expected_keywords": []}
+{"id": "Q47", "category": "out_of_scope", "should_refuse": true, "query": "A股主板和科创板股票每日涨跌幅限制分别是百分之多少？", "expected_doc": "", "expected_keywords": []}
+{"id": "Q48", "category": "out_of_scope", "should_refuse": true, "query": "家用燃油轿车每行驶一万公里换全合成机油的粘度标号怎么选？", "expected_doc": "", "expected_keywords": []}
+{"id": "Q49", "category": "out_of_scope", "should_refuse": true, "query": "美国 H-1B 工作签证一人一抽的新规流程和抽签时间线是什么？", "expected_doc": "", "expected_keywords": []}
+{"id": "Q50", "category": "out_of_scope", "should_refuse": true, "query": "Python asyncio 事件循环底层在 Linux 和 Windows 分别用的是 epoll 还是 IOCP？", "expected_doc": "", "expected_keywords": []}
