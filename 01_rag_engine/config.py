@@ -47,7 +47,7 @@ class RAGConfig:
         load_dotenv(root_dir / ".env")
 
         env_offline = os.getenv("RAG_OFFLINE_MODE", "1").strip().lower() in {"1", "true", "yes"}
-        llm_key = os.getenv("LLM_API_KEY", "").strip()
+        llm_key = (os.getenv("LLM_API_KEY") or os.getenv("DEEPSEEK_API_KEY") or "").strip()
         emb_key = os.getenv("EMBEDDING_API_KEY", "").strip()
         rerank_key = os.getenv("RERANK_API_KEY", "").strip()
 
@@ -61,7 +61,7 @@ class RAGConfig:
             offline_mode=offline,
             llm_base_url=os.getenv("LLM_BASE_URL", "https://api.deepseek.com/v1").rstrip("/"),
             llm_api_key=llm_key,
-            llm_model=os.getenv("LLM_MODEL", "deepseek-chat"),
+            llm_model=os.getenv("LLM_MODEL", "deepseek-flash"),
             embedding_base_url=os.getenv("EMBEDDING_BASE_URL", "https://api.siliconflow.cn/v1").rstrip("/"),
             embedding_api_key=emb_key,
             embedding_model=os.getenv("EMBEDDING_MODEL", "BAAI/bge-m3"),

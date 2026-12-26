@@ -1384,7 +1384,7 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
         <div class="spectrum-bars" id="spectrum-bars" aria-hidden="true"></div>
         <div class="big-metric">
           <div class="big-num tabular">100.0%</div>
-          <div class="big-caption">Recall@5 召回 · 库外拒答准确率（50 题实测）</div>
+          <div class="big-caption">Recall@5 召回 · 库外拒答准确率（DeepSeek 50 题实测 · 单次 ¥0.0044）</div>
         </div>
       </div>
 
@@ -1392,13 +1392,14 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
         <table class="dark-table">
           <thead>
             <tr>
-              <th>检索模式（公开劳动法 50 题评测集）</th>
-              <th>Recall@5（42 题）</th>
+              <th>检索模式（50 题 · DeepSeek 在线实测）</th>
+              <th>Recall@5</th>
               <th>MRR@5</th>
-              <th>引文溯源率</th>
-              <th>库外拒答（8 题）</th>
+              <th>要点命中</th>
+              <th>引文溯源</th>
+              <th>库外拒答</th>
               <th>误拒率</th>
-              <th>平均耗时</th>
+              <th>端到端耗时 / 50 题成本</th>
             </tr>
           </thead>
           <tbody>
@@ -1406,28 +1407,31 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
               <td><span class="mono">vector</span> · 传统纯向量基线</td>
               <td class="tabular">97.6% (41/42)</td>
               <td class="tabular">0.925</td>
+              <td class="tabular">96.6%</td>
               <td class="tabular">100.0%</td>
               <td class="tabular">100.0% (8/8)</td>
               <td class="tabular">31.0%</td>
-              <td class="tabular">0.57 ms</td>
+              <td class="tabular">0.96 s · ¥0.14</td>
             </tr>
             <tr>
               <td><span class="mono">hybrid</span> · BM25 + 向量 RRF 融合</td>
               <td class="tabular">100.0% (42/42)</td>
               <td class="tabular">0.970</td>
+              <td class="tabular">95.1%</td>
               <td class="tabular">100.0%</td>
               <td class="tabular">100.0% (8/8)</td>
               <td class="tabular">2.4%</td>
-              <td class="tabular">0.74 ms</td>
+              <td class="tabular">1.49 s · ¥0.21</td>
             </tr>
             <tr class="best-row">
               <td><span class="mono">hybrid_rerank</span> · 混合检索 + 精排推荐</td>
               <td class="tabular">100.0% (42/42)</td>
               <td class="tabular">0.976</td>
+              <td class="tabular">97.6%</td>
               <td class="tabular">100.0%</td>
               <td class="tabular">100.0% (8/8)</td>
               <td class="tabular">2.4%</td>
-              <td class="tabular">1.54 ms</td>
+              <td class="tabular">1.57 s · ¥0.22</td>
             </tr>
           </tbody>
         </table>

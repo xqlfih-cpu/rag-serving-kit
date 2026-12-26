@@ -111,3 +111,25 @@ def test_fastapi_endpoints_work_end_to_end() -> None:
     q_refuse = client.post("/query", json={"query": "明天北京朝阳区降雨概率多少？", "mode": "hybrid_rerank"})
     assert q_refuse.status_code == 200
     assert q_refuse.json()["refused"] is True
+
+
+def test_learn_studio_compare_and_code_endpoints() -> None:
+    import api as rag_api
+
+    client = TestClient(rag_api.app)
+    page = client.get("/learn")
+    assert page.status_code == 200
+    assert "跟着代码学 AI 名词与对外讲解手册" in page.text
+
+    cmp_resp = client.post("/compare", json={"query": "21.75 天月计薪天数怎么来的？", "top_k": 3})
+    assert cmp_resp.status_code == 200
+    cmp_body = cmp_resp.json()
+    assert set(cmp_body["results"].keys()) == {"vector", "hybrid", "hybrid_rerank"}
+    assert cmp_body["results"]["hybrid_rerank"]["refused"] is False
+
+    code_ok = client.get("/code", params={"file": "retriever.py", "start": 100, "end": 120})
+    assert code_ok.status_code == 200
+    assert len(code_ok.json()["lines"]) == 21
+
+    code_bad = client.get("/code", params={"file": "../.env", "start": 1, "end": 10})
+    assert code_bad.status_code == 400

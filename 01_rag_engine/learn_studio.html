@@ -1,0 +1,1460 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2318181b'/%3E%3Cpath d='M6 7h12M6 12h10M6 17h8' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E" />
+<title>跟着代码学 AI 名词与对外讲解手册 V0.2 · 目标通关版</title>
+<style>
+  :root {
+    --radius: 0.625rem;
+    --background: oklch(0.974 0.003 255);
+    --foreground: oklch(0.175 0.012 260);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.175 0.012 260);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.175 0.012 260);
+    --primary: oklch(0.200 0.012 260);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.955 0.004 255);
+    --secondary-foreground: oklch(0.215 0.012 260);
+    --muted: oklch(0.955 0.004 255);
+    --muted-foreground: oklch(0.495 0.015 260);
+    --accent: oklch(0.945 0.008 255);
+    --brand: oklch(0.546 0.215 262.8);
+    --brand-soft: oklch(0.962 0.018 258);
+    --brand-border: oklch(0.865 0.055 258);
+    --brand-foreground: oklch(0.455 0.195 262.8);
+    --border: oklch(0.905 0.006 255);
+    --border-strong: oklch(0.835 0.010 255);
+    --input: oklch(0.875 0.008 255);
+    --success: oklch(0.627 0.170 156);
+    --success-soft: oklch(0.968 0.025 156);
+    --success-border: oklch(0.875 0.068 156);
+    --success-foreground: oklch(0.435 0.125 156);
+    --warning: oklch(0.735 0.165 72);
+    --warning-soft: oklch(0.975 0.028 84);
+    --warning-border: oklch(0.895 0.075 82);
+    --warning-foreground: oklch(0.495 0.135 58);
+    --destructive: oklch(0.577 0.220 27.3);
+    --destructive-soft: oklch(0.968 0.020 25);
+    --destructive-border: oklch(0.885 0.065 25);
+    --destructive-foreground: oklch(0.475 0.190 27.3);
+    --info: oklch(0.585 0.195 258);
+    --info-soft: oklch(0.962 0.018 258);
+    --info-border: oklch(0.865 0.055 258);
+    --info-foreground: oklch(0.455 0.185 260);
+    --shadow-card: 0 1px 2px oklch(0.18 0.015 255 / 0.06), 0 1px 1px oklch(0.18 0.015 255 / 0.03);
+    --shadow-popover: 0 10px 28px oklch(0.18 0.015 255 / 0.14), 0 2px 6px oklch(0.18 0.015 255 / 0.06);
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  }
+  .dark {
+    --background: oklch(0.155 0.010 260);
+    --foreground: oklch(0.955 0.005 255);
+    --card: oklch(0.200 0.012 260);
+    --card-foreground: oklch(0.955 0.005 255);
+    --popover: oklch(0.230 0.014 260);
+    --popover-foreground: oklch(0.955 0.005 255);
+    --primary: oklch(0.945 0.005 255);
+    --primary-foreground: oklch(0.165 0.012 260);
+    --secondary: oklch(0.250 0.012 260);
+    --secondary-foreground: oklch(0.920 0.006 255);
+    --muted: oklch(0.240 0.012 260);
+    --muted-foreground: oklch(0.700 0.012 255);
+    --accent: oklch(0.275 0.014 260);
+    --brand: oklch(0.680 0.185 262);
+    --brand-soft: oklch(0.255 0.035 262);
+    --brand-border: oklch(0.380 0.075 262);
+    --brand-foreground: oklch(0.830 0.125 262);
+    --border: oklch(0.285 0.012 260);
+    --border-strong: oklch(0.365 0.014 260);
+    --input: oklch(0.320 0.012 260);
+    --success-soft: oklch(0.240 0.045 156);
+    --success-border: oklch(0.380 0.080 156);
+    --success-foreground: oklch(0.790 0.120 156);
+    --warning-soft: oklch(0.260 0.045 72);
+    --warning-border: oklch(0.410 0.085 72);
+    --warning-foreground: oklch(0.835 0.115 72);
+    --destructive-soft: oklch(0.255 0.045 25);
+    --destructive-border: oklch(0.400 0.085 25);
+    --destructive-foreground: oklch(0.800 0.125 25);
+    --info-soft: oklch(0.255 0.035 262);
+    --info-border: oklch(0.380 0.075 262);
+    --info-foreground: oklch(0.830 0.125 262);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); font-size: 14px; line-height: 1.65; overflow-x: hidden; }
+  button, th, .pill, .nowrap { white-space: nowrap; }
+
+  /* F01 Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 30;
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 0 24px; height: 56px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .brand-wrap { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .brand-mark {
+    width: 30px; height: 30px; border-radius: 8px;
+    background: var(--primary); color: var(--primary-foreground);
+    display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .brand-title { font-size: 15px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .brand-sub { font-size: 12px; color: var(--muted-foreground); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 500;
+    border: 1px solid var(--border); background: var(--secondary); color: var(--secondary-foreground);
+  }
+  .pill .dot { width: 7px; height: 7px; border-radius: 999px; background: var(--info); }
+  .pill.is-ok { background: var(--success-soft); border-color: var(--success-border); color: var(--success-foreground); }
+  .pill.is-ok .dot { background: var(--success); }
+  .pill.is-warn { background: var(--warning-soft); border-color: var(--warning-border); color: var(--warning-foreground); }
+  .pill.is-warn .dot { background: var(--warning); }
+  .pill.is-danger { background: var(--destructive-soft); border-color: var(--destructive-border); color: var(--destructive-foreground); }
+  .pill.is-danger .dot { background: var(--destructive); }
+  .pill.is-info { background: var(--info-soft); border-color: var(--info-border); color: var(--info-foreground); }
+  .pill.is-info .dot { background: var(--info); }
+
+  .btn {
+    height: 36px; padding: 0 14px; border-radius: 8px; font-size: 13px; font-weight: 500;
+    font-family: inherit; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: 1px solid var(--border-strong); background: var(--card); color: var(--foreground);
+    transition: background 0.12s ease, border-color 0.12s ease;
+  }
+  .btn:hover { background: var(--accent); }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { background: var(--primary); color: var(--primary-foreground); border-color: var(--primary); }
+  .btn-primary:hover { opacity: 0.92; background: var(--primary); }
+  .btn-brand { background: var(--brand-soft); color: var(--brand-foreground); border-color: var(--brand-border); }
+  .btn-brand:hover { background: var(--brand); color: var(--primary-foreground); border-color: var(--brand); }
+  .btn-sm { height: 32px; padding: 0 10px; font-size: 12px; }
+
+  .card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: var(--radius); box-shadow: var(--shadow-card);
+  }
+  .is-hidden { display: none !important; }
+
+  /* Inline Glossary Term Highlight */
+  .term-hl {
+    border-bottom: 1.5px dashed var(--brand);
+    color: var(--brand-foreground);
+    background: var(--brand-soft);
+    padding: 0 3px;
+    border-radius: 4px;
+    cursor: help;
+    font-weight: 500;
+    transition: background 0.12s ease;
+  }
+  .term-hl:hover { background: var(--brand-border); }
+
+  /* Floating Glossary Popover */
+  .gloss-pop {
+    position: fixed; z-index: 100; width: 320px; max-width: calc(100vw - 24px);
+    background: var(--popover); color: var(--popover-foreground);
+    border: 1px solid var(--brand-border); border-radius: 12px;
+    box-shadow: var(--shadow-popover); padding: 14px 16px;
+    display: none; flex-direction: column; gap: 8px;
+  }
+  .gloss-pop.is-open { display: flex; }
+  .gloss-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .gloss-title { font-size: 14px; font-weight: 700; }
+  .gloss-en { font-size: 11px; font-family: var(--font-mono); color: var(--muted-foreground); }
+  .gloss-plain { font-size: 13px; line-height: 1.55; }
+  .gloss-form {
+    font-size: 12px; padding: 8px 10px; border-radius: 8px;
+    background: var(--muted); border: 1px solid var(--border); color: var(--muted-foreground);
+  }
+  .gloss-form strong { color: var(--foreground); }
+  .gloss-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px; }
+
+  /* Goal Picker Screen */
+  .goal-screen { max-width: 980px; margin: 36px auto 48px; padding: 0 24px; }
+  .goal-hero { text-align: center; margin-bottom: 28px; }
+  .goal-hero h1 { font-size: 26px; font-weight: 700; margin: 12px 0 8px; line-height: 1.3; }
+  .goal-hero p { font-size: 14px; color: var(--muted-foreground); max-width: 640px; margin: 0 auto; }
+  .goal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 20px; }
+  .goal-card {
+    padding: 20px; text-align: left; cursor: pointer;
+    display: flex; flex-direction: column; gap: 10px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .goal-card:hover { border-color: var(--brand); transform: translateY(-2px); }
+  .goal-card.is-picked { border-color: var(--brand); background: var(--brand-soft); }
+  .goal-icon {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: var(--secondary); border: 1px solid var(--border);
+    display: inline-flex; align-items: center; justify-content: center; color: var(--brand-foreground);
+  }
+  .goal-name { font-size: 16px; font-weight: 700; }
+  .goal-desc { font-size: 13px; color: var(--muted-foreground); line-height: 1.55; flex: 1; }
+  .goal-tags { display: flex; gap: 6px; flex-wrap: wrap; }
+  .custom-goal-box {
+    padding: 16px 20px; display: flex; align-items: center; gap: 12px; flex-wrap: wrap;
+  }
+  .text-input {
+    flex: 1; min-width: 0; height: 36px; padding: 0 12px; border-radius: 8px;
+    border: 1px solid var(--input); background: var(--card); color: var(--foreground);
+    font-size: 13px; font-family: inherit;
+  }
+  .text-input:focus { outline: 2px solid var(--brand-border); border-color: var(--brand); }
+
+  /* Learning Workspace (P03 Master-Detail) */
+  .goal-banner {
+    max-width: 1360px; margin: 16px auto 0; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  }
+  .goal-banner-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; font-size: 13px; }
+  .tip-pill {
+    font-size: 12px; color: var(--brand-foreground); background: var(--brand-soft);
+    border: 1px solid var(--brand-border); border-radius: 999px; padding: 4px 12px;
+  }
+
+  .shell {
+    max-width: 1360px; margin: 14px auto 40px; padding: 0 24px;
+    display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 20px; align-items: start;
+  }
+  .sidebar { position: sticky; top: 72px; overflow: hidden; }
+  .sidebar-head { padding: 14px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .sidebar-title { font-size: 13px; font-weight: 600; }
+  .progress-wrap { padding: 10px 16px; border-bottom: 1px solid var(--border); background: var(--muted); }
+  .progress-row { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted-foreground); margin-bottom: 6px; }
+  .progress-track { height: 6px; background: var(--border); border-radius: 999px; overflow: hidden; }
+  .progress-fill { height: 100%; background: var(--brand); border-radius: 999px; transition: width 0.2s ease; }
+
+  .level-group-label {
+    padding: 10px 12px 4px; font-size: 11px; font-weight: 600;
+    color: var(--muted-foreground); display: flex; align-items: center; justify-content: space-between;
+  }
+  .level-list { max-height: calc(100vh - 230px); overflow-y: auto; padding: 6px 8px 12px; display: flex; flex-direction: column; gap: 4px; }
+  .level-item {
+    width: 100%; text-align: left; padding: 10px 12px; border-radius: 8px;
+    border: 1px solid transparent; background: transparent; color: var(--foreground);
+    cursor: pointer; display: flex; align-items: flex-start; gap: 10px; white-space: normal;
+  }
+  .level-item:hover { background: var(--accent); }
+  .level-item.is-active { background: var(--brand-soft); border-color: var(--brand-border); }
+  .level-item.is-locked { opacity: 0.58; }
+  .level-idx {
+    width: 24px; height: 24px; border-radius: 6px; font-size: 11px; font-weight: 700;
+    font-family: var(--font-mono); flex-shrink: 0; margin-top: 1px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--secondary); color: var(--muted-foreground); border: 1px solid var(--border);
+  }
+  .level-item.is-done .level-idx { background: var(--success-soft); color: var(--success-foreground); border-color: var(--success-border); }
+  .level-item.is-active .level-idx { background: var(--brand); color: var(--primary-foreground); border-color: var(--brand); }
+  .level-meta { min-width: 0; flex: 1; }
+  .level-name { font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .level-sub { font-size: 11px; color: var(--muted-foreground); line-height: 1.4; margin-top: 2px; }
+
+  /* Detail main */
+  .detail { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+  .detail-head { padding: 20px 24px; display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+  .detail-head-left { flex: 1; min-width: 0; }
+  .detail-kicker { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; flex-wrap: wrap; }
+  .detail-title { font-size: 20px; font-weight: 700; line-height: 1.3; margin-bottom: 6px; }
+  .detail-one-liner { font-size: 14px; color: var(--muted-foreground); }
+  .detail-head-right { flex-shrink: 0; display: flex; align-items: center; gap: 8px; }
+
+  .section-card { padding: 20px 24px; min-width: 0; transition: box-shadow 0.25s ease, border-color 0.25s ease; }
+  .section-card.is-flash { border-color: var(--brand); box-shadow: 0 0 0 3px var(--brand-border); }
+  .section-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+  .section-title { font-size: 15px; font-weight: 600; display: flex; align-items: center; gap: 8px; min-width: 0; }
+  .section-sub { font-size: 12px; color: var(--muted-foreground); }
+
+  .story-box {
+    padding: 16px 18px; border-radius: 10px; background: var(--muted); border: 1px solid var(--border);
+    font-size: 14px; line-height: 1.75; margin-bottom: 14px;
+  }
+  .points-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .point-card {
+    padding: 14px 16px; border-radius: 8px; background: var(--card); border: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .point-kicker { font-size: 11px; font-weight: 600; color: var(--brand-foreground); }
+  .point-title { font-size: 14px; font-weight: 600; }
+  .point-desc { font-size: 13px; color: var(--muted-foreground); line-height: 1.6; }
+
+  .terms-bar {
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--border); font-size: 12px;
+  }
+
+  /* Live sandbox */
+  .lab-banner {
+    padding: 10px 14px; border-radius: 8px; background: var(--brand-soft); border: 1px solid var(--brand-border);
+    font-size: 13px; color: var(--foreground); margin-bottom: 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  }
+  .lab-controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 14px; }
+  .lab-input-row { display: flex; gap: 8px; align-items: center; }
+  .preset-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .preset-chip {
+    height: 28px; padding: 0 10px; border-radius: 999px; font-size: 12px;
+    border: 1px solid var(--border); background: var(--secondary); color: var(--secondary-foreground);
+    cursor: pointer; white-space: nowrap;
+  }
+  .preset-chip:hover { border-color: var(--brand-border); color: var(--brand-foreground); background: var(--brand-soft); }
+  .threshold-row {
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    padding: 10px 14px; border-radius: 8px; background: var(--muted); border: 1px solid var(--border); font-size: 12px;
+  }
+  .stepper { display: inline-flex; align-items: center; gap: 6px; }
+  .step-val { font-family: var(--font-mono); font-weight: 700; min-width: 44px; text-align: center; }
+
+  .compare-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+  .mode-col {
+    border: 1px solid var(--border); border-radius: 8px; padding: 14px; background: var(--background);
+    display: flex; flex-direction: column; gap: 10px; min-width: 0;
+  }
+  .mode-col.is-best { border-color: var(--brand-border); background: var(--card); }
+  .mode-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+  .mode-name { font-size: 13px; font-weight: 700; }
+  .mode-metric-row { display: flex; gap: 10px; font-size: 12px; color: var(--muted-foreground); flex-wrap: wrap; }
+  .mode-metric-row strong { color: var(--foreground); font-family: var(--font-mono); }
+  .mode-answer {
+    font-size: 12px; line-height: 1.6; padding: 10px; border-radius: 6px;
+    background: var(--muted); border: 1px solid var(--border); white-space: pre-wrap; word-break: break-word;
+  }
+  .hit-list { display: flex; flex-direction: column; gap: 6px; }
+  .hit-item {
+    font-size: 11px; padding: 8px; border-radius: 6px; background: var(--card);
+    border: 1px solid var(--border); word-break: break-word;
+  }
+  .hit-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; font-weight: 600; margin-bottom: 4px; }
+  .hit-score-badge { flex-shrink: 0; white-space: nowrap; font-family: var(--font-mono); color: var(--brand-foreground); }
+  .hit-scores { color: var(--muted-foreground); margin-bottom: 4px; display: flex; gap: 8px; flex-wrap: wrap; }
+
+  /* Collapsible live code drawer */
+  .code-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    padding: 10px 14px; background: var(--muted); border: 1px solid var(--border);
+    border-bottom: none; border-radius: 8px 8px 0 0; font-size: 12px; flex-wrap: wrap;
+  }
+  .code-path { font-family: var(--font-mono); font-weight: 600; color: var(--brand-foreground); word-break: break-all; }
+  .code-box {
+    background: var(--background); border: 1px solid var(--border); border-radius: 0 0 8px 8px;
+    overflow-x: auto; max-height: 300px; overflow-y: auto;
+    font-family: var(--font-mono); font-size: 12px; line-height: 1.55;
+  }
+  .code-line { display: flex; padding: 1px 12px 1px 0; }
+  .code-line.is-focus { background: var(--brand-soft); }
+  .code-no {
+    width: 48px; flex-shrink: 0; text-align: right; padding-right: 12px;
+    color: var(--muted-foreground); user-select: none; border-right: 1px solid var(--border); margin-right: 12px;
+  }
+  .code-txt { white-space: pre; }
+
+  .pitch-box {
+    padding: 14px 16px; border-radius: 8px; background: var(--brand-soft);
+    border: 1px solid var(--brand-border); font-size: 13px; line-height: 1.75;
+  }
+
+  .mobile-select-wrap { display: none; padding: 10px 16px 0; }
+  .mobile-select {
+    width: 100%; height: 38px; padding: 0 12px; border-radius: 8px;
+    border: 1px solid var(--input); background: var(--card); color: var(--foreground);
+    font-size: 13px; font-family: inherit;
+  }
+
+  @media (max-width: 980px) {
+    .topbar { padding: 0 16px; }
+    .brand-sub, #status-pill { display: none; }
+    .goal-screen { margin: 20px auto 32px; padding: 0 16px; }
+    .goal-grid, .points-grid, .compare-grid { grid-template-columns: 1fr; }
+    .goal-banner { padding: 0 16px; }
+    .mobile-select-wrap { display: block; }
+    .shell { grid-template-columns: 1fr; padding: 0 16px; gap: 12px; }
+    .sidebar { display: none; }
+    .detail-head { padding: 16px; flex-direction: column; }
+    .section-card { padding: 16px; }
+    .section-head { flex-direction: column; align-items: flex-start; gap: 6px; }
+    .lab-input-row { flex-direction: column; align-items: stretch; }
+  }
+</style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-wrap">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/><path d="M8 7h8"/><path d="M8 11h6"/></svg>
+      </div>
+      <div style="min-width:0">
+        <div class="brand-title">跟着代码学 AI 名词与对外讲解手册 V0.2</div>
+        <div class="brand-sub">先选你想做什么 → 5 关零基础通关 → 进阶拆源码 · 所有陌生词悬停出白话 + 一键去实操</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <span class="pill is-ok" id="status-pill"><span class="dot"></span><span id="status-txt">本地真引擎连接中...</span></span>
+      <button type="button" class="btn btn-sm is-hidden" id="btn-change-goal">换学习方向</button>
+      <button type="button" class="btn btn-sm" id="btn-theme">深色模式</button>
+    </div>
+  </header>
+
+  <!-- Step 0: Goal Onboarding Screen -->
+  <section class="goal-screen" id="goal-screen">
+    <div class="goal-hero">
+      <span class="pill is-info"><span class="dot"></span>零基础友好 · 不背公式 · 全页黑话点读</span>
+      <h1>先别看一堆名词，先告诉我：你最想用 AI 做什么？</h1>
+      <p>选一个你的真实目标，系统会按你的方向定制「5 关零基础通关」；学完自动解锁进阶工程关。页面里任何看不懂的词，鼠标放上去立刻出大白话，还能一键跳去实操看它到底长啥样。</p>
+    </div>
+
+    <div class="goal-grid" id="goal-grid"></div>
+
+    <div class="card custom-goal-box">
+      <span style="font-size:13px;font-weight:600">或者写一句你自己的目标：</span>
+      <input type="text" class="text-input" id="custom-goal-input" placeholder="例如：我想用公司的售后手册搭一个绝不胡说的客服助手" />
+      <button type="button" class="btn btn-primary" id="btn-start-custom">按我的目标生成 5 关路线</button>
+    </div>
+  </section>
+
+  <!-- Main 5-Stage + Advanced Learning Workspace -->
+  <div id="workspace-screen" class="is-hidden">
+    <div class="goal-banner">
+      <div class="goal-banner-left">
+        <span class="pill is-info"><span class="dot"></span>当前目标</span>
+        <strong id="active-goal-label"></strong>
+      </div>
+      <span class="tip-pill">小提示：任何带蓝色虚线的词，鼠标放上去看白话解释，点「去实操看看」立刻看真效果</span>
+    </div>
+
+    <div class="mobile-select-wrap">
+      <select class="mobile-select" id="mobile-level-select" aria-label="选择关卡"></select>
+    </div>
+
+    <main class="shell">
+      <aside class="card sidebar">
+        <div class="sidebar-head">
+          <span class="sidebar-title">通关路线图</span>
+          <span class="pill is-info" id="progress-badge">0 / 5 基础关</span>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-row"><span>零基础 5 关进度</span><span id="progress-pct">0%</span></div>
+          <div class="progress-track"><div class="progress-fill" id="progress-fill" style="width:0%"></div></div>
+        </div>
+        <div class="level-list" id="level-list"></div>
+      </aside>
+
+      <section class="detail">
+        <div class="card detail-head">
+          <div class="detail-head-left">
+            <div class="detail-kicker">
+              <span class="pill is-info" id="lv-badge">基础关</span>
+              <span class="pill" id="lv-time">约 2 分钟</span>
+            </div>
+            <h1 class="detail-title" id="lv-title">加载中...</h1>
+            <p class="detail-one-liner" id="lv-goal-angle"></p>
+          </div>
+          <div class="detail-head-right">
+            <button type="button" class="btn btn-sm" id="btn-prev">上一关</button>
+            <button type="button" class="btn btn-sm" id="btn-next">下一关</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-pass-level">本关搞懂了</button>
+          </div>
+        </div>
+
+        <!-- 1. Plain Story & 3 Core Takeaways -->
+        <div class="card section-card">
+          <div class="section-head">
+            <h2 class="section-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+              一、先用生活大白话看懂这一关
+            </h2>
+            <span class="section-sub">鼠标放到蓝色虚线词上，原地弹白话 + 去实操按钮</span>
+          </div>
+          <div class="story-box" id="lv-story"></div>
+          <div class="points-grid" id="lv-points"></div>
+          <div class="terms-bar" id="lv-terms-bar"></div>
+        </div>
+
+        <!-- 2. Hands-on Live Sandbox -->
+        <div class="card section-card" id="sandbox-card">
+          <div class="section-head">
+            <h2 class="section-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              二、亲手点一下：看它在真实系统里长什么样
+            </h2>
+            <span class="section-sub">真调用本地 rag-serving-kit，0 元零门槛实操</span>
+          </div>
+          <div class="lab-banner" id="lab-mission-banner">
+            <span id="lab-mission-text"></span>
+            <span class="pill is-info" id="lab-focus-pill">当前演示词</span>
+          </div>
+          <div class="lab-controls">
+            <div class="lab-input-row">
+              <input type="text" class="text-input" id="lab-query" placeholder="输入任何你想测试的问题..." />
+              <button type="button" class="btn btn-primary" id="btn-run-compare">跑三套方案对比</button>
+            </div>
+            <div class="preset-row" id="lab-presets"></div>
+            <div class="threshold-row">
+              <div>
+                <strong>门禁及格线（<span class="term-hl" data-gloss="min_retrieval_score">min_retrieval_score</span>）</strong>：低于这个分就不叫实习生出场、直接拒答
+              </div>
+              <div class="stepper">
+                <button type="button" class="btn btn-sm" id="btn-th-minus">-0.05</button>
+                <span class="step-val" id="th-val">0.22</span>
+                <button type="button" class="btn btn-sm" id="btn-th-plus">+0.05</button>
+                <button type="button" class="btn btn-sm" id="btn-th-reset">重置</button>
+              </div>
+            </div>
+          </div>
+          <div class="compare-grid" id="compare-grid"></div>
+        </div>
+
+        <!-- 3. Goal-tailored Talking Script + Optional Live Source Code -->
+        <div class="card section-card" id="code-card">
+          <div class="section-head">
+            <h2 class="section-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+              三、这一关怎么对外讲 &amp; 背后的真实代码
+            </h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <button type="button" class="btn btn-sm" id="btn-copy-pitch">复制对外话术</button>
+              <button type="button" class="btn btn-brand btn-sm" id="btn-toggle-code">展开背后真实代码</button>
+            </div>
+          </div>
+          <div class="pitch-box" id="lv-pitch"></div>
+          <div id="code-drawer" class="is-hidden" style="margin-top:14px">
+            <div class="code-meta">
+              <span class="code-path" id="d-code-file">01_rag_engine/...</span>
+              <div style="display:flex;align-items:center;gap:8px">
+                <span class="section-sub" id="d-code-note"></span>
+                <button type="button" class="btn btn-sm" id="btn-reload-code">刷新源码</button>
+              </div>
+            </div>
+            <div class="code-box" id="d-code-box"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Floating Inline Glossary Popover -->
+  <div class="gloss-pop" id="gloss-pop" role="tooltip" aria-hidden="true">
+    <div class="gloss-head">
+      <span class="gloss-title" id="gp-title"></span>
+      <span class="gloss-en" id="gp-en"></span>
+    </div>
+    <div class="gloss-plain" id="gp-plain"></div>
+    <div class="gloss-form" id="gp-form"></div>
+    <div class="gloss-foot">
+      <span style="font-size:11px;color:var(--muted-foreground)" id="gp-where"></span>
+      <button type="button" class="btn btn-primary btn-sm" id="gp-practice-btn">去实操看看 →</button>
+    </div>
+  </div>
+
+<script>
+const GOALS = [
+  {
+    id: 'freelance',
+    title: '对外接单 / 搭企业防瞎编知识库',
+    desc: '帮中小公司把制度、手册、售后表做成绝不胡说、句句可查证的 AI 助手，拿 50 题成绩单去报价验收。',
+    tags: ['接单变现', '表不切碎', '50题验收'],
+    pitchRole: '给老板/客户报价话术',
+    icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'
+  },
+  {
+    id: 'interview',
+    title: '学透高频 AI 名词 / 准备面试与进阶',
+    desc: '彻底听懂 Embedding、BM25、RRF、Reranker、Recall、MRR、消融实验，并能说出每一行代码怎么实现。',
+    tags: ['扫盲专有名词', '对应源码', '面试追问'],
+    pitchRole: '给面试官/技术总监话术',
+    icon: '<path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/>'
+  },
+  {
+    id: 'beginner',
+    title: '零基础入门 / 先把 RAG 彻底搞明白',
+    desc: '不想一上来被英文和公式劝退，先用「实习生开卷考试」的生活画面 + 动手点几下，20 分钟建立真正直觉。',
+    tags: ['纯大白话', '5关通关', '零压力'],
+    pitchRole: '一句话讲给朋友听',
+    icon: '<circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/>'
+  }
+];
+
+/* 24-term interactive glossary: hover = plain meaning + concrete shape + "去实操看看" jump */
+const GLOSSARY = {
+  RAG: {
+    name: 'RAG（检索增强生成）', en: 'Retrieval-Augmented Generation',
+    plain: '给聪明但没看过你家资料的大模型改成「开卷考试」：先翻卡片，再照卡片答。',
+    form: '在你的项目里，它就是「剪卡 ingest.py → 找卡 retriever.py → 防瞎编作答 generator.py」三步流水线。',
+    where: '全局架构',
+    practice: { query: '试用期最长可以约定几个月？工资最低给多少？', threshold: 0.22, mission: '亲眼看一次完整的「开卷考试」：系统先翻出劳动法卡片，再照卡总结并标注出处。', file: 'generator.py', start: 127, end: 158, focus: [134, 139, 159] }
+  },
+  LLM: {
+    name: '大模型（实习生）', en: 'Large Language Model',
+    plain: '像 DeepSeek / GPT 这种能聊天写文章的 AI，聪明会归纳，但没读过你公司的私有文件。',
+    form: '在系统里它只干最后一步：接过管理员递来的 3 张大卡片，用人话总结出清晰答案。',
+    where: 'generator.py',
+    practice: { query: '公司克扣工资或者拖欠工资，员工怎么维权？', threshold: 0.22, mission: '看最后生成的答案框：实习生只依据管理员找出的卡片来组织条理清楚的回复。', file: 'generator.py', start: 96, end: 126, focus: [101, 106, 111] }
+  },
+  Token: {
+    name: 'Token（计费字数单位）', en: 'Token',
+    plain: '大模型按它收费的“字数门票”：大约 1 个汉字 ≈ 1~1.5 个 Token，喂得越少越省钱。',
+    form: '不把 10 万字整本书喂给大模型，只喂最准的 3 张卡（几百字），Token 费直降 95%。',
+    where: 'generator.py',
+    practice: { query: '2026年贵州茅台股票分红方案是什么？', threshold: 0.22, mission: '看拒答效果：库外问题被管理员提前拦住，连大模型都不调，Token 消耗直接为 0！', file: 'generator.py', start: 135, end: 168, focus: [139, 165, 167] }
+  },
+  Prompt: {
+    name: '提示词（给实习生的考场纪律）', en: 'System Prompt',
+    plain: '写给大模型看的“任务说明书与纪律条文”，规定它必须怎么答、绝不能瞎编。',
+    form: '在 generator.py 顶部，是一段 4 条纪律的纯中文文字，强制要求每句带 [文档#章节]。',
+    where: 'generator.py L15',
+    practice: { query: '试用期最长可以约定几个月？工资最低给多少？', threshold: 0.22, mission: '展开下方代码即可亲眼看到我们给实习生立的 4 条考场纪律（SYSTEM_PROMPT）。', file: 'generator.py', start: 15, end: 24, focus: [15, 16, 17, 18], openCode: true }
+  },
+  temperature: {
+    name: '温度（发散度）', en: 'temperature',
+    plain: '控制 AI 有多“爱自由发挥”：0.8 适合写诗讲故事，知识库问答必须压到 0.1 让它老实照抄。',
+    form: '在 generator.py 里就是一行配置："temperature": 0.1。',
+    where: 'generator.py L103',
+    practice: { query: '法定月计薪天数是多少天？', threshold: 0.22, mission: '展开代码看第 103 行："temperature": 0.1，把实习生的自由发挥锁到最低。', file: 'generator.py', start: 96, end: 115, focus: [103], openCode: true }
+  },
+  '父子分块': {
+    name: '父子分块（小卡找、大卡读）', en: 'Parent-Child Chunking',
+    plain: '同一段书存成两套卡：320 字小卡给管理员精准搜，搜到后把 1100 字大卡递给实习生读全貌。',
+    form: '你的文件柜目前存着 30 张大卡（Parent）和 36 张小卡（Child），每张小卡背面都记着 parent_id。',
+    where: 'ingest.py L138',
+    practice: { query: '试用期最长可以约定几个月？工资最低给多少？', threshold: 0.22, mission: '实测：管理员精准搜到 320 字小卡片，回答时顺着 parent_id 读取完整上下文。', file: 'ingest.py', start: 168, end: 214, focus: [173, 198, 200], openCode: true }
+  },
+  '原子表格': {
+    name: '原子表格（护表格不腰斩）', en: 'Atomic Table',
+    plain: '遇到 Markdown 表格整张打包保护，宁可超字数也绝不把表头和数据行从中间劈开。',
+    form: '命中卡片标题后面带 [表格] 标签的就是完整保留的整张表（全库共 7 张完整表）。',
+    where: 'ingest.py L42',
+    practice: { query: '工作日、休息日和法定节假日加班费分别按百分之多少算？', threshold: 0.22, mission: '实测加班费表：观察下方命中的卡片带 [表格] 标记，150%/200%/300% 和表头完整在一起！', file: 'ingest.py', start: 42, end: 76, focus: [42, 60, 65], openCode: true }
+  },
+  '章节面包屑': {
+    name: '章节面包屑（给卡片戴帽子）', en: 'Heading Breadcrumb',
+    plain: '把大标题 > 小标题硬写到每张卡片第一行，防止切出来一句「6 个月」不知道是试用期还是医疗期。',
+    form: '每张卡片正文第一行都是 【文档名 > 一级标题 > 二级标题】，既是检索线索又是出处编号。',
+    where: 'ingest.py L79',
+    practice: { query: '工作年限10年以下在本单位满5年医疗期几个月？', threshold: 0.22, mission: '实测医疗期：看命中片段第一行的 【... > 四、法定医疗期】，帽子一戴绝不会串到试用期！', file: 'ingest.py', start: 79, end: 110, focus: [97, 102, 104], openCode: true }
+  },
+  SQLite: {
+    name: 'SQLite（单文件本地文件柜）', en: 'SQLite Database',
+    plain: '不需要装任何大型数据库软件，就是一个普通的 .sqlite3 本地文件，专门整齐存放切好的卡片。',
+    form: '它就在你的硬盘里：01_rag_engine/data/index/rag_index.sqlite3（只有 220 KB）。',
+    where: 'ingest.py',
+    practice: { query: '年休假天数按工龄怎么算？', threshold: 0.22, mission: '顶部绿灯显示的「30父/36子块」，就是从本地单个 SQLite 文件里秒读出来的。', file: 'ingest.py', start: 260, end: 325, focus: [265, 275], openCode: true }
+  },
+  Embedding: {
+    name: 'Embedding 向量检索（左腿·查意思）', en: 'Embedding Vector',
+    plain: '把文字翻译成一串「意思坐标」，让电脑听懂「被炒鱿鱼」和「解除劳动合同」是一回事。',
+    form: '结果卡片里的「查意思」分值（0~1），就是左腿给这张卡片打的语义相似度分。',
+    where: 'retriever.py L159',
+    practice: { query: '公司没给我交社保我可以主动离职要补偿吗？', threshold: 0.22, mission: '看最左列「1. 只查意思」以及每条结果的「查意思」分值：口语问法靠它兜底。', file: 'retriever.py', start: 159, end: 210, focus: [167, 185, 190], openCode: true }
+  },
+  '余弦相似度': {
+    name: '余弦相似度（比两根箭头的夹角）', en: 'Cosine Similarity',
+    plain: '把两段话变成两根箭头：方向完全一致（0°）= 1.0 分，毫不相干（90°）= 0.0 分。',
+    form: '在 retriever.py 第 158 行就是一行连乘求和：sum(x * y for x, y in zip(a, b))。',
+    where: 'retriever.py L152',
+    practice: { query: '公司没给我交社保我可以主动离职要补偿吗？', threshold: 0.22, mission: '看最左列得分（0~1 之间），那就是两段话做余弦相似度算出的结果。', file: 'retriever.py', start: 152, end: 162, focus: [152, 158], openCode: true }
+  },
+  BM25: {
+    name: 'BM25 关键词检索（右腿·查字眼）', en: 'Okapi BM25',
+    plain: '纯 Python 写的超级加强版 Ctrl+F（0 Token 免费），专抓精确数字、产品型号和法条编号。',
+    form: '结果卡片里的「查字眼」分值（可能高达十几到几十），遇到 21.75、12333、2N 时威力爆表。',
+    where: 'retriever.py L103',
+    practice: { query: '21.75 天月计薪天数怎么来的？', threshold: 0.22, mission: '实测精确数字题：重点看每张命中卡的「查字眼」高分，纯向量很容易漏，BM25 一抓一个准！', file: 'retriever.py', start: 103, end: 148, focus: [119, 139, 141], openCode: true }
+  },
+  IDF: {
+    name: '逆文档频率（物以稀为贵系数）', en: 'Inverse Document Frequency',
+    plain: '越罕见的词权重越高：「公司」到处都有不值钱，「12333」「21.75」全库罕见，命中一次分爆表。',
+    form: '在 BM25Index 初始化时提前算好存成字典 self.idf，查询时直接查表。',
+    where: 'retriever.py L119',
+    practice: { query: '12333 投诉和劳动仲裁时效是多久？', threshold: 0.22, mission: '搜罕见编号 12333：IDF 给罕见词极高权重，把正确维权卡片瞬间顶到第 1 名！', file: 'retriever.py', start: 114, end: 126, focus: [119, 120, 121], openCode: true }
+  },
+  RRF: {
+    name: '倒数排名融合（公平合并两张榜）', en: 'Reciprocal Rank Fusion',
+    plain: '左腿和右腿打分单位不同，干脆不比分数只比名次：每张卡得分 = 1 ÷ (60 + 名次) 两边相加。',
+    form: '把「查意思前 12 名」和「查字眼前 12 名」公平合成一张候选池榜单，只需 6 行代码。',
+    where: 'retriever.py L345',
+    practice: { query: '竞业限制最长几年？不给补偿协议还有效吗？', threshold: 0.22, mission: '对比第 1 列（只查意思）和第 2 列（双腿 RRF 融合）：两边都看好的卡片会稳稳升到最前。', file: 'retriever.py', start: 345, end: 355, focus: [345, 349, 351, 353], openCode: true }
+  },
+  '绝对饱和定标': {
+    name: '绝对饱和定标（防噪音冲穿门禁）', en: 'Absolute Score Calibration',
+    plain: '绝不用“本轮最高分”当分母归一化，改用固定公式 分 ÷ (分 + 12)，防止无关噪音被放大成满分。',
+    form: '这是我们亲手踩过的坑：改完这一行后，8 道库外陷阱题拒答准确率立刻恢复到 100%。',
+    where: 'retriever.py L362',
+    practice: { query: '2026年贵州茅台股票分红方案是什么？', threshold: 0.22, mission: '实测茅台陷阱题：看中间列（双腿融合）的最高分被死死压在及格线以下，绝不虚高！', file: 'retriever.py', start: 355, end: 374, focus: [362, 363, 364], openCode: true }
+  },
+  Reranker: {
+    name: '交叉精排模型（终面官）', en: 'Cross-Encoder Reranker',
+    plain: '把「用户原问题 + 前 12 张候选卡」摆同一张桌上逐字精审，踢掉答非所问的伪装卡，挑出真第 1 名。',
+    form: '结果卡片里最右列和「终面官」分数：无关题直接砸到 0.000，真答案拉高到 0.5~0.9。',
+    where: 'retriever.py L215',
+    practice: { query: '怎么用 PyTorch 在 RTX 5070 上微调视频生成模型？', threshold: 0.05, mission: '重现你刚才发现的神奇现象：就算把门槛降到 0.05，左两列已破防胡说，最右列终面官仍打 0.000 死守拒答！', file: 'retriever.py', start: 215, end: 256, focus: [215, 223, 249], openCode: true }
+  },
+  '确定性拒答门禁': {
+    name: '确定性拒答门禁（调用前硬拦截）', en: 'Deterministic Refusal Gate',
+    plain: '不靠提示词求 AI 诚实，而是 Python 代码在调大模型前先检查：最高分 < 及格线就直接拒答。',
+    form: '就是 generator.py 里一道 if top_score < threshold 判断：既零幻觉又省下 100% 大模型费。',
+    where: 'generator.py L139',
+    practice: { query: '怎么用 PyTorch 在 RTX 5070 上微调视频生成模型？', threshold: 0.22, mission: '试着狂点 -0.05 把及格线降到 0.05，亲眼对比「有门禁」和「拆门禁」的翻车现场！', file: 'generator.py', start: 132, end: 158, focus: [139, 140, 149], openCode: true }
+  },
+  min_retrieval_score: {
+    name: '拒答及格线阈值', en: 'min_retrieval_score',
+    plain: '决定卡片“够不够格让实习生作答”的分数线（默认 0.22）：设太高会误伤好问题，设太低会放进瞎编。',
+    form: '就是下面沙盒里你可以用 -0.05 / +0.05 实时拧动的旋钮！',
+    where: 'config.py',
+    practice: { query: '怎么用 PyTorch 在 RTX 5070 上微调视频生成模型？', threshold: 0.05, mission: '已自动帮你把门槛调低到 0.05，观察前两列如何瞬间失守；再点「重置」恢复 0.22 对比！', file: 'config.py', start: 1, end: 45, focus: [20, 21, 22], openCode: true }
+  },
+  '引文白名单': {
+    name: '引文白名单核验（交卷查假证）', en: 'Citation Verification',
+    plain: '实习生交卷后，代码核对它写的每个 [文档#章节]：不在刚才递进去的 3 张卡名单里的假证，当场删掉。',
+    form: 'generator.py 里只有 8 行代码（verify_citations），保证客户看到的每一条出处 100% 真实。',
+    where: 'generator.py L38',
+    practice: { query: '公司克扣工资或者拖欠工资，员工怎么维权？', threshold: 0.22, mission: '看答案末尾的 [06_劳动争议维权与仲裁时效流程.md#...]，每一条都经过白名单核验。', file: 'generator.py', start: 38, end: 49, focus: [38, 40, 44], openCode: true }
+  },
+  'Recall@5': {
+    name: 'Recall@5（前 5 召回率）', en: 'Recall at Top 5',
+    plain: '考卷里 42 道正经题，管理员找出的前 5 张卡片里「包含正确答案」的占比——管的是漏没漏找。',
+    form: '我们的 50 题考卷里：纯向量 97.6%（41/42）→ 混合+精排 100.0%（42/42 全找齐）。',
+    where: 'eval/run_eval.py L28',
+    practice: { query: '年休假未休满怎么折算工资？300% 包含正常工资吗？', threshold: 0.22, mission: '展开代码看 _hit_rank 如何判断前 5 名里有没有命中正确答案文档和关键词。', file: 'eval/run_eval.py', start: 28, end: 42, focus: [28, 31, 35], openCode: true }
+  },
+  MRR: {
+    name: 'MRR（平均倒数排名）', en: 'Mean Reciprocal Rank',
+    plain: '管「正确答案排得够不够靠前」：排第 1 记 1.0 分、排第 2 记 0.5 分、排第 5 记 0.2 分，越接近 1 越稳。',
+    form: '同样是前 5 名找到，MRR 能把“第 1 名就找对（0.976）”和“勉强排第 4（0.25）”一眼区分开。',
+    where: 'eval/run_eval.py L80',
+    practice: { query: '法定休假日加班能安排调休不给加班费吗？', threshold: 0.22, mission: '看右列是不是第 1 条（#1）就直接命中加班费表——排 #1 就是 MRR 满分 1.0！', file: 'eval/run_eval.py', start: 75, end: 112, focus: [81, 82, 109], openCode: true }
+  },
+  '消融实验': {
+    name: '消融实验（控制变量比武）', en: 'Ablation Study',
+    plain: '固定同一套 50 题考卷，每次只多开一个模块（只查意思 → 双腿融合 → 加终面官），用数据证明值不值钱。',
+    form: '你下方看到的这「三列同题对比」，就是单题版消融实验；run_eval.py 是 50 题批量版。',
+    where: 'eval/run_eval.py L140',
+    practice: { query: '21.75 天月计薪天数怎么来的？', threshold: 0.22, mission: '把三列摆一起就是消融实验：同一道题，清楚看到每加一层技术带来的真实变化。', file: 'eval/run_eval.py', start: 140, end: 165, focus: [149, 152, 155], openCode: true }
+  },
+  'Top-K': {
+    name: 'Top-K（取前几名）', en: 'Top-K Candidates',
+    plain: '搜完之后只留分数最高的前 K 张卡片（比如海选留 Top-12，最后递给实习生只留 Top-3）。',
+    form: 'K 越大越不容易漏，但喂给实习生的废话越多越贵，所以常用「海选 12 → 精排取 3」。',
+    where: 'retriever.py L321',
+    practice: { query: '产假有多少天？孕期公司能辞退我吗？', threshold: 0.22, mission: '下面每列只展示最准的 Top-3 卡片，既省 Token 又信息干净。', file: 'retriever.py', start: 318, end: 335, focus: [321, 322, 323], openCode: true }
+  },
+  overlap: {
+    name: '重叠区（防句尾切偏）', en: 'Chunk Overlap',
+    plain: '剪长段落时，让下一张小卡开头多抄上一张小卡末尾的 60 个字，防止关键一句话正好卡在剪刀口。',
+    form: '在 ingest.py 里设为 child_overlap=60，就像拼图边缘留一点重合齿。',
+    where: 'ingest.py L112',
+    practice: { query: '未签书面劳动合同双倍工资最多赔几个月？', threshold: 0.22, mission: '展开代码看 _split_long_paragraph，60 字重叠区保证句子不会在边界被切残。', file: 'ingest.py', start: 112, end: 136, focus: [112, 117, 134], openCode: true }
+  },
+  vector: {
+    name: 'vector（纯向量检索模式）', en: 'Vector-Only Mode',
+    plain: '只靠左腿 Embedding 语义找卡片，不用 BM25 也不加 Reranker——能听懂大白话，但对精确数字和门禁区分度较弱。',
+    form: '对应 50 题考卷基线：Recall@5 97.6%，但误拒率高达 31.0%。',
+    where: 'retriever.py L325',
+    practice: { query: '21.75 天月计薪天数怎么来的？', threshold: 0.22, mission: '对比第 1 列 vector 和第 3 列 hybrid_rerank 在精确数字题上的得分差距。', file: 'retriever.py', start: 324, end: 334, focus: [325, 329], openCode: true }
+  },
+  hybrid: {
+    name: 'hybrid（双路混合检索模式）', en: 'BM25 + Vector RRF Mode',
+    plain: '同时开启 Embedding（查意思）+ BM25（查字眼），用 RRF 按名次合并候选，再做绝对饱和定标。',
+    form: '不加 Reranker 的高性价比中间档，兼顾口语和精确编号。',
+    where: 'retriever.py L355',
+    practice: { query: '竞业限制最长几年？不给补偿协议还有效吗？', threshold: 0.22, mission: '对比第 1 列 vector 和第 2 列 hybrid：双路融合把精准条款拉得更稳。', file: 'retriever.py', start: 355, end: 374, focus: [355, 362, 363], openCode: true }
+  },
+  hybrid_rerank: {
+    name: 'hybrid_rerank（混合+精排完整模式）', en: 'Hybrid + Cross-Encoder Rerank',
+    plain: '双路海选出前 12 名后，再请 Cross-Encoder 终面官逐字精审打分——生产级推荐默认档。',
+    form: '50 题考卷冠军：Recall@5 100.0%、MRR 0.976、拒答 100%、误拒仅 2.4%。',
+    where: 'retriever.py L376',
+    practice: { query: '怎么用 PyTorch 在 RTX 5070 上微调视频生成模型？', threshold: 0.05, mission: '即使门槛降到 0.05，hybrid_rerank 依然给出 0.000 守住拒答底线！', file: 'retriever.py', start: 376, end: 394, focus: [377, 378, 385], openCode: true }
+  },
+  top_score: {
+    name: 'top_score（第 1 名综合分）', en: 'Top Retrieval Score',
+    plain: '本次检索排第 1 名那张卡片的最终相关度分（0~1）。门禁就是拿它和 min_retrieval_score 比大小决定答还是拒。',
+    form: 'top_score < min_retrieval_score → 直接触发确定性拒答，不调大模型。',
+    where: 'generator.py L135',
+    practice: { query: '怎么用 PyTorch 在 RTX 5070 上微调视频生成模型？', threshold: 0.22, mission: '观察三列各自的 top_score：看谁低到 0.000、谁被噪音蹭到了 0.1 以上。', file: 'generator.py', start: 132, end: 145, focus: [135, 139], openCode: true }
+  },
+  latency_ms: {
+    name: 'latency_ms（端到端耗时）', en: 'Latency (milliseconds)',
+    plain: '从用户发出问题到收到完整结果的耗时（毫秒，1000ms = 1秒），用来评估系统快不快、上线卡不卡。',
+    form: '离线模式通常 1~5ms；接入在线大模型生成后通常 800~2500ms（流式首字更快）。',
+    where: 'generator.py L131',
+    practice: { query: '试用期最长可以约定几个月？工资最低给多少？', threshold: 0.22, mission: '对比三列 latency_ms：可以看到加一层 BM25/Rerank 带来的真实毫秒级增量。', file: 'generator.py', start: 130, end: 185, focus: [131, 178], openCode: true }
+  },
+  citations: {
+    name: 'citations（核验通过的引文数）', en: 'Verified Citations',
+    plain: '回答里实际附带、且经过引文白名单核验确认「真实存在」的 [文档#章节] 出处条数。',
+    form: '拒答时为 0；正常作答必须 >= 1，杜绝 AI 凭空编造来源。',
+    where: 'generator.py L38',
+    practice: { query: '公司克扣工资或者拖欠工资，员工怎么维权？', threshold: 0.22, mission: '核对 citations 数量与回答正文里的 [文档#章节] 括号是否完全一致。', file: 'generator.py', start: 38, end: 49, focus: [38, 40, 44], openCode: true }
+  }
+};
+
+const LEVELS = [
+  {
+    id: 'lv1', tier: 'basic', num: '01', name: '剪书贴标签：别把表格切碎了', sub: '学懂为什么不能 300 字硬切', time: '约 2 分钟',
+    angle: {
+      freelance: '企业客户最值钱的参数、报价、规章全在表格里——这关决定你的系统会不会把数字答串行。',
+      interview: '面试官第一句常问「长文档和表格怎么切分？」这关给你标准答案：父子分块 + 原子表格 + 章节面包屑。',
+      beginner: '把 RAG 想成「给实习生开卷考试」：第一步就是提前把厚书剪成小卡片、贴好标签放进文件柜。'
+    },
+    story: '大模型（LLM）就像刚入职的聪明实习生，没看过你家资料。RAG 就是把闭卷考改成开卷考：第一步由脚本提前把厚文档剪成一张张卡片存进 SQLite 文件柜。如果按字数一刀切，表格会被腰斩、正文会切丢主语；所以我们要用三招：章节面包屑（给卡片戴帽子）、原子表格（整张表绕着剪）、父子分块（小卡找、大卡读，并留 60 字 overlap 防切残句子）。',
+    points: [
+      { k: '第 1 招', t: '给每张卡戴「帽子」', d: '把大标题 > 小标题直接写进卡片正文第一行（章节面包屑），搜「6 个月」绝不会把医疗期和试用期搞混。' },
+      { k: '第 2 招', t: '遇到表格绕着剪', d: '识别出表格行就整张打包（原子表格），表头和数据行永远绑在一起，加班费 150%/200%/300% 绝不串列。' },
+      { k: '第 3 招', t: '小卡找，大卡读', d: '320 字小卡给管理员精准搜索，搜到后把对应的 1100 字大卡交给实习生读全貌（父子分块）。' }
+    ],
+    terms: ['RAG', '父子分块', '原子表格', '章节面包屑', 'SQLite', 'overlap'],
+    mission: '点下面「加班费表格」例题，亲眼看命中卡片开头的 【帽子】 和 [表格] 整表保护效果！',
+    demoQuery: '工作日、休息日和法定节假日加班费分别按百分之多少算？',
+    presets: ['工作日、休息日和法定节假日加班费分别按百分之多少算？', '工作年限10年以下在本单位满5年医疗期几个月？'],
+    code: { file: 'ingest.py', start: 42, end: 108, focus: [42, 60, 104], note: '原子表格识别 + 章节面包屑拼接核心代码' },
+    pitch: {
+      freelance: '「我们不做普通工具那样按字数硬切碎，而是整张表格连表头原子保护、每段自动带章节目录，保证贵司报价表和条款绝不串行。」',
+      interview: '「解析层我做了 Parent-Child 分块（320/1100，overlap 60）+ Markdown 表格状态机原子保护 + 标题栈面包屑前置注入，兼顾检索信噪比与生成完整性。」',
+      beginner: '「第一步就是把厚书剪成带标题帽子的卡片、遇到表格绝不剪断，小卡用来找、大卡用来读。」'
+    }
+  },
+  {
+    id: 'lv2', tier: 'basic', num: '02', name: '翻柜找卡片：查意思 + 查字眼两条腿', sub: '搞懂图书管理员怎么 0.1 秒捞对资料', time: '约 2 分钟',
+    angle: {
+      freelance: '客户员工既有说大白话的（“被炒鱿鱼”），也有查精确编号的（“21.75 / 型号 A-03”），单腿检索必漏单。',
+      interview: '高频必考题：「有了向量检索为什么还要 BM25 和 Reranker？」这关直接给你漏斗架构与实测证据。',
+      beginner: '提问时先不叫花钱的大模型，而是让便宜飞快的「图书管理员」0.1 秒翻文件柜，挑出最准的 Top-K 卡片。'
+    },
+    story: '图书管理员只负责找资料，不负责写人话。它用「漏斗两阶段」：先用左腿 Embedding（算余弦相似度，听懂口语）和右腿 BM25（纯代码 0 Token，靠 IDF 死抓精确数字编号）同时海选出前 12 张，通过 RRF 按名次公平合并；最后请终面官 Reranker 把问题和这 12 张卡逐字精审，挑出最准的 Top-K（前 3 张）。',
+    points: [
+      { k: '左腿 · 查意思', t: 'Embedding 听懂大白话', d: '把「被炒鱿鱼」和「解除劳动合同」变成意思相近的坐标，不怕用户换词提问。' },
+      { k: '右腿 · 查字眼', t: 'BM25 死抓精确数字', d: '纯代码免费跑，越罕见的编号（21.75、12333、2N）权重越高，补齐向量对数字迟钝的短板。' },
+      { k: '终面官 · 挑第1', t: 'Reranker 逐字精排', d: '海选图快、终面图准：把问题和候选卡摆一起逐字细看，把真答案顶到第 1 名。' }
+    ],
+    terms: ['Embedding', '余弦相似度', 'BM25', 'IDF', 'RRF', 'Reranker', 'Top-K'],
+    mission: '点「21.75」数字题，对比左列（只查意思）和右列（双腿+终面官），重点看「查字眼」和「终面官」分数！',
+    demoQuery: '21.75 天月计薪天数怎么来的？',
+    presets: ['21.75 天月计薪天数怎么来的？', '公司没给我交社保我可以主动离职要补偿吗？'],
+    code: { file: 'retriever.py', start: 318, end: 382, focus: [325, 349, 376], note: '三模式检索主流程：vector → BM25+RRF → Reranker' },
+    pitch: {
+      freelance: '「我们用语义 + 关键词双引擎海选，再配一道精排复核——既听得懂员工口语，又绝不漏掉产品型号、错误码和数字条款。」',
+      interview: '「采用 BM25 + Embedding 双路召回接 RRF(k=60) 融合，再由 Cross-Encoder Reranker 对 Top-12 精排，避开了单一检索的盲区，同时兼顾低延迟与高精度。」',
+      beginner: '「管理员找卡片分两步：先靠“查意思+查字眼”两条腿撒网海选，再让终面官逐字挑出前 3 名。」'
+    }
+  },
+  {
+    id: 'lv3', tier: 'basic', num: '03', name: '卡死不瞎编：硬门禁 + 查假证', sub: '企业客户最关心的一关（防幻觉核心）', time: '约 2 分钟',
+    angle: {
+      freelance: '客户不怕 AI 说“不知道”，最怕它胡编假条款担法律责任——这关是你比玩具 Demo 多收钱的核心底气。',
+      interview: '如何工程化降低 RAG 幻觉？千万别只答「改 Prompt」，答「调用前确定性拒答 + 调用后引文白名单」。',
+      beginner: '防实习生胡说八道绝不能靠口头劝他自觉，要用两道硬铁门在代码层前后卡死。'
+    },
+    story: '只在 Prompt 里求 LLM“不知道别瞎编”一定会翻车。真正稳妥的做法是两头硬锁：① 调用前加确定性拒答门禁，只要最高分低于 min_retrieval_score（默认 0.22），代码直接拒答，连大模型都不调（0 幻觉 + 0 Token 费）；② 分数及格后把 temperature 压到 0.1 照大卡作答，交卷后再用引文白名单查假证，踢掉一切伪造出处。',
+    points: [
+      { k: '前门 · 硬拦截', t: '低于及格线直接拒答', d: '在调大模型之前先判分（确定性拒答门禁），库里没依据就立刻拒答，既不胡说又不花钱。' },
+      { k: '考场 · 严纪律', t: '低温 + 只能照大卡写', d: '把 temperature 压到 0.1，只喂完整大卡，不给实习生自由发挥瞎编的空间。' },
+      { k: '后门 · 查假证', t: '引文白名单逐条对账', d: '交卷后代码把答案里的 [文档#章节] 拿去和桌上的 3 张卡核对，名单里没有的假引用当场删掉。' }
+    ],
+    terms: ['确定性拒答门禁', 'min_retrieval_score', '引文白名单', 'Prompt', 'temperature', 'Token', 'LLM'],
+    mission: '动手搞破坏！点下方「-0.05」把及格线降到 0.05，看左两列怎么破防胡说，而右列终面官仍打 0.000 死守！',
+    demoQuery: '怎么用 PyTorch 在 RTX 5070 上微调视频生成模型？',
+    presets: ['怎么用 PyTorch 在 RTX 5070 上微调视频生成模型？', '2026年贵州茅台股票分红方案是什么？'],
+    code: { file: 'generator.py', start: 132, end: 178, focus: [139, 140, 170], note: '调用前确定性拒答门禁 + 调用后引文白名单核验' },
+    pitch: {
+      freelance: '「防胡说不靠提示词碰运气：我们在代码层做了前置硬拒答门禁和后置出处白名单核验，库里没写绝不乱承诺，写了每句都能点回原章节。」',
+      interview: '「遵循确定性逻辑用代码兜底原则，在 LLM 前置做 top_score < threshold 拦截实现 100% 域外拒答与零无效 Token，后置用 verify_citations 白名单校验过滤伪造引用。」',
+      beginner: '「防 AI 瞎编就两招：考前没找到资料干脆不让他答；答完交卷拿桌上的卡片名单逐个核对出处，抓假证。」'
+    }
+  },
+  {
+    id: 'lv4', tier: 'basic', num: '04', name: '跑考卷打分：50 题消融实验', sub: '凭数据调优和交差，绝不靠嘴吹', time: '约 2 分钟',
+    angle: {
+      freelance: '拿一套按 4 类题型配好的 50 题黄金考卷交付验收，白纸黑字证明价值，客户爽快结尾款。',
+      interview: 'RAG 怎么评测？答拆层指标（Recall@5、MRR、拒答率、误拒率）+ 同口径消融实验 + 30–50 题冷启动演进。',
+      beginner: '改完参数到底变好了还是变差了？一口气自动考它 50 道标准题，1 秒出成绩单，绝不靠猜。'
+    },
+    story: '为什么选 50 题？10 题太少纯碰运气，500 题审到崩溃；30–50 题刚好 1 题占 2%，人工 20 分钟审完、机器 1 秒跑完。好考卷必须配齐 4 类狠题（口语改写、表格数字、易混干扰、15% 库外必拒答陷阱），通过消融实验同场对比三种模式，拆开看 Recall@5（找没找到）和 MRR（排得靠不靠前），一眼定位哪一环拖后腿。',
+    points: [
+      { k: '看找没找到', t: 'Recall@5（召回率）', d: '42 道真题里，前 5 张卡片包含正确答案的比例（你的系统从 97.6% 提到 100.0%）。' },
+      { k: '看排得准不准', t: 'MRR（排第几名）', d: '排第 1 记 1.0 分、排第 2 记 0.5 分、排第 5 记 0.2 分——越接近 1 说明第 1 名越稳（你的达 0.976）。' },
+      { k: '看防没防错', t: '拒答率 & 误拒率', d: '8 道陷阱题 100% 拦住；42 道真题误拒率从纯向量的 31.0% 狂降到 2.4%。' }
+    ],
+    terms: ['消融实验', 'Recall@5', 'MRR', 'Reranker'],
+    mission: '点下面例题，亲自用「三列同场比武」感受消融实验：同一道题，逐层看指标跃升！',
+    demoQuery: '年休假未休满怎么折算工资？300% 包含正常工资吗？',
+    presets: ['年休假未休满怎么折算工资？300% 包含正常工资吗？', '法定休假日加班能安排调休不给加班费吗？'],
+    code: { file: 'eval/run_eval.py', start: 28, end: 112, focus: [28, 81, 82, 108, 109], note: '50 题自动评分引擎：Recall@5、MRR 与拒答/误拒统计' },
+    pitch: {
+      freelance: '「我们不口头吹“很准”，交付时会按贵司真实高频问题建 50 题黄金验收考卷（含表格和库外陷阱题），把召回率、拒答率跑成成绩单交给你验收。」',
+      interview: '「建立 42 库内 + 8 必拒答黄金测试集做同口径消融评测，量化验证从 vector（误拒 31%）到 hybrid_rerank（Recall@5 100%、MRR 0.976、误拒 2.4%）每一步的净收益。」',
+      beginner: '「每次改完设置，1 秒跑完 50 道代表性考题看成绩单，就不会修好一题把另外十题改崩了。」'
+    }
+  },
+  {
+    id: 'lv5', tier: 'basic', num: '05', name: '融会贯通：3 句大白话对外讲明白', sub: '把前 4 关串成你的成交与面试底牌', time: '约 2 分钟',
+    angle: {
+      freelance: '现在你已经真正懂了底层每一步，背熟这 3 句话，微信聊客户、发帖子获客都能稳稳接住追问。',
+      interview: '从切分、召回、精排、护栏到评测闭环，30 秒讲出一套生产级 RAG 的完整工程观。',
+      beginner: '恭喜通关！把整套「开卷考试 4 动作」串成 3 句话，以后谁再跟你聊 RAG 你都能一针见血。'
+    },
+    story: '恭喜走完零基础 5 关！回头看，整个 RAG 没有任何神秘魔法，就是 4 步朴素的工程组合：① 戴帽子护表格剪好卡（父子分块 + 原子表格）→ ② 查意思查字眼两条腿海选 + 终面官精挑（Embedding + BM25 + RRF + Reranker）→ ③ 代码层前后两道铁门防瞎编（确定性拒答门禁 + 引文白名单）→ ④ 50 题消融实验拿成绩单交差。通关后你可以随时进入下方「进阶关」看实战避坑与源码！',
+    points: [
+      { k: '第 1 句 · 资料不切碎', t: '表格与目录完整保留', d: '父子分块 + 原子表格 + 章节面包屑，从源头杜绝断章取义与数字串行。' },
+      { k: '第 2 句 · 绝不乱瞎编', t: '双路精排 + 前后硬门禁', d: '双路召回配精排拉高区分度，调用前硬拒答、交卷后查引文白名单。' },
+      { k: '第 3 句 · 拿数据交差', t: '50 题黄金考卷量化验收', d: '消融实验白纸黑字亮出 Recall@5、MRR、拒答率与误拒率，拒绝玄学调参。' }
+    ],
+    terms: ['RAG', '父子分块', 'BM25', 'Reranker', '确定性拒答门禁', '引文白名单', '消融实验'],
+    mission: '随便输入一个你最关心的劳动法问题，或故意编一个完全无关的怪问题，亲自验收你的系统！',
+    demoQuery: '未签书面劳动合同双倍工资最多赔几个月？',
+    presets: ['未签书面劳动合同双倍工资最多赔几个月？', '公司搬家到外地不去算旷工吗？有补偿吗？', '明天上海迪士尼排队要多久？'],
+    code: { file: 'api.py', start: 85, end: 150, focus: [122, 136, 141], note: 'FastAPI 接口把整套引擎封装成可对外交付的服务' },
+    pitch: {
+      freelance: '「① 我们整张保护贵司的表格和目录结构，绝不硬切碎；② 代码层做了前置硬拒答门禁和后置引文白名单，库里没写绝不瞎编、写了每句能查回原章节；③ 交付附带 50 题业务验收考卷和对照成绩单，效果白纸黑字看得见。」',
+      interview: '「我手写了零重框架的生产级 RAG 引擎：ingest 层做 Parent-Child 与原子表格保结构；retriever 层走 BM25+Embedding 双路 RRF 接 Rerank；generator 层用绝对饱和定标+前置确定性拒答+后置引文白名单锁死幻觉；并配套 50 题消融评测闭环。」',
+      beginner: '「RAG 就是给 AI 改成开卷考试：提前剪好带帽子的卡片，提问时两条腿找卡再终面精挑，没找到直接拒答不花钱，找到了照卡写完还要核对出处白名单。」'
+    }
+  },
+  /* Advanced Levels unlocked after Basic 5 (or via quick unlock) */
+  {
+    id: 'adv1', tier: 'adv', num: 'A1', name: '进阶 · 实战踩坑：绝对饱和定标', sub: '为什么除以 max_bm25 会冲穿拒答门禁', time: '约 3 分钟',
+    angle: {
+      freelance: '这是无数开源 Demo 上线即翻车的隐蔽深坑——修好这 1 行代码，你的拒答稳定性立刻甩开同行。',
+      interview: '面试讲出这个真实踩坑与修复故事（query-local 归一化缺陷 → 绝对饱和函数），含金量极高！',
+      beginner: '带你亲眼看看真实工程里「看起来很合理的公式」是怎么捅出大篓子的。'
+    },
+    story: '早期在 hybrid 模式里，我们曾把 BM25 原始分除以本轮最高分（max_bm25）来压缩到 0~1。结果遇到库外问题「茅台股票分红多少」时，哪怕只偶然碰上一个字，它也是本轮最高分，一除直接变成 1.0，当场冲穿 min_retrieval_score 拒答门禁！改成绝对饱和定标公式 b / (b + 12.0) 后，弱噪音永远只有 0.1 左右，8 道库外题拒答率瞬间回到 100%。',
+    points: [
+      { k: '错误写法', t: 'b / max_bm25（相对分）', d: '矮子里拔将军：哪怕全库最像的那张卡只有 1.5 分，除以自己也变成了满分 1.0！' },
+      { k: '正确写法', t: 'b / (b + 12.0)（绝对分）', d: '固定标尺天花板：1.5 分压完只有 0.11，24 分压完才到 0.67，噪音绝不虚高。' },
+      { k: '工程教训', t: '所有门禁必须用绝对标尺', d: '只要涉及到“及格线拒答”，分母绝对不能依赖单次查询内的局部最大值。' }
+    ],
+    terms: ['绝对饱和定标', 'BM25', '确定性拒答门禁', 'min_retrieval_score'],
+    mission: '实测茅台陷阱题，同时看下方自动展开的 retriever.py 第 362 行真实修复代码！',
+    demoQuery: '2026年贵州茅台股票分红方案是什么？',
+    presets: ['2026年贵州茅台股票分红方案是什么？', 'RTX 5070 显卡怎么超频最稳？'],
+    code: { file: 'retriever.py', start: 355, end: 374, focus: [362, 363, 364], note: '核心修复：绝对饱和函数 b_sc / (b_sc + 12.0)' },
+    pitch: {
+      freelance: '「我们在评分底层专门做了绝对标尺校准，哪怕客户问完全无关的怪问题，噪音分也永远拉不到及格线。」',
+      interview: '「排查 hybrid 模式拒答失效时定位到 query-local max_bm25 归一化会放大域外弱匹配，改用绝对饱和函数 b/(b+12) 后，8 题域外拒答率恢复 100% 且未伤及库内召回。」',
+      beginner: '「评卷不能按全班最高分换算 100 分，不然全班都考 10 分时，那个考 10 分的也会被当成学霸！」'
+    }
+  },
+  {
+    id: 'adv2', tier: 'adv', num: 'A2', name: '进阶 · 为什么终面官不扫全库？', sub: '双塔 Embedding vs 交叉 Reranker 算力账', time: '约 3 分钟',
+    angle: {
+      freelance: '跟客户算清延迟和硬件成本账：为什么「大 Embedding + 小 Reranker」是性价比天花板。',
+      interview: '透彻对比 Bi-Encoder（离线预计算）与 Cross-Encoder（在线联合注意）的复杂度差异。',
+      beginner: '彻底搞清两阶段漏斗背后的时间与金钱数学账。'
+    },
+    story: 'Embedding 属于「提前算好型」：10 万张卡片的坐标在入库那天就存进索引了，提问时只需算用户那一句话并做余弦相似度点积，0.01 秒扫完。而 Reranker 是「现场逐字精读型」，必须把问题和每张卡拼在一起临时送进模型，无法预计算。所以工业界必然是海选（Top-12）+ 终面（取 Top-3），既享受 0.1 秒速度，又拿到精排精度。',
+    points: [
+      { k: 'Embedding 账本', t: '离线算 1 次，复用一万次', d: '文档向量入库时一次性算完存盘，在线查询只需算 1 次提问向量，极快极省。' },
+      { k: 'Reranker 账本', t: '在线逐对精算，只看前 12', d: '每问必算、计入用户等待耗时，所以只让它精审 RRF 筛出的十几张候选卡。' },
+      { k: '选型黄金法则', t: '大 Embedding + 小 Reranker', d: '知识库实测（KB-01-006）：初排决定天花板，在线精排决定延迟，大初排配小精排最划算。' }
+    ],
+    terms: ['Embedding', '余弦相似度', 'Reranker', 'RRF', 'Top-K'],
+    mission: '对比三列耗时（ms）与分数区分度，并查看下方 Reranker 安全降级源码。',
+    demoQuery: '产假有多少天？孕期公司能辞退我吗？',
+    presets: ['产假有多少天？孕期公司能辞退我吗？', '医疗期满解除劳动合同有 N 补偿吗？'],
+    code: { file: 'retriever.py', start: 215, end: 280, focus: [215, 255, 275], note: 'Reranker 在线接口与本地确定性安全降级' },
+    pitch: {
+      freelance: '「这套两阶段漏斗把 99% 的计算提前在入库时做完，上线后员工每次提问毫秒级出结果，同时把准确率拉满。」',
+      interview: '「Embedding 离线编码一次复用，Reranker 仅对 RRF Top-12 做在线 Cross-Encoder 交互打分，兼顾 P95 延迟与 MRR，并做了 API 异常时的本地词法交叉安全降级。」',
+      beginner: '「先用提前建好的索引 0.01 秒海选 12 份简历，再请终面官细聊这 12 份，速度和质量全都要。」'
+    }
+  }
+];
+
+const STORE_KEY = 'rag_learn_v02_state';
+let state = {
+  goalId: null,
+  customGoal: '',
+  activeLevelId: 'lv1',
+  passed: [],
+  advUnlocked: false,
+  threshold: 0.22,
+  codeOpen: false,
+  activeCodeSpec: null,
+};
+
+try {
+  const saved = JSON.parse(localStorage.getItem(STORE_KEY) || 'null');
+  if (saved && typeof saved === 'object') Object.assign(state, saved);
+} catch (_) {}
+
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+
+function saveState() {
+  localStorage.setItem(STORE_KEY, JSON.stringify({
+    goalId: state.goalId,
+    customGoal: state.customGoal,
+    activeLevelId: state.activeLevelId,
+    passed: state.passed,
+    advUnlocked: state.advUnlocked,
+  }));
+}
+
+function getGoalObj() {
+  return GOALS.find((g) => g.id === state.goalId) || GOALS[0];
+}
+
+function getActiveLevel() {
+  return LEVELS.find((l) => l.id === state.activeLevelId) || LEVELS[0];
+}
+
+function isBasicAllDone() {
+  const basics = LEVELS.filter((l) => l.tier === 'basic');
+  return basics.every((l) => state.passed.includes(l.id));
+}
+
+function isAdvUnlocked() {
+  return state.advUnlocked || isBasicAllDone();
+}
+
+/* Safely highlight glossary terms in plain text */
+const TERM_KEYS_SORTED = Object.keys(GLOSSARY).sort((a, b) => b.length - a.length);
+const TERM_REGEX = new RegExp('(' + TERM_KEYS_SORTED.map((k) => k.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|') + ')', 'g');
+
+function linkTerms(text) {
+  return esc(text).replace(TERM_REGEX, (m) => `<span class="term-hl" data-gloss="${esc(m)}">${m}</span>`);
+}
+
+/* Goal Picker */
+function renderGoalScreen() {
+  $('#goal-grid').innerHTML = GOALS.map((g) => `
+    <div class="card goal-card ${state.goalId === g.id ? 'is-picked' : ''}" data-pick-goal="${g.id}" role="button" tabindex="0">
+      <div class="goal-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${g.icon}</svg></div>
+      <div class="goal-name">${esc(g.title)}</div>
+      <div class="goal-desc">${esc(g.desc)}</div>
+      <div class="goal-tags">${g.tags.map((t) => `<span class="pill">${esc(t)}</span>`).join('')}</div>
+      <div style="margin-top:4px;font-size:12px;font-weight:600;color:var(--brand-foreground)">按这个方向开始 5 关通关 →</div>
+    </div>
+  `).join('');
+
+  $('#goal-grid').querySelectorAll('[data-pick-goal]').forEach((el) => {
+    const pick = () => {
+      state.goalId = el.dataset.pickGoal;
+      state.customGoal = '';
+      saveState();
+      showWorkspace();
+    };
+    el.addEventListener('click', pick);
+    el.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(); } });
+  });
+}
+
+function showGoalScreen() {
+  $('#goal-screen').classList.remove('is-hidden');
+  $('#workspace-screen').classList.add('is-hidden');
+  $('#btn-change-goal').classList.add('is-hidden');
+  renderGoalScreen();
+}
+
+function showWorkspace() {
+  $('#goal-screen').classList.add('is-hidden');
+  $('#workspace-screen').classList.remove('is-hidden');
+  $('#btn-change-goal').classList.remove('is-hidden');
+  const g = getGoalObj();
+  $('#active-goal-label').textContent = state.customGoal ? `${state.customGoal}（定制路线）` : g.title;
+  renderSidebar();
+  renderLevel();
+}
+
+function renderSidebar() {
+  const basics = LEVELS.filter((l) => l.tier === 'basic');
+  const advs = LEVELS.filter((l) => l.tier === 'adv');
+  const doneBasic = basics.filter((l) => state.passed.includes(l.id)).length;
+  const pct = Math.round((doneBasic / basics.length) * 100);
+  $('#progress-badge').textContent = `${doneBasic} / ${basics.length} 基础关`;
+  $('#progress-pct').textContent = `${pct}%`;
+  $('#progress-fill').style.width = `${pct}%`;
+
+  const unlocked = isAdvUnlocked();
+  const renderItem = (lv, locked) => {
+    const isActive = lv.id === state.activeLevelId;
+    const isDone = state.passed.includes(lv.id);
+    return `
+      <button type="button" class="level-item ${isActive ? 'is-active' : ''} ${isDone ? 'is-done' : ''} ${locked ? 'is-locked' : ''}" data-lv="${lv.id}">
+        <span class="level-idx">${isDone ? 'OK' : lv.num}</span>
+        <div class="level-meta">
+          <div class="level-name">${esc(lv.name)}</div>
+          <div class="level-sub">${locked ? '通关前 5 关解锁（点击也可提前解锁）' : esc(lv.sub)}</div>
+        </div>
+      </button>
+    `;
+  };
+
+  $('#level-list').innerHTML =
+    `<div class="level-group-label"><span>零基础 5 关通关</span><span>${doneBasic}/${basics.length}</span></div>` +
+    basics.map((l) => renderItem(l, false)).join('') +
+    `<div class="level-group-label"><span>进阶工程与源码关</span><span>${unlocked ? '已解锁' : '待解锁'}</span></div>` +
+    advs.map((l) => renderItem(l, !unlocked)).join('');
+
+  $('#level-list').querySelectorAll('[data-lv]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const target = LEVELS.find((x) => x.id === btn.dataset.lv);
+      if (!target) return;
+      if (target.tier === 'adv' && !isAdvUnlocked()) {
+        state.advUnlocked = true;
+      }
+      state.activeLevelId = target.id;
+      state.codeOpen = target.tier === 'adv';
+      state.activeCodeSpec = null;
+      saveState();
+      renderSidebar();
+      renderLevel();
+    });
+  });
+
+  $('#mobile-level-select').innerHTML = LEVELS.map((l) => {
+    const mark = state.passed.includes(l.id) ? '[已通关] ' : '';
+    const prefix = l.tier === 'adv' ? '[进阶] ' : '';
+    return `<option value="${l.id}" ${l.id === state.activeLevelId ? 'selected' : ''}>${prefix}${l.num}. ${mark}${esc(l.name)}</option>`;
+  }).join('');
+}
+
+function renderLevel() {
+  const lv = getActiveLevel();
+  const idx = LEVELS.findIndex((x) => x.id === lv.id);
+  const g = getGoalObj();
+  const angleKey = state.goalId || 'beginner';
+
+  $('#lv-badge').textContent = lv.tier === 'basic' ? `零基础第 ${lv.num} 关` : `进阶关 ${lv.num}`;
+  $('#lv-time').textContent = lv.time;
+  $('#lv-title').textContent = lv.name;
+  $('#lv-goal-angle').textContent = lv.angle[angleKey] || lv.angle.beginner;
+
+  const isDone = state.passed.includes(lv.id);
+  $('#btn-pass-level').textContent = isDone ? '已通关（点击撤销）' : (lv.tier === 'basic' ? '本关搞懂了 · 通关' : '标记已掌握');
+  $('#btn-prev').disabled = idx <= 0;
+  $('#btn-next').disabled = idx >= LEVELS.length - 1;
+
+  $('#lv-story').innerHTML = linkTerms(lv.story);
+  $('#lv-points').innerHTML = lv.points.map((p) => `
+    <div class="point-card">
+      <span class="point-kicker">${esc(p.k)}</span>
+      <div class="point-title">${linkTerms(p.t)}</div>
+      <div class="point-desc">${linkTerms(p.d)}</div>
+    </div>
+  `).join('');
+
+  $('#lv-terms-bar').innerHTML = '<span style="color:var(--muted-foreground);font-weight:600">本关涉及黑话（悬停看白话 &amp; 去实操）：</span>' +
+    lv.terms.map((tk) => `<span class="term-hl" data-gloss="${esc(tk)}">${esc(tk)}</span>`).join('');
+
+  $('#lab-mission-text').innerHTML = linkTerms(lv.mission);
+  $('#lab-focus-pill').textContent = `当前关卡：${lv.num}`;
+  $('#lab-query').value = lv.demoQuery;
+  $('#lab-presets').innerHTML = '<span style="font-size:12px;color:var(--muted-foreground)">一键换题试跑：</span>' +
+    lv.presets.map((q) => `<button type="button" class="preset-chip" data-preset="${esc(q)}">${esc(q)}</button>`).join('');
+  $('#lab-presets').querySelectorAll('[data-preset]').forEach((b) => {
+    b.addEventListener('click', () => runCompare(b.dataset.preset));
+  });
+
+  const pitchText = lv.pitch[angleKey] || lv.pitch.freelance;
+  $('#lv-pitch').innerHTML = `<div style="font-size:12px;font-weight:600;color:var(--brand-foreground);margin-bottom:4px">${esc(g.pitchRole)}</div><div>${linkTerms(pitchText)}</div>`;
+
+  // Code drawer: collapsed by default on Basic 5, open on Advanced
+  const codeSpec = state.activeCodeSpec || lv.code;
+  if (state.codeOpen) {
+    $('#code-drawer').classList.remove('is-hidden');
+    $('#btn-toggle-code').textContent = '收起真实代码';
+    loadCodeSlice(codeSpec);
+  } else {
+    $('#code-drawer').classList.add('is-hidden');
+    $('#btn-toggle-code').textContent = '展开背后真实代码';
+  }
+
+  runCompare(lv.demoQuery);
+}
+
+async function loadCodeSlice(spec) {
+  $('#d-code-file').textContent = `01_rag_engine/${spec.file}  (L${spec.start}–L${spec.end})`;
+  $('#d-code-note').textContent = spec.note || '';
+  $('#d-code-box').innerHTML = '<div style="padding:12px;color:var(--muted-foreground)">正在实时读取本地源码...</div>';
+  try {
+    const resp = await fetch(`/code?file=${encodeURIComponent(spec.file)}&start=${spec.start}&end=${spec.end}`);
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    const fset = new Set(spec.focus || []);
+    $('#d-code-box').innerHTML = data.lines.map((ln) => `
+      <div class="code-line ${fset.has(ln.no) ? 'is-focus' : ''}">
+        <span class="code-no">${ln.no}</span>
+        <span class="code-txt">${esc(ln.text)}</span>
+      </div>
+    `).join('');
+  } catch (e) {
+    $('#d-code-box').innerHTML = `<div style="padding:12px;color:var(--destructive-foreground)">读取失败：${esc(e.message)}</div>`;
+  }
+}
+
+async function runCompare(queryText) {
+  const q = (queryText || $('#lab-query').value || '').trim();
+  if (!q) return;
+  $('#lab-query').value = q;
+  $('#btn-run-compare').disabled = true;
+  $('#btn-run-compare').textContent = '运行中...';
+  $('#compare-grid').innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:18px;color:var(--muted-foreground)">正在调用本地 01_rag_engine 跑三套方案对比...</div>';
+  try {
+    const resp = await fetch('/compare', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ query: q, top_k: 3, min_score: state.threshold }),
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    const cols = [
+      { key: 'vector', label: '<span class="term-hl" data-gloss="vector">vector</span>', best: false },
+      { key: 'hybrid', label: '<span class="term-hl" data-gloss="hybrid">hybrid</span>', best: false },
+      { key: 'hybrid_rerank', label: '<span class="term-hl" data-gloss="hybrid_rerank">hybrid_rerank</span>', best: true },
+    ];
+    $('#compare-grid').innerHTML = cols.map((m) => {
+      const r = data.results[m.key];
+      const badge = r.refused
+        ? '<span class="pill is-warn"><span class="dot"></span><span class="term-hl" data-gloss="确定性拒答门禁" style="background:transparent;border-color:currentColor;color:inherit">refused</span></span>'
+        : '<span class="pill is-ok"><span class="dot"></span>answered</span>';
+      const hitsHtml = (r.hits || []).map((h, i) => `
+        <div class="hit-item">
+          <div class="hit-top">
+            <span style="min-width:0;flex:1">#${i + 1} ${esc(h.citation)}${h.is_table ? ' <span class="term-hl" data-gloss="原子表格">[is_table]</span>' : ''}</span>
+            <span class="hit-score-badge">score ${h.score.toFixed(3)}</span>
+          </div>
+          <div class="hit-scores">
+            <span><span class="term-hl" data-gloss="Embedding">vec</span>=${h.vector_score.toFixed(3)}</span>
+            <span><span class="term-hl" data-gloss="BM25">bm25</span>=${h.bm25_score.toFixed(2)}</span>
+            ${h.rerank_score !== null ? `<span><span class="term-hl" data-gloss="Reranker">rerank</span>=${h.rerank_score.toFixed(3)}</span>` : ''}
+          </div>
+          <div style="color:var(--muted-foreground)">${esc(h.snippet)}</div>
+        </div>
+      `).join('') || '<div class="hit-item" style="color:var(--muted-foreground)">无召回候选</div>';
+      return `
+        <div class="mode-col ${m.best ? 'is-best' : ''}">
+          <div class="mode-head">
+            <span class="mode-name" style="font-family:var(--font-mono)">${m.label}</span>
+            ${badge}
+          </div>
+          <div class="mode-metric-row">
+            <span><span class="term-hl" data-gloss="top_score">top_score</span> <strong>${r.top_score.toFixed(3)}</strong></span>
+            <span><span class="term-hl" data-gloss="latency_ms">latency</span> <strong>${r.latency_ms}ms</strong></span>
+            <span><span class="term-hl" data-gloss="citations">citations</span> <strong>${(r.citations || []).length}</strong></span>
+          </div>
+          <div class="mode-answer">${esc(String(r.answer || '').replace(/\*\*/g, ''))}</div>
+          <div class="hit-list">${hitsHtml}</div>
+        </div>
+      `;
+    }).join('');
+  } catch (e) {
+    $('#compare-grid').innerHTML = `<div style="grid-column:1/-1;color:var(--destructive-foreground);padding:14px">调用失败：${esc(e.message)}</div>`;
+  } finally {
+    $('#btn-run-compare').disabled = false;
+    $('#btn-run-compare').textContent = '跑三套方案对比';
+  }
+}
+
+/* Global Hover + Click Glossary Popover with "去实操看看 →" */
+const pop = $('#gloss-pop');
+let hideTimer = null;
+let currentGlossKey = null;
+
+function openPopoverFor(el) {
+  const key = el.dataset.gloss;
+  const g = GLOSSARY[key];
+  if (!g) return;
+  clearTimeout(hideTimer);
+  currentGlossKey = key;
+  $('#gp-title').textContent = g.name;
+  $('#gp-en').textContent = g.en;
+  $('#gp-plain').textContent = g.plain;
+  $('#gp-form').innerHTML = `<strong>真实形态：</strong>${esc(g.form)}`;
+  $('#gp-where').textContent = `所在位置：${g.where}`;
+  pop.classList.add('is-open');
+  pop.setAttribute('aria-hidden', 'false');
+
+  const rect = el.getBoundingClientRect();
+  const pw = pop.offsetWidth || 320;
+  const ph = pop.offsetHeight || 190;
+  let left = rect.left;
+  if (left + pw > window.innerWidth - 12) left = window.innerWidth - pw - 12;
+  if (left < 12) left = 12;
+  let top = rect.bottom + 8;
+  if (top + ph > window.innerHeight - 12) top = Math.max(12, rect.top - ph - 8);
+  pop.style.left = `${Math.round(left)}px`;
+  pop.style.top = `${Math.round(top)}px`;
+}
+
+function scheduleHidePopover() {
+  clearTimeout(hideTimer);
+  hideTimer = setTimeout(() => {
+    pop.classList.remove('is-open');
+    pop.setAttribute('aria-hidden', 'true');
+  }, 180);
+}
+
+document.addEventListener('mouseover', (e) => {
+  const t = e.target.closest('.term-hl');
+  if (t) openPopoverFor(t);
+});
+document.addEventListener('mouseout', (e) => {
+  if (e.target.closest('.term-hl')) scheduleHidePopover();
+});
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('.term-hl');
+  if (t) { e.stopPropagation(); openPopoverFor(t); return; }
+  if (!e.target.closest('#gloss-pop')) {
+    pop.classList.remove('is-open');
+    pop.setAttribute('aria-hidden', 'true');
+  }
+});
+pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+pop.addEventListener('mouseleave', () => scheduleHidePopover());
+
+/* Jump straight to live hands-on practice for that exact technical term */
+$('#gp-practice-btn').addEventListener('click', () => {
+  const g = GLOSSARY[currentGlossKey];
+  if (!g || !g.practice) return;
+  pop.classList.remove('is-open');
+  const pr = g.practice;
+  if (typeof pr.threshold === 'number') {
+    state.threshold = pr.threshold;
+    $('#th-val').textContent = state.threshold.toFixed(2);
+  }
+  $('#lab-mission-text').innerHTML = `<strong>【${esc(g.name)} · 专属实操】</strong>${linkTerms(pr.mission)}`;
+  $('#lab-focus-pill').textContent = `正在实操：${currentGlossKey}`;
+  runCompare(pr.query);
+
+  if (pr.file) {
+    state.activeCodeSpec = { file: pr.file, start: pr.start, end: pr.end, focus: pr.focus || [], note: `${g.name} 对应源码` };
+    if (pr.openCode) {
+      state.codeOpen = true;
+      $('#code-drawer').classList.remove('is-hidden');
+      $('#btn-toggle-code').textContent = '收起真实代码';
+      loadCodeSlice(state.activeCodeSpec);
+    }
+  }
+
+  const card = $('#sandbox-card');
+  card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  card.classList.add('is-flash');
+  setTimeout(() => card.classList.remove('is-flash'), 1200);
+});
+
+/* Controls */
+$('#btn-start-custom').addEventListener('click', () => {
+  const txt = ($('#custom-goal-input').value || '').trim();
+  state.goalId = 'freelance';
+  state.customGoal = txt || '用自己的业务文档搭一个绝不胡说的知识库';
+  saveState();
+  showWorkspace();
+});
+$('#btn-change-goal').addEventListener('click', showGoalScreen);
+
+$('#btn-pass-level').addEventListener('click', () => {
+  const lv = getActiveLevel();
+  const wasDone = state.passed.includes(lv.id);
+  if (wasDone) {
+    state.passed = state.passed.filter((id) => id !== lv.id);
+  } else {
+    state.passed.push(lv.id);
+    const idx = LEVELS.findIndex((x) => x.id === lv.id);
+    if (idx >= 0 && idx < LEVELS.length - 1) {
+      const nextLv = LEVELS[idx + 1];
+      if (nextLv.tier === 'basic' || isAdvUnlocked()) {
+        state.activeLevelId = nextLv.id;
+        state.codeOpen = nextLv.tier === 'adv';
+        state.activeCodeSpec = null;
+      }
+    }
+  }
+  saveState();
+  renderSidebar();
+  renderLevel();
+});
+
+$('#btn-prev').addEventListener('click', () => {
+  const idx = LEVELS.findIndex((x) => x.id === state.activeLevelId);
+  if (idx > 0) {
+    state.activeLevelId = LEVELS[idx - 1].id;
+    state.codeOpen = LEVELS[idx - 1].tier === 'adv';
+    state.activeCodeSpec = null;
+    saveState();
+    renderSidebar();
+    renderLevel();
+  }
+});
+$('#btn-next').addEventListener('click', () => {
+  const idx = LEVELS.findIndex((x) => x.id === state.activeLevelId);
+  if (idx < LEVELS.length - 1) {
+    const nxt = LEVELS[idx + 1];
+    if (nxt.tier === 'adv') state.advUnlocked = true;
+    state.activeLevelId = nxt.id;
+    state.codeOpen = nxt.tier === 'adv';
+    state.activeCodeSpec = null;
+    saveState();
+    renderSidebar();
+    renderLevel();
+  }
+});
+$('#mobile-level-select').addEventListener('change', (ev) => {
+  const nxt = LEVELS.find((x) => x.id === ev.target.value);
+  if (!nxt) return;
+  if (nxt.tier === 'adv') state.advUnlocked = true;
+  state.activeLevelId = nxt.id;
+  state.codeOpen = nxt.tier === 'adv';
+  state.activeCodeSpec = null;
+  saveState();
+  renderSidebar();
+  renderLevel();
+});
+
+$('#btn-toggle-code').addEventListener('click', () => {
+  state.codeOpen = !state.codeOpen;
+  if (state.codeOpen) {
+    $('#code-drawer').classList.remove('is-hidden');
+    $('#btn-toggle-code').textContent = '收起真实代码';
+    loadCodeSlice(state.activeCodeSpec || getActiveLevel().code);
+  } else {
+    $('#code-drawer').classList.add('is-hidden');
+    $('#btn-toggle-code').textContent = '展开背后真实代码';
+  }
+});
+$('#btn-reload-code').addEventListener('click', () => loadCodeSlice(state.activeCodeSpec || getActiveLevel().code));
+$('#btn-run-compare').addEventListener('click', () => runCompare());
+$('#lab-query').addEventListener('keydown', (e) => { if (e.key === 'Enter') runCompare(); });
+
+function updateThreshold(val) {
+  state.threshold = Math.max(0.05, Math.min(0.95, Math.round(val * 100) / 100));
+  $('#th-val').textContent = state.threshold.toFixed(2);
+  runCompare();
+}
+$('#btn-th-minus').addEventListener('click', () => updateThreshold(state.threshold - 0.05));
+$('#btn-th-plus').addEventListener('click', () => updateThreshold(state.threshold + 0.05));
+$('#btn-th-reset').addEventListener('click', () => updateThreshold(0.22));
+
+$('#btn-copy-pitch').addEventListener('click', async () => {
+  try {
+    await navigator.clipboard.writeText($('#lv-pitch').innerText);
+    $('#btn-copy-pitch').textContent = '已复制';
+    setTimeout(() => { $('#btn-copy-pitch').textContent = '复制对外话术'; }, 1400);
+  } catch (_) {}
+});
+$('#btn-theme').addEventListener('click', () => {
+  const isDark = document.documentElement.classList.toggle('dark');
+  $('#btn-theme').textContent = isDark ? '浅色模式' : '深色模式';
+});
+
+async function checkHealth() {
+  try {
+    const r = await fetch('/health');
+    const h = await r.json();
+    state.threshold = Number(h.min_retrieval_score || 0.22);
+    $('#th-val').textContent = state.threshold.toFixed(2);
+    $('#status-txt').textContent = `引擎就绪 · ${h.offline_mode ? '离线零费' : '在线API'} · ${h.index.parents}大/${h.index.children}小卡`;
+  } catch (_) {
+    $('#status-pill').className = 'pill is-danger';
+    $('#status-txt').textContent = '后端未连接';
+  }
+}
+
+checkHealth().then(() => {
+  if (state.goalId) showWorkspace();
+  else showGoalScreen();
+});
+</script>
+</body>
+</html>
