@@ -3,6 +3,7 @@
 面向真实商业交付与工程评测的轻量级 **AI 知识库（RAG）+ 高并发流式网关（vLLM）+ 结构化微调（QLoRA）** 端到端实战底座。
 
 - **在线交互演示与定制主页**：https://fire-hogwarts.top/ （GitHub Pages 镜像：https://xqlfih-cpu.github.io/rag-serving-kit/）
+- **AI 技术选型尽调评分卡（公开咨询样板）**：https://fire-hogwarts.top/tech-due-diligence.html （GitHub Pages 镜像：https://xqlfih-cpu.github.io/rag-serving-kit/tech-due-diligence.html）
 - **零重框架黑盒**：不依赖 LangChain / LlamaIndex，核心检索、分块、融合、拒答、限流、校验全部确定性可测。
 - **数据说话**：每个模块均附独立自动化评测/压测脚本与可复现对比报告。
 - **合规声明**：内置演示语料全部为公开法律法规与通用职场常识，不含任何企业专有数据。
