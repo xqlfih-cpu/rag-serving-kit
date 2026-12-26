@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 21V11l7-4 7 4v10l-7 4-7-4z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Liang · 独立 AI 应用工程定制</title>
 <meta name="description" content="确定性工程交付可落地的 AI 工具：私有知识库 RAG、轻量识图审核工作台与自动化情报管道。带 50 题实测数据与完整源码。">
 <style>
@@ -1291,9 +1292,31 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
           </ul>
           <div class="feature-foot">
             <span>服务端自动化单测</span>
-            <strong class="tabular">57 / 57 绿标</strong>
+            <strong class="tabular">58 / 58 绿标</strong>
           </div>
         </article>
+      </div>
+
+      <!-- 多 Agent 工程指挥台（Agent Workbench）产品展示与私有化交付条 -->
+      <div id="workbench" class="cli-strip" style="border-bottom:1px solid var(--rail);">
+        <div>
+          <div class="eyebrow">Agent Control Plane · 开源骨架 &amp; 私有化交付</div>
+          <h3 style="margin:0;font-size:21px;font-weight:700;letter-spacing:-0.025em;line-height:1.25;">给 AI 团队当老板的遥控驾驶舱，<br>管住多模型安全干活。</h3>
+          <p style="margin:10px 0 0;font-size:14px;color:var(--ink-muted);">不是又一个聊天框，而是把 AI 从“聊天玩具”管成“可审计工程外包团队”的控制面：手机发一句人话遥控本机在 Git Worktree 隔离沙箱跑码测试，高风险先出方案等你点批准，旧文修改看 Diff 签字，内置实时额度雷达、全局急停与返工归因防复发守则。</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow-card);">
+          <span class="mono" style="font-size:11.5px;font-weight:600;color:var(--accent);">OPEN SOURCE SKELETON · 纯 PYTHON 标准库 + PWA</span>
+          <div style="font-size:16px;font-weight:600;line-height:1.35;">Agent Workbench — 人在回路多 Agent 调度台</div>
+          <ul class="check-list" style="margin:0;">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>手机遥控本机自动路由异构模型 + Git Worktree 隔离沙箱</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>高风险方案门禁、Diff 签字审批、全局急停与额度雷达</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>返工勾选 Judge 标签自动沉淀守则，越用越少踩坑</span></li>
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <a href="https://github.com/xqlfih-cpu/agent-workbench-kit" target="_blank" rel="noopener" class="btn-pill btn-accent" style="height:38px;padding:0 18px;font-size:13px;">查看开源骨架仓库 →</a>
+            <button type="button" class="btn-pill btn-outline-neutral" style="height:38px;padding:0 16px;font-size:13px;" data-open-modal="工作台私有化定制：多 Agent 审批指挥台 + 知识库部署（¥3,000–¥8,000）">定制私有部署（¥3,000 起）</button>
+          </div>
+        </div>
       </div>
 
       <!-- 技术选型尽调咨询公开样板引流条 -->
@@ -1627,7 +1650,9 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
           <label for="f-pkg">意向套餐</label>
           <select id="f-pkg" class="input-ctrl">
             <option value="破冰包：情报与周报管道（¥800–¥2,000）">破冰包：情报与周报管道（¥800–¥2,000）</option>
+            <option value="技术尽调包：48h AI 技术选型去伪评分卡（¥500–¥1,500，开发全额抵扣）">技术尽调包：48h AI 技术选型去伪评分卡（¥500–¥1,500，开发全额抵扣）</option>
             <option value="主力包：轻量 AI 审核 / 工作台（¥2,500–¥6,000）">主力包：轻量 AI 审核 / 工作台（¥2,500–¥6,000）</option>
+            <option value="工作台私有化定制：多 Agent 审批指挥台 + 知识库部署（¥3,000–¥8,000）">工作台私有化定制：多 Agent 审批指挥台 + 知识库部署（¥3,000–¥8,000）</option>
             <option value="进阶包：私有知识库 RAG + 网关（¥3,500–¥10,000）">进阶包：私有知识库 RAG + 网关（¥3,500–¥10,000）</option>
           </select>
         </div>
