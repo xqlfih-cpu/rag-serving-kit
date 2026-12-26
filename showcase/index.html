@@ -1143,6 +1143,179 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
   .footer-meta { padding: 18px; }
   .two-col { grid-template-columns: 1fr; }
 }
+
+/* ── AuthKit 级克制微动效系统（GPU 合成 · 零外部库 · 尊重降级） ── */
+@keyframes ak-bg-in {
+  from { opacity: 0; transform: translateY(-28px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ak-text-in {
+  from { opacity: 0; transform: translateY(-24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ak-card-center {
+  from { opacity: 0; transform: translateY(28px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes ak-card-left {
+  from { opacity: 0; transform: translateX(110px) translateZ(-48px) rotate(0deg) rotateY(0deg) scale(0.94); }
+  to { opacity: 0.94; transform: rotate(-2.5deg) translateY(18px) rotateY(8deg) scale(1); }
+}
+@keyframes ak-card-right {
+  from { opacity: 0; transform: translateX(-110px) translateZ(-48px) rotate(0deg) rotateY(0deg) scale(0.94); }
+  to { opacity: 0.94; transform: rotate(2.5deg) translateY(18px) rotateY(-8deg) scale(1); }
+}
+@keyframes ak-reflow {
+  from { opacity: 0.25; filter: blur(2px); transform: translateY(5px); }
+  to { opacity: 1; filter: blur(0); transform: translateY(0); }
+}
+@keyframes ak-spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes ak-faq-open {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hero-scanlines {
+  animation: ak-bg-in 1.6s cubic-bezier(0.33, 1, 0.68, 1) backwards;
+}
+.hero-eyebrow {
+  animation: ak-text-in 0.95s cubic-bezier(0.33, 1, 0.68, 1) 0.06s backwards;
+}
+.hero-h1 {
+  animation: ak-text-in 1.05s cubic-bezier(0.33, 1, 0.68, 1) 0.14s backwards;
+}
+.hero-sub {
+  animation: ak-text-in 1.05s cubic-bezier(0.33, 1, 0.68, 1) 0.22s backwards;
+}
+.hero-cta-row {
+  animation: ak-text-in 1.05s cubic-bezier(0.33, 1, 0.68, 1) 0.30s backwards;
+}
+.hero-cluster {
+  perspective: 1000px;
+}
+.mock-center {
+  animation: ak-card-center 1.05s cubic-bezier(0.33, 1, 0.68, 1) 0.36s backwards;
+}
+.mock-left {
+  transform: rotate(-2.5deg) translateY(18px) rotateY(8deg);
+  animation: ak-card-left 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.28s backwards;
+}
+.mock-right {
+  transform: rotate(2.5deg) translateY(18px) rotateY(-8deg);
+  animation: ak-card-right 1.45s cubic-bezier(0.22, 1, 0.36, 1) 0.28s backwards;
+}
+
+/* 按钮按压回弹 + 箭头右移 2px + 卡片轻浮微反馈 */
+.btn-pill, .mode-pill, .stage-opt, .cli-copy {
+  transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.18s ease;
+}
+.btn-pill:active, .mode-pill:active, .stage-opt:active, .cli-copy:active {
+  transform: scale(0.97);
+}
+.link-inline span {
+  display: inline-block;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-inline:hover span {
+  transform: translateX(3px);
+}
+.price-card {
+  transition: border-color 0.2s ease, box-shadow 0.22s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.price-card:hover {
+  transform: translateY(-2px);
+}
+.stage-reflow {
+  animation: ak-reflow 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hit-fill {
+  transition: width 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* CLI 终端逐行推演与旋转微光 Spinner */
+.cli-line {
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity 0.32s ease, transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.cli-line.is-shown {
+  opacity: 1;
+  transform: translateY(0);
+}
+.cli-spinner {
+  display: inline-block;
+  width: 11px;
+  height: 11px;
+  border-radius: 999px;
+  border: 1.5px solid oklch(0.74 0.14 272 / 0.28);
+  border-top-color: oklch(0.76 0.16 272);
+  vertical-align: -1px;
+  margin-right: 6px;
+  animation: ak-spin 0.85s linear infinite;
+}
+.cli-done-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 10px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  background: oklch(0.68 0.16 155 / 0.14);
+  border: 1px solid oklch(0.68 0.16 155 / 0.35);
+  color: oklch(0.84 0.14 155);
+}
+
+/* 暗黑实测带 42 根光谱柱滚入视口错落生长 */
+.spectrum-bars .s-bar {
+  transform-origin: bottom center;
+  transform: scaleY(0.18);
+  opacity: 0.12;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease;
+  transition-delay: calc(var(--bar-idx, 0) * 14ms);
+}
+.spectrum-bars.is-inview .s-bar {
+  transform: scaleY(1);
+  opacity: 1;
+}
+
+/* 区块滚动轻浮入场 + FAQ 丝滑展开 */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1), transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-up.is-inview {
+  opacity: 1;
+  transform: translateY(0);
+}
+.faq-item summary svg {
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.faq-item[open] summary svg {
+  transform: rotate(180deg);
+}
+.faq-item[open] p {
+  animation: ak-faq-open 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-scanlines, .hero-eyebrow, .hero-h1, .hero-sub, .hero-cta-row,
+  .mock-center, .mock-left, .mock-right, .stage-reflow, .cli-spinner,
+  .faq-item[open] p {
+    animation: none !important;
+  }
+  .cli-line, .reveal-up, .spectrum-bars .s-bar {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .btn-pill, .mode-pill, .stage-opt, .cli-copy, .link-inline span, .price-card, .hit-fill {
+    transition: none !important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1344,16 +1517,17 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
           <h3 style="margin:0;font-size:22px;font-weight:700;letter-spacing:-0.025em;line-height:1.25;">不绑臃肿黑盒框架，<br>交接给任何工程师都能接手。</h3>
           <p style="margin:10px 0 0;font-size:14px;color:var(--ink-muted);">每个交付项目自带单测与离线可复现评测脚本，两条命令即可验证全部核心链路。</p>
         </div>
-        <div class="cli-terminal">
+        <div class="cli-terminal" id="cli-live-term">
           <div class="cli-bar">
             <span class="mono">rag-serving-kit — pytest &amp; eval</span>
             <button type="button" id="btn-copy-cli" class="cli-copy">复制命令</button>
           </div>
-          <div class="cli-body mono">
-            <div><span class="cli-accent">$</span> pytest tests/ -v</div>
-            <div class="cli-ok">◇ 6 passed in 0.49s (table_atomic, sqlite_roundtrip, refusal_gate, citation_verify)</div>
-            <div style="margin-top:8px;"><span class="cli-accent">$</span> python 01_rag_engine/eval/run_eval.py --offline</div>
-            <div class="cli-ok">◇ hybrid_rerank: Recall@5 100.0% (42/42) · MRR@5 0.976 · Refusal 100.0% (8/8)</div>
+          <div class="cli-body mono" id="cli-live-body">
+            <div class="cli-line is-shown" data-cli-step="0"><span class="cli-accent">$</span> pytest tests/ -v</div>
+            <div class="cli-line is-shown cli-ok" data-cli-step="1" id="cli-res-1">◇ 7 passed in 0.49s (table_atomic, sqlite_roundtrip, refusal_gate, citation_verify)</div>
+            <div class="cli-line is-shown" data-cli-step="2" style="margin-top:8px;"><span class="cli-accent">$</span> python 01_rag_engine/eval/run_eval.py --offline</div>
+            <div class="cli-line is-shown cli-ok" data-cli-step="3" id="cli-res-2">◇ hybrid_rerank: Recall@5 100.0% (42/42) · MRR@5 0.976 · Refusal 100.0% (8/8)</div>
+            <div class="cli-line is-shown" data-cli-step="4" id="cli-done-row"><span class="cli-done-pill">✓ 确定性回归与 50 题评测全部通过</span></div>
           </div>
         </div>
       </div>
@@ -1880,13 +2054,82 @@ const DEMO_CASES = [
       const k = (t - 0.62) / 0.38;
       col = `oklch(${(0.89 + k * 0.09).toFixed(3)} ${(0.035 - k * 0.033).toFixed(3)} 270)`;
     }
-    html.push(`<span class="s-bar" style="--bar-color:${col}"></span>`);
+    html.push(`<span class="s-bar" style="--bar-color:${col};--bar-idx:${i}"></span>`);
   }
   wrap.innerHTML = html.join("");
 })();
 
+// AuthKit 级滚动触发：光谱柱生长、区块轻浮入场、CLI 终端推演（遵循 prefers-reduced-motion）
+(function initAuthKitMotion() {
+  const reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const bars = document.getElementById("spectrum-bars");
+  const revealEls = Array.from(document.querySelectorAll(".feature-cols, .cli-strip, .stage-layout, .dark-table-wrap, .pricing-grid, .steps-grid"));
+  if (reduced || typeof IntersectionObserver === "undefined") {
+    if (bars) bars.classList.add("is-inview");
+    return;
+  }
+  revealEls.forEach((el) => el.classList.add("reveal-up"));
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-inview");
+      io.unobserve(entry.target);
+    });
+  }, { threshold: 0.14 });
+  revealEls.forEach((el) => io.observe(el));
+  if (bars) io.observe(bars);
+
+  // CLI 终端视口内循环推演（Spinner -> 绿勾通过）
+  const cliTerm = document.getElementById("cli-live-term");
+  const r1 = document.getElementById("cli-res-1");
+  const r2 = document.getElementById("cli-res-2");
+  const doneRow = document.getElementById("cli-done-row");
+  if (cliTerm && r1 && r2 && doneRow) {
+    const steps = Array.from(cliTerm.querySelectorAll("[data-cli-step]"));
+    const finalR1 = r1.textContent;
+    const finalR2 = r2.textContent;
+    let cliActive = false;
+    let timers = [];
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+    const playSeq = () => {
+      clearTimers();
+      steps.forEach((s) => s.classList.remove("is-shown"));
+      r1.innerHTML = '<span class="cli-spinner"></span>Running 7 unit tests...';
+      r2.innerHTML = '<span class="cli-spinner"></span>Evaluating 50 golden benchmark questions...';
+      timers.push(setTimeout(() => steps[0].classList.add("is-shown"), 120));
+      timers.push(setTimeout(() => steps[1].classList.add("is-shown"), 420));
+      timers.push(setTimeout(() => { r1.textContent = finalR1; }, 1180));
+      timers.push(setTimeout(() => steps[2].classList.add("is-shown"), 1550));
+      timers.push(setTimeout(() => steps[3].classList.add("is-shown"), 1900));
+      timers.push(setTimeout(() => { r2.textContent = finalR2; }, 2850));
+      timers.push(setTimeout(() => steps[4].classList.add("is-shown"), 3150));
+      timers.push(setTimeout(() => { if (cliActive) playSeq(); }, 10500));
+    };
+    const cliIo = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !cliActive) {
+          cliActive = true;
+          playSeq();
+        } else if (!entry.isIntersecting && cliActive) {
+          cliActive = false;
+          clearTimers();
+        }
+      });
+    }, { threshold: 0.25 });
+    cliIo.observe(cliTerm);
+  }
+})();
+
 let activeCaseIdx = 0;
 let activeMode = "hybrid_rerank";
+let _sandboxInited = false;
+
+function triggerReflow(el) {
+  if (!el || !_sandboxInited) return;
+  el.classList.remove("stage-reflow");
+  void el.offsetWidth;
+  el.classList.add("stage-reflow");
+}
 
 function renderSandbox() {
   const c = DEMO_CASES[activeCaseIdx];
@@ -1937,6 +2180,10 @@ function renderSandbox() {
       </div>
     `;
   }).join("");
+  triggerReflow(ansEl);
+  triggerReflow(citeEl);
+  triggerReflow(document.getElementById("demo-hits"));
+  _sandboxInited = true;
 }
 
 document.getElementById("preset-list").addEventListener("click", (e) => {
