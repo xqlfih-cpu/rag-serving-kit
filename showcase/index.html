@@ -1478,6 +1478,23 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
           </tbody>
         </table>
       </div>
+
+      <!-- 工程诚实边界披露：主动公开真实 2.4% 误拒 Bad Case 与阈值权衡 -->
+      <div style="margin-top:24px;border:1px solid oklch(1 0 0 / 0.12);border-radius:14px;background:oklch(1 0 0 / 0.035);padding:20px 22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px;align-items:start;">
+        <div>
+          <div class="mono" style="font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.76 0.14 75);margin-bottom:6px;">Honest Failure Boundary · 不藏 Bad Case</div>
+          <div style="font-size:15.5px;font-weight:600;color:oklch(0.97 0 0);line-height:1.4;">为什么会有 2.4%（1/42 题）保守误拒？</div>
+          <p style="margin:8px 0 0;font-size:13.5px;color:oklch(0.78 0.015 265);line-height:1.65;">
+            在 50 题实测中，唯一被拦的库内题是 <span class="mono" style="color:oklch(0.95 0 0);">Q03</span>（「用工满一年一直没签书面合同会有什么法律后果？」）：<span class="mono">hybrid_rerank</span> 实际召回得分 <strong style="color:oklch(0.97 0 0);">0.218</strong>，距默认拒答硬阈值 <span class="mono">min_retrieval_score = 0.22</span> 仅差 <strong style="color:oklch(0.97 0 0);">0.002</strong>。
+          </p>
+        </div>
+        <div style="border-left:1px solid oklch(1 0 0 / 0.1);padding-left:18px;">
+          <div class="mono" style="font-size:11.5px;letter-spacing:0.06em;text-transform:uppercase;color:oklch(0.78 0.14 165);margin-bottom:6px;">Production Trade-off · 可按业务调节</div>
+          <p style="margin:0;font-size:13.5px;color:oklch(0.78 0.015 265);line-height:1.65;">
+            对合规/法务/企业制度场景，默认采用「宁可保守拒答 1 道临界措辞题，绝不放行 1 道胡编幻觉」策略；若你的业务更看重高召回，交付时只需把阈值调至 <span class="mono" style="color:oklch(0.95 0 0);">0.18–0.20</span> 或接入商用云端 Embedding 模型即可消除临界误拒。全量原始日志与诊断清单均开源在仓库 <span class="mono">eval_report_online.md</span>。
+          </p>
+        </div>
+      </div>
     </div>
   </section>
 
