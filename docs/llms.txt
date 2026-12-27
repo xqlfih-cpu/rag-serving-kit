@@ -1,0 +1,31 @@
+# Liang · AI Engineering Studio (fire-hogwarts.top)
+
+> Deterministic AI engineering customization for small teams and technical leads: private-domain RAG knowledge engines, lightweight OCR/audit web tools, human-in-the-loop multi-agent workbenches, and 48-hour AI technical due diligence. Zero bloated black-box frameworks; every delivery includes full source code, automated tests, and reproducible evaluation scripts.
+
+## Core Pages & Public Samples
+
+- [Home & Interactive RAG Sandbox](https://fire-hogwarts.top/): Live offline-reproducible RAG preview comparing vector-only vs. hybrid + rerank retrieval, service boundaries, transparent pricing, and 1-page scope brief generator.
+- [AI Tech Due Diligence Public Sample (2026 Full-Duplex Voice AI Scorecard)](https://fire-hogwarts.top/tech-due-diligence.html): 4-dimension quantitative scorecard (license compliance, deployment/hidden cost, first-hand community evidence, hype debunking) comparing 7 full-duplex voice AI routes with 40+ primary sources and 10 acceptance test scenarios.
+
+## Open-Source Engineering Repositories
+
+- [rag-serving-kit](https://github.com/xqlfih-cpu/rag-serving-kit): End-to-end lightweight RAG engine + async SSE serving gateway + structured fine-tuning kit (no LangChain/LlamaIndex lock-in).
+  - Verified 50-question online DeepSeek benchmark (`hybrid_rerank`, `min_retrieval_score=0.22`): Recall@5 100.0% (42/42), MRR@5 0.976, key-point accuracy 97.6%, grounded citation rate 100.0%, out-of-domain refusal 100.0% (8/8), conservative false refusal 2.4% (1/42, Q03 scored 0.218 vs. 0.22 threshold), avg latency 1.57s, avg cost ¥0.0044/query.
+  - Verified W2 Async SSE Serving Gateway (`02_serving_gateway/`, 14/14 pytest): Token-bucket rate limiter, SQLite WAL TTL cache, 3-state circuit breaker + automatic primary-to-fallback failover, single-GPU vLLM Docker Compose; real TCP benchmark reaches 265.9 RPS at 32 concurrency (31.2% cache hit) and 100.0% zero-error failover under injected primary outage.
+- [agent-workbench-kit](https://github.com/xqlfih-cpu/agent-workbench-kit): Pure Python stdlib + dual-end PWA human-in-the-loop control plane for multi-agent coding/research dispatch, Git Worktree isolation, Diff sign-off, emergency stop, and live quota radar.
+- [career-guard-agent](https://github.com/xqlfih-cpu/career-guard-agent): Mobile-first offline OCR + deterministic rule engine + LLM explanation assistant (42/42 unit tests).
+- [calm-ui-design-kit](https://github.com/xqlfih-cpu/calm-ui-design-kit): Zero-CDN, semantic-token UI design kit for engineering tools and dashboards.
+
+## Services & Transparent Pricing
+
+- **48h AI Tech Due Diligence Scorecard**: ¥500–¥1,500 per topic (100% deductible against subsequent custom development fee).
+- **Icebreaker · Automated Intel & Digest Pipeline (2–4 days)**: ¥800–¥2,000. Scheduled scraping of public sources/RSS/APIs, structured AI summaries, Feishu/WeCom/Email push, hard budget circuit-breaker.
+- **Core · Lightweight AI Audit Tool / Workbench (1–2 weeks)**: ¥2,500–¥6,000. Responsive desktop + mobile web tool, offline OCR + deterministic rules + LLM layer, Docker deploy + 7-day warranty.
+- **Private Deployment · Human-in-the-Loop Multi-Agent Workbench**: ¥3,000–¥8,000. Custom private deployment of approval workbench + knowledge base + safe dispatch control plane.
+- **Advanced · Private Knowledge Base RAG + Streaming Gateway (1.5–2.5 weeks)**: ¥3,500–¥10,000. Table-atomic chunking, hybrid retrieval + rerank, grounded citation & deterministic refusal, FastAPI SSE gateway, custom 30–50 question golden eval set.
+
+## Contact
+
+- WeChat: `13684876415`
+- Email: `1043228729@qq.com`
+- GitHub: https://github.com/xqlfih-cpu

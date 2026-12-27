@@ -1,0 +1,62 @@
+# Single-GPU RTX 4090 (24GB) / A10 vLLM + FastAPI SSE Serving Gateway
+# Usage:
+#   docker compose -f 02_serving_gateway/docker-compose.vllm.yml up -d
+#   curl http://127.0.0.1:8089/health
+
+services:
+  vllm:
+    image: vllm/vllm-openai:latest
+    container_name: ragkit-vllm
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      - HUGGING_FACE_HUB_TOKEN=${HF_TOKEN:-}
+    volumes:
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    command:
+      - "--model"
+      - "${VLLM_MODEL:-Qwen/Qwen2.5-7B-Instruct-AWQ}"
+      - "--quantization"
+      - "${VLLM_QUANT:-awq}"
+      - "--max-model-len"
+      - "8192"
+      - "--gpu-memory-utilization"
+      - "0.90"
+      - "--enable-prefix-caching"
+      - "--served-model-name"
+      - "qwen2.5-7b-awq"
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  gateway:
+    image: python:3.12-slim
+    container_name: ragkit-gateway
+    restart: unless-stopped
+    working_dir: /app
+    volumes:
+      - ..:/app
+    ports:
+      - "127.0.0.1:8089:8089"
+    environment:
+      - GATEWAY_MOCK_MODE=false
+      - GATEWAY_PRIMARY_BASE_URL=http://vllm:8000/v1
+      - GATEWAY_PRIMARY_MODEL=qwen2.5-7b-awq
+      - GATEWAY_FALLBACK_BASE_URL=${OPENAI_BASE_URL:-https://api.deepseek.com/v1}
+      - GATEWAY_FALLBACK_API_KEY=${OPENAI_API_KEY:-}
+      - GATEWAY_FALLBACK_MODEL=${LLM_MODEL:-deepseek-flash}
+      - GATEWAY_RATE_LIMIT_RPS=30
+      - GATEWAY_RATE_LIMIT_BURST=60
+      - GATEWAY_CACHE_TTL_SEC=300
+      - GATEWAY_UPSTREAM_TIMEOUT_SEC=15
+      - GATEWAY_DAILY_BUDGET_CNY_CAP=20
+    command: >
+      sh -c "pip install --no-cache-dir -r requirements.txt &&
+             uvicorn gateway:app --app-dir 02_serving_gateway --host 0.0.0.0 --port 8089"
+    depends_on:
+      - vllm

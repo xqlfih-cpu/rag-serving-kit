@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://fire-hogwarts.top/sitemap.xml
+# LLM-friendly summary: https://fire-hogwarts.top/llms.txt

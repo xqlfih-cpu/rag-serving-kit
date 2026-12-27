@@ -24,7 +24,7 @@
 | 模块 | 状态 | 核心能力 | 验收产物 |
 | :--- | :--- | :--- | :--- |
 | `01_rag_engine/` | **已完成 W1 封板** | Markdown 标题树 + 原子表格父子分块、BM25 + 向量 RRF 混合检索、绝对饱和定标、Rerank 精排、前置硬拒答 + 后置引文白名单、50 题在线/离线消融评测 | `eval_report_online.md`、`pytest` 7/7 全绿 |
-| `02_serving_gateway/` | 待开工（W2） | FastAPI 异步 SSE 网关、Token 桶限流、缓存、超时降级、vLLM 单卡 4090 部署与并发压测 | `vllm_benchmark.md`、`locustfile.py` |
+| `02_serving_gateway/` | **已完成 W2 封板** | FastAPI 异步 SSE 代理（OpenAI 兼容 + RAG 桥接）、按租户 Token 桶限流、SQLite WAL TTL 缓存、3 态熔断器 + 主备自动降级、日预算熔断、单卡 4090 vLLM Compose 编排 | [`gateway_benchmark.md`](02_serving_gateway/loadtest/gateway_benchmark.md)（32 并发 265.9 RPS / 故障 100% 降级 0 错误）、`pytest` 7/7 全绿 |
 | `03_lora_finetune/` | 待开工（W3） | 脱敏结构化条款抽取数据管线、LLaMA-Factory QLoRA 微调、Base 7B vs QLoRA 7B vs 云端 API 三方横评 | `finetune_roi_report.md` |
 
 ## 快速启动（01_rag_engine）
@@ -41,6 +41,12 @@ Copy-Item .env.example .env
 # 编辑 .env 填入你的 API Key 后执行：
 python 01_rag_engine/eval/run_eval.py
 
-# 4. 启动本地演示 API 服务（默认 http://127.0.0.1:8088）
+# 4. 启动本地 RAG 演示 API 服务（默认 http://127.0.0.1:8088）
 uvicorn api:app --app-dir 01_rag_engine --host 127.0.0.1 --port 8088
+
+# 5. 运行 W2 异步流式网关 1/8/32/64 并发与容灾压测（生成 gateway_benchmark.md）
+python 02_serving_gateway/loadtest/run_benchmark.py
+
+# 6. 启动 W2 高并发 SSE 网关（默认 http://127.0.0.1:8089）
+uvicorn gateway:app --app-dir 02_serving_gateway --host 127.0.0.1 --port 8089
 ```

@@ -6,6 +6,56 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f46e5'/%3E%3Cpath d='M9 21V11l7-4 7 4v10l-7 4-7-4z' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linejoin='round'/%3E%3C/svg%3E">
 <title>Liang · 独立 AI 应用工程定制</title>
 <meta name="description" content="确定性工程交付可落地的 AI 工具：私有知识库 RAG、轻量识图审核工作台与自动化情报管道。带 50 题实测数据与完整源码。">
+<link rel="canonical" href="https://fire-hogwarts.top/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "name": "Liang · AI Engineering Studio",
+      "url": "https://fire-hogwarts.top/",
+      "description": "面向小微团队与业务负责人的确定性 AI 应用工程定制：私有知识库 RAG（50 题实测 Recall@5 100%、MRR 0.976）、轻量识图审核工作台、多 Agent 工程指挥台私有化部署与 48 小时 AI 技术选型尽调。",
+      "email": "1043228729@qq.com",
+      "priceRange": "¥500 - ¥10,000",
+      "sameAs": [
+        "https://github.com/xqlfih-cpu/rag-serving-kit",
+        "https://github.com/xqlfih-cpu/agent-workbench-kit",
+        "https://github.com/xqlfih-cpu/career-guard-agent"
+      ]
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "rag-serving-kit",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "Cross-platform",
+      "url": "https://github.com/xqlfih-cpu/rag-serving-kit",
+      "description": "轻量级企业私有知识库 RAG + 高并发流式 SSE 网关实战底座，不依赖重型黑盒框架，50 题真模型实测 Recall@5 100.0%、MRR@5 0.976、库外拒答 100.0%、单次成本 ¥0.0044。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "交付后包含完整源代码吗？后续维护会不会被绑定？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "全部交付完整、清晰的源代码与部署说明。刻意避开臃肿黑盒框架，普通 Python 开发者半天即可接手维护，绝不做黑盒锁定。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "大模型 API 费用和数据隐私怎么处理？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "API Key 直接配在客户自己的服务器环境变量中（支持 DeepSeek、百炼、硅基流动或私有部署 vLLM），费用按官方直付且内置预算熔断与缓存，不经第三方中转，数据完全掌握在客户自己手里。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 /* ============================================================
    AuthKit Editorial Flagship Theme（纯白建筑导轨 + 柔光叠卡 + 深黑实测带）
@@ -1524,7 +1574,7 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
           </div>
           <div class="cli-body mono" id="cli-live-body">
             <div class="cli-line is-shown" data-cli-step="0"><span class="cli-accent">$</span> pytest tests/ -v</div>
-            <div class="cli-line is-shown cli-ok" data-cli-step="1" id="cli-res-1">◇ 7 passed in 0.49s (table_atomic, sqlite_roundtrip, refusal_gate, citation_verify)</div>
+            <div class="cli-line is-shown cli-ok" data-cli-step="1" id="cli-res-1">◇ 14 passed in 1.37s (rag_engine 7/7 + sse_gateway_circuit_cache 7/7)</div>
             <div class="cli-line is-shown" data-cli-step="2" style="margin-top:8px;"><span class="cli-accent">$</span> python 01_rag_engine/eval/run_eval.py --offline</div>
             <div class="cli-line is-shown cli-ok" data-cli-step="3" id="cli-res-2">◇ hybrid_rerank: Recall@5 100.0% (42/42) · MRR@5 0.976 · Refusal 100.0% (8/8)</div>
             <div class="cli-line is-shown" data-cli-step="4" id="cli-done-row"><span class="cli-done-pill">✓ 确定性回归与 50 题评测全部通过</span></div>
@@ -2094,7 +2144,7 @@ const DEMO_CASES = [
     const playSeq = () => {
       clearTimers();
       steps.forEach((s) => s.classList.remove("is-shown"));
-      r1.innerHTML = '<span class="cli-spinner"></span>Running 7 unit tests...';
+      r1.innerHTML = '<span class="cli-spinner"></span>Running 14 unit tests (RAG + SSE Gateway)...';
       r2.innerHTML = '<span class="cli-spinner"></span>Evaluating 50 golden benchmark questions...';
       timers.push(setTimeout(() => steps[0].classList.add("is-shown"), 120));
       timers.push(setTimeout(() => steps[1].classList.add("is-shown"), 420));
