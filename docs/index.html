@@ -1560,6 +1560,28 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
         </div>
       </div>
 
+      <!-- StoryUI Agent 在线可玩 Demo 展示条 -->
+      <div class="cli-strip" style="border-bottom:1px solid var(--rail);background:var(--surface);">
+        <div>
+          <div class="eyebrow">Generative UI Agent · 节点级 JSON Patch</div>
+          <h3 style="margin:0;font-size:21px;font-weight:700;letter-spacing:-0.025em;line-height:1.25;">AI 生成界面最怕“改一处崩全页”？<br>看 8 节点 AST 精确局部修改在线可玩 Demo。</h3>
+          <p style="margin:10px 0 0;font-size:14px;color:var(--ink-muted);">输入任意 JSON 作品设定，实弹调用大模型拆解世界观并生成哥特 / 赛博 / 水墨三套高精视觉界面；多轮自然语言只 Patch 目标节点并实时亮出 8 节点哈希对比（1 变 / 7 不变），自带不可变撤回栈、极限数值防破版与 390×844 手机验收框。</p>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:12px;align-items:flex-start;background:var(--surface-subtle);border:1px solid var(--border);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow-card);">
+          <span class="mono" style="font-size:11.5px;font-weight:600;color:var(--accent);">LIVE INTERACTIVE DEMO · 2026-12-27</span>
+          <div style="font-size:16px;font-weight:600;line-height:1.35;">StoryUI Agent — 酒馆 AI 交互游玩美化引擎</div>
+          <ul class="check-list" style="margin:0;">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>暗黑哥特 / 赛博霓虹 / 水墨志怪 3 套原创 2K 高精游戏主题秒切</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>实弹 DeepSeek 8 节点精确局部 Patch，其余 7 节点零重绘、支持精准撤回</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg><span>支持粘贴任意未知 JSON 现场生成新主题，内置 390×844 手机与极限数值压测</span></li>
+          </ul>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px;">
+            <a href="./demo/story-ui/" target="_blank" rel="noopener" class="btn-pill btn-accent" style="height:38px;padding:0 18px;font-size:13px;">在线试玩 StoryUI Demo →</a>
+            <button type="button" class="btn-pill btn-outline-neutral" style="height:38px;padding:0 16px;font-size:13px;" data-open-modal="生成式 UI / 交互工作台定制：结构化 AST 局部编辑 Agent 与多端响应式交付">预约同类 Agent 定制</button>
+          </div>
+        </div>
+      </div>
+
       <!-- 开发者 CLI 终端实证条 -->
       <div class="cli-strip">
         <div>
@@ -1574,7 +1596,7 @@ textarea.input-ctrl { min-height: 82px; resize: vertical; }
           </div>
           <div class="cli-body mono" id="cli-live-body">
             <div class="cli-line is-shown" data-cli-step="0"><span class="cli-accent">$</span> pytest tests/ -v</div>
-            <div class="cli-line is-shown cli-ok" data-cli-step="1" id="cli-res-1">◇ 14 passed in 1.37s (rag_engine 7/7 + sse_gateway_circuit_cache 7/7)</div>
+            <div class="cli-line is-shown cli-ok" data-cli-step="1" id="cli-res-1">◇ 16 passed in 1.36s (rag_engine 7/7 + live-fire sse_gateway 9/9)</div>
             <div class="cli-line is-shown" data-cli-step="2" style="margin-top:8px;"><span class="cli-accent">$</span> python 01_rag_engine/eval/run_eval.py --offline</div>
             <div class="cli-line is-shown cli-ok" data-cli-step="3" id="cli-res-2">◇ hybrid_rerank: Recall@5 100.0% (42/42) · MRR@5 0.976 · Refusal 100.0% (8/8)</div>
             <div class="cli-line is-shown" data-cli-step="4" id="cli-done-row"><span class="cli-done-pill">✓ 确定性回归与 50 题评测全部通过</span></div>

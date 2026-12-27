@@ -5,13 +5,14 @@
 ## Core Pages & Public Samples
 
 - [Home & Interactive RAG Sandbox](https://fire-hogwarts.top/): Live offline-reproducible RAG preview comparing vector-only vs. hybrid + rerank retrieval, service boundaries, transparent pricing, and 1-page scope brief generator.
+- [StoryUI Agent Live Demo (Surgical AST Local-Patch UI Generator)](https://fire-hogwarts.top/demo/story-ui/): Live interactive generative-UI agent that analyzes custom JSON story settings, renders 3 contrasting visual-novel game themes (Dark Gothic, Cyberpunk Neon, Oriental Ink-Wash), and executes real DeepSeek surgical node-level JSON patches with 8-node SHA-256 immutability audit, undo/redo stack, and 390x844 mobile viewport verification.
 - [AI Tech Due Diligence Public Sample (2026 Full-Duplex Voice AI Scorecard)](https://fire-hogwarts.top/tech-due-diligence.html): 4-dimension quantitative scorecard (license compliance, deployment/hidden cost, first-hand community evidence, hype debunking) comparing 7 full-duplex voice AI routes with 40+ primary sources and 10 acceptance test scenarios.
 
 ## Open-Source Engineering Repositories
 
 - [rag-serving-kit](https://github.com/xqlfih-cpu/rag-serving-kit): End-to-end lightweight RAG engine + async SSE serving gateway + structured fine-tuning kit (no LangChain/LlamaIndex lock-in).
   - Verified 50-question online DeepSeek benchmark (`hybrid_rerank`, `min_retrieval_score=0.22`): Recall@5 100.0% (42/42), MRR@5 0.976, key-point accuracy 97.6%, grounded citation rate 100.0%, out-of-domain refusal 100.0% (8/8), conservative false refusal 2.4% (1/42, Q03 scored 0.218 vs. 0.22 threshold), avg latency 1.57s, avg cost ¥0.0044/query.
-  - Verified W2 Async SSE Serving Gateway (`02_serving_gateway/`, 14/14 pytest): Token-bucket rate limiter, SQLite WAL TTL cache, 3-state circuit breaker + automatic primary-to-fallback failover, single-GPU vLLM Docker Compose; real TCP benchmark reaches 265.9 RPS at 32 concurrency (31.2% cache hit) and 100.0% zero-error failover under injected primary outage.
+  - Verified W2 Async SSE Serving Gateway (`02_serving_gateway/`, 16/16 pytest + 5-shot live-fire DeepSeek V4.1): Token-bucket rate limiter, SQLite WAL TTL cache (8ms HIT vs 299ms live TTFT), reasoning-stream support, loopback proxy bypass, 3-state circuit breaker + automatic dead-primary-to-live-DeepSeek failover, single-GPU vLLM Docker Compose; real TCP benchmark reaches 265.9 RPS at 32 concurrency (31.2% cache hit) and 100.0% zero-error failover.
 - [agent-workbench-kit](https://github.com/xqlfih-cpu/agent-workbench-kit): Pure Python stdlib + dual-end PWA human-in-the-loop control plane for multi-agent coding/research dispatch, Git Worktree isolation, Diff sign-off, emergency stop, and live quota radar.
 - [career-guard-agent](https://github.com/xqlfih-cpu/career-guard-agent): Mobile-first offline OCR + deterministic rule engine + LLM explanation assistant (42/42 unit tests).
 - [calm-ui-design-kit](https://github.com/xqlfih-cpu/calm-ui-design-kit): Zero-CDN, semantic-token UI design kit for engineering tools and dashboards.
