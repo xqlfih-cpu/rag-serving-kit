@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 import sqlite3
 import threading
 import time
@@ -135,17 +136,22 @@ class SQLiteTTLCache:
         self._conn.commit()
 
     @staticmethod
-    def make_key(model: str, messages: list[dict[str, Any]], temperature: float, max_tokens: int) -> str:
-        canonical = json.dumps(
-            {
-                "model": model,
-                "messages": messages,
-                "temperature": round(float(temperature), 3),
-                "max_tokens": int(max_tokens),
-            },
-            ensure_ascii=False,
-            sort_keys=True,
-        )
+    def make_key(
+        model: str,
+        messages: list[dict[str, Any]],
+        temperature: float,
+        max_tokens: int,
+        extra: dict[str, Any] | None = None,
+    ) -> str:
+        payload: dict[str, Any] = {
+            "model": model,
+            "messages": messages,
+            "temperature": round(float(temperature), 3),
+            "max_tokens": int(max_tokens),
+        }
+        if extra:
+            payload["extra"] = extra
+        canonical = json.dumps(payload, ensure_ascii=False, sort_keys=True)
         return hashlib.sha256(canonical.encode("utf-8")).hexdigest()
 
     def get(self, key: str, now: float | None = None) -> dict[str, Any] | None:
@@ -234,8 +240,25 @@ class GatewayMetrics:
         self.errors = 0
         self.total_tokens = 0
         self.estimated_cost_cny = 0.0
+        self.last_primary_error: str | None = None
+        self.last_fallback_error: str | None = None
         self._ttft_ms: deque[float] = deque(maxlen=window)
         self._latency_ms: deque[float] = deque(maxlen=window)
+
+    @staticmethod
+    def sanitize_error(err: BaseException | str) -> str:
+        raw = f"{type(err).__name__}: {err}" if isinstance(err, BaseException) else str(err)
+        cleaned = re.sub(r"(Bearer\s+|sk-)[A-Za-z0-9._-]{4,}", r"\1***", raw, flags=re.IGNORECASE)
+        return cleaned.replace("\n", " ").strip()[:240]
+
+    def record_upstream_error(self, route: str, err: BaseException | str) -> str:
+        msg = self.sanitize_error(err)
+        with self._lock:
+            if route == "primary":
+                self.last_primary_error = msg
+            elif route == "fallback":
+                self.last_fallback_error = msg
+        return msg
 
     def record(
         self,
@@ -298,4 +321,6 @@ class GatewayMetrics:
                     "p95": _percentile(lats, 95),
                     "p99": _percentile(lats, 99),
                 },
+                "last_primary_error": self.last_primary_error,
+                "last_fallback_error": self.last_fallback_error,
             }

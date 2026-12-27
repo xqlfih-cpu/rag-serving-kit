@@ -8,6 +8,7 @@ import uuid
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, AsyncIterator, Literal
+from urllib.parse import urlparse
 
 import httpx
 from fastapi import FastAPI, HTTPException, Request
@@ -36,6 +37,14 @@ class ChatCompletionRequest(BaseModel):
     max_tokens: int = Field(default=512, ge=1, le=4096)
     stream: bool = False
     bypass_cache: bool = False
+    thinking: dict[str, Any] | None = Field(
+        default=None,
+        description="Optional reasoning/thinking control forwarded to OpenAI-compatible reasoning models (e.g. {'type': 'disabled'}).",
+    )
+    include_reasoning: bool = Field(
+        default=False,
+        description="When True, forward delta.reasoning_content chunks in SSE stream alongside delta.content.",
+    )
     simulate_primary_failure: bool = Field(
         default=False,
         description="Deterministic chaos-testing switch (mock_mode only) to verify automatic fallback.",
@@ -111,24 +120,33 @@ class ServingGatewayService:
         messages: list[dict[str, str]],
         temperature: float,
         max_tokens: int,
-    ) -> AsyncIterator[str]:
+        thinking: dict[str, Any] | None = None,
+        include_reasoning: bool = False,
+    ) -> AsyncIterator[tuple[str, str]]:
         headers = {"Content-Type": "application/json"}
         if api_key:
             headers["Authorization"] = f"Bearer {api_key}"
-        payload = {
+        payload: dict[str, Any] = {
             "model": model,
             "messages": messages,
             "temperature": temperature,
             "max_tokens": max_tokens,
             "stream": True,
         }
+        if thinking is not None:
+            payload["thinking"] = thinking
         timeout = httpx.Timeout(
             connect=min(5.0, self.config.upstream_timeout_sec),
             read=self.config.upstream_timeout_sec,
             write=10.0,
             pool=5.0,
         )
-        async with httpx.AsyncClient(timeout=timeout) as client:
+        saw_content = False
+        saw_reasoning = False
+        last_finish_reason: str | None = None
+        host = (urlparse(base_url).hostname or "").lower()
+        use_env_proxy = host not in ("127.0.0.1", "localhost", "::1")
+        async with httpx.AsyncClient(timeout=timeout, trust_env=use_env_proxy) as client:
             async with client.stream("POST", f"{base_url}/chat/completions", headers=headers, json=payload) as resp:
                 if resp.status_code in (429, 500, 502, 503, 504):
                     raise RuntimeError(f"upstream HTTP {resp.status_code}")
@@ -141,16 +159,33 @@ class ServingGatewayService:
                     if body == "[DONE]":
                         break
                     chunk = json.loads(body)
-                    delta = ((chunk.get("choices") or [{}])[0].get("delta") or {}).get("content")
-                    if delta:
-                        yield str(delta)
+                    choice = (chunk.get("choices") or [{}])[0]
+                    if choice.get("finish_reason"):
+                        last_finish_reason = str(choice.get("finish_reason"))
+                    delta_obj = choice.get("delta") or {}
+                    r_tok = delta_obj.get("reasoning_content")
+                    if r_tok:
+                        saw_reasoning = True
+                        if include_reasoning:
+                            yield ("reasoning_content", str(r_tok))
+                    c_tok = delta_obj.get("content")
+                    if c_tok:
+                        saw_content = True
+                        yield ("content", str(c_tok))
+        if not saw_content:
+            if saw_reasoning:
+                raise RuntimeError(
+                    f"upstream_reasoning_exhausted_max_tokens (finish_reason={last_finish_reason}, "
+                    f"max_tokens={max_tokens}): increase max_tokens or pass thinking={{'type': 'disabled'}}"
+                )
+            raise RuntimeError(f"upstream_empty_stream (finish_reason={last_finish_reason})")
 
-    async def _stream_mock_tokens(self, text: str, *, route: str) -> AsyncIterator[str]:
+    async def _stream_mock_tokens(self, text: str, *, route: str) -> AsyncIterator[tuple[str, str]]:
         if self.config.mock_ttft_ms > 0:
             await asyncio.sleep(self.config.mock_ttft_ms / 1000.0)
         chunk_size = 10
         for idx in range(0, len(text), chunk_size):
-            yield text[idx : idx + chunk_size]
+            yield ("content", text[idx : idx + chunk_size])
             if self.config.mock_token_delay_ms > 0:
                 await asyncio.sleep(self.config.mock_token_delay_ms / 1000.0)
 
@@ -166,10 +201,10 @@ class ServingGatewayService:
         req: ChatCompletionRequest,
         *,
         client_id: str,
-    ) -> tuple[str, str, AsyncIterator[str], dict[str, str]]:
+    ) -> tuple[str, str, AsyncIterator[tuple[str, str]], dict[str, str]]:
         """
         Resolve route (cache -> primary -> fallback -> degraded) and return:
-        (route, model_used, async_token_iterator, response_headers)
+        (route, model_used, async_(kind, token)_iterator, response_headers)
         """
         t0 = time.perf_counter()
         rl = self.limiter.allow(client_id)
@@ -194,8 +229,14 @@ class ServingGatewayService:
         model_req = req.model or self.config.primary_model
         msg_dicts = [{"role": m.role, "content": m.content} for m in req.messages]
         prompt_tokens = sum(self._estimate_tokens(m["content"]) for m in msg_dicts)
-        cacheable = self.config.cache_enabled and (not req.bypass_cache) and req.temperature <= 0.2
-        cache_key = SQLiteTTLCache.make_key(model_req, msg_dicts, req.temperature, req.max_tokens)
+        cacheable = (
+            self.config.cache_enabled
+            and (not req.bypass_cache)
+            and (not req.include_reasoning)
+            and req.temperature <= 0.2
+        )
+        cache_extra = {"thinking": req.thinking} if req.thinking is not None else None
+        cache_key = SQLiteTTLCache.make_key(model_req, msg_dicts, req.temperature, req.max_tokens, extra=cache_extra)
 
         if cacheable:
             cached = self.cache.get(cache_key)
@@ -203,10 +244,10 @@ class ServingGatewayService:
                 cached_text = str(cached.get("text") or "")
                 cached_model = str(cached.get("model") or model_req)
 
-                async def _cached_iter() -> AsyncIterator[str]:
+                async def _cached_iter() -> AsyncIterator[tuple[str, str]]:
                     ttft_ms = (time.perf_counter() - t0) * 1000.0
                     for i in range(0, len(cached_text), 24):
-                        yield cached_text[i : i + 24]
+                        yield ("content", cached_text[i : i + 24])
                     self.metrics.record(
                         route="cache",
                         ttft_ms=ttft_ms,
@@ -229,10 +270,11 @@ class ServingGatewayService:
         # Decide upstream route with circuit breaker + automatic fallback
         chosen_route = "primary"
         chosen_model = model_req
-        first_chunk: str | None = None
-        upstream_gen: AsyncIterator[str] | None = None
+        first_chunk: tuple[str, str] | None = None
+        upstream_gen: AsyncIterator[tuple[str, str]] | None = None
+        fallback_reason: str | None = None
 
-        async def _try_primary() -> AsyncIterator[str]:
+        async def _try_primary() -> AsyncIterator[tuple[str, str]]:
             if not self.primary_cb.allow_request():
                 raise RuntimeError("primary circuit breaker OPEN")
             if self.config.mock_mode:
@@ -248,9 +290,11 @@ class ServingGatewayService:
                 messages=msg_dicts,
                 temperature=req.temperature,
                 max_tokens=req.max_tokens,
+                thinking=req.thinking,
+                include_reasoning=req.include_reasoning,
             )
 
-        async def _try_fallback() -> AsyncIterator[str]:
+        async def _try_fallback() -> AsyncIterator[tuple[str, str]]:
             if not self.fallback_cb.allow_request():
                 raise RuntimeError("fallback circuit breaker OPEN")
             if self.config.mock_mode:
@@ -264,6 +308,8 @@ class ServingGatewayService:
                 messages=msg_dicts,
                 temperature=req.temperature,
                 max_tokens=req.max_tokens,
+                thinking=req.thinking,
+                include_reasoning=req.include_reasoning,
             )
 
         # Prime first token BEFORE returning HTTP 200 so upstream failures cleanly trigger fallback!
@@ -274,7 +320,8 @@ class ServingGatewayService:
             self.primary_cb.record_success()
             chosen_route = "primary"
             chosen_model = model_req
-        except Exception:
+        except Exception as primary_exc:
+            fallback_reason = self.metrics.record_upstream_error("primary", primary_exc)
             self.primary_cb.record_failure()
             try:
                 gen_fb = await _try_fallback()
@@ -283,42 +330,54 @@ class ServingGatewayService:
                 self.fallback_cb.record_success()
                 chosen_route = "fallback"
                 chosen_model = self.config.fallback_model
-            except Exception:
+            except Exception as fallback_exc:
+                fb_err = self.metrics.record_upstream_error("fallback", fallback_exc)
+                fallback_reason = f"primary={fallback_reason}; fallback={fb_err}"
                 self.fallback_cb.record_failure()
                 chosen_route = "degraded"
                 chosen_model = "deterministic-fallback"
-                first_chunk = "当前主/备模型均触发限流或超时，网关已安全熔断降级，请稍后重试。"
+                first_chunk = ("content", "当前主/备模型均触发限流或超时，网关已安全熔断降级，请稍后重试。")
                 upstream_gen = None
 
         ttft_ms = (time.perf_counter() - t0) * 1000.0
 
-        async def _wrapped_stream() -> AsyncIterator[str]:
-            chunks: list[str] = []
+        async def _wrapped_stream() -> AsyncIterator[tuple[str, str]]:
+            content_chunks: list[str] = []
+            reasoning_chunks: list[str] = []
             had_error = False
             try:
                 if first_chunk is not None:
-                    chunks.append(first_chunk)
+                    if first_chunk[0] == "content":
+                        content_chunks.append(first_chunk[1])
+                    else:
+                        reasoning_chunks.append(first_chunk[1])
                     yield first_chunk
                 if upstream_gen is not None:
-                    async for tok in upstream_gen:
-                        chunks.append(tok)
-                        yield tok
-            except Exception:
+                    async for kind, tok in upstream_gen:
+                        if kind == "content":
+                            content_chunks.append(tok)
+                        else:
+                            reasoning_chunks.append(tok)
+                        yield (kind, tok)
+            except Exception as stream_exc:
                 had_error = True
                 if chosen_route == "primary":
+                    self.metrics.record_upstream_error("primary", stream_exc)
                     self.primary_cb.record_failure()
                 elif chosen_route == "fallback":
+                    self.metrics.record_upstream_error("fallback", stream_exc)
                     self.fallback_cb.record_failure()
                 tail = "\n[网关提示：上游流式中断，已安全截断]"
-                chunks.append(tail)
-                yield tail
+                content_chunks.append(tail)
+                yield ("content", tail)
             finally:
-                full_text = "".join(chunks)
-                comp_tokens = self._estimate_tokens(full_text)
+                full_content = "".join(content_chunks)
+                full_all = full_content + "".join(reasoning_chunks)
+                comp_tokens = self._estimate_tokens(full_all) if full_all else 1
                 total_tok = prompt_tokens + comp_tokens
                 cost = 0.0 if chosen_route == "degraded" else self._estimate_cost(total_tok)
-                if cacheable and (not had_error) and chosen_route in ("primary", "fallback") and full_text:
-                    self.cache.set(cache_key, {"text": full_text, "model": chosen_model})
+                if cacheable and (not had_error) and chosen_route in ("primary", "fallback") and full_content:
+                    self.cache.set(cache_key, {"text": full_content, "model": chosen_model})
                 self.metrics.record(
                     route=chosen_route,
                     ttft_ms=ttft_ms,
@@ -328,16 +387,20 @@ class ServingGatewayService:
                     error=had_error,
                 )
 
+        resp_headers = {
+            "X-Cache": "MISS",
+            "X-Upstream-Route": chosen_route,
+            "X-Model-Used": chosen_model,
+            "X-RateLimit-Remaining": str(rl.remaining),
+        }
+        if fallback_reason and chosen_route in ("fallback", "degraded"):
+            resp_headers["X-Gateway-Fallback-Reason"] = fallback_reason[:160]
+
         return (
             chosen_route,
             chosen_model,
             _wrapped_stream(),
-            {
-                "X-Cache": "MISS",
-                "X-Upstream-Route": chosen_route,
-                "X-Model-Used": chosen_model,
-                "X-RateLimit-Remaining": str(rl.remaining),
-            },
+            resp_headers,
         )
 
 
@@ -386,14 +449,15 @@ def create_app(config: GatewayConfig | None = None) -> FastAPI:
 
         if req.stream:
             async def sse_gen() -> AsyncIterator[str]:
-                async for tok in tok_iter:
+                async for kind, tok in tok_iter:
+                    delta_payload = {"reasoning_content": tok} if kind == "reasoning_content" else {"content": tok}
                     frame = {
                         "id": req_id,
                         "object": "chat.completion.chunk",
                         "created": created,
                         "model": model_used,
                         "gateway_route": route,
-                        "choices": [{"index": 0, "delta": {"content": tok}, "finish_reason": None}],
+                        "choices": [{"index": 0, "delta": delta_payload, "finish_reason": None}],
                     }
                     yield f"data: {json.dumps(frame, ensure_ascii=False)}\n\n"
                 end_frame = {
@@ -410,11 +474,18 @@ def create_app(config: GatewayConfig | None = None) -> FastAPI:
             return StreamingResponse(sse_gen(), media_type="text/event-stream", headers=headers)
 
         parts: list[str] = []
-        async for tok in tok_iter:
-            parts.append(tok)
+        reasoning_parts: list[str] = []
+        async for kind, tok in tok_iter:
+            if kind == "reasoning_content":
+                reasoning_parts.append(tok)
+            else:
+                parts.append(tok)
         full_text = "".join(parts)
         prompt_tok = sum(svc._estimate_tokens(m.content) for m in req.messages)
-        comp_tok = svc._estimate_tokens(full_text)
+        comp_tok = svc._estimate_tokens(full_text + "".join(reasoning_parts))
+        msg_obj: dict[str, Any] = {"role": "assistant", "content": full_text}
+        if reasoning_parts:
+            msg_obj["reasoning_content"] = "".join(reasoning_parts)
         body = {
             "id": req_id,
             "object": "chat.completion",
@@ -424,7 +495,7 @@ def create_app(config: GatewayConfig | None = None) -> FastAPI:
             "choices": [
                 {
                     "index": 0,
-                    "message": {"role": "assistant", "content": full_text},
+                    "message": msg_obj,
                     "finish_reason": "stop",
                 }
             ],

@@ -21,3 +21,21 @@
 1. **异步并发扩展性**：从 1 并发扩展到 64 并发时，事件循环无阻塞，失败率保持 **0%**，吞吐随并发平滑放大。
 2. **热点缓存收益**：在 32 并发 40% 重复提问场景下，SQLite WAL TTL 缓存直接把命中请求的首字耗时压至毫秒级并显著抬升整体吞吐，且零上游 Token 消耗。
 3. **零感知故障切换**：在 32 并发主模型全量注入超时故障时，网关在吐出 HTTP 200 前完成首字探活 + 熔断器触发（连续 3 次失败即 `OPEN`），全部 96 个请求无缝切换至备用上游（Fallback），**业务侧错误率 0%**。
+
+## 三、真实大模型实弹端到端验证（Live-Fire · 2026-12-27）
+
+为避免「仅靠 Mock 绿灯掩盖真实协议问题」，在关闭 `mock_mode=False` 后直接对接真实公网推理 API（`https://api.deepseek.com/v1`，`deepseek-flash`）完成 5 项实弹冒烟验证：
+
+| 实弹场景 | 实测结果 | 首字 TTFT | 总耗时 E2E | 关键响应头 / 状态 |
+| :--- | :---: | :---: | :---: | :--- |
+| ① 主链路真流式直连（`thinking: disabled`） | **200 OK · 18 块 SSE** | **299.1 ms** | 496.2 ms | `X-Upstream-Route: primary`, `X-Cache: MISS`, `[DONE]` |
+| ② 同问二次命中 SQLite WAL 缓存 | **200 OK · 零上游调用** | **8.0 ms**（提速 37×） | 8.4 ms | `X-Upstream-Route: cache`, `X-Cache: HIT` |
+| ③ 单户突发超限触发令牌桶限流 | **429 Too Many Requests** | — | 7.5 ms | `Retry-After: 4` |
+| ④ 推理思考模型流式（`include_reasoning=true`） | **200 OK · 355 思考 + 14 正文** | **355.9 ms** | 2491.6 ms | 真实透传 `delta.reasoning_content` 与 `delta.content` |
+| ⑤ 主上游死端口（`127.0.0.1:19999`）→ 自动切真 DeepSeek 备线 | **200 OK · 0 业务报错** | 2568.0 ms（含系统 TCP 拒连） | 2786.4 ms | `X-Upstream-Route: fallback`，`primary` 熔断器切 `OPEN`，`X-Gateway-Fallback-Reason: ConnectError` |
+
+### 实弹直接抓出并修复的 2 处真实生产隐患
+1. **思考模型 `reasoning_content` 耗尽 `max_tokens` 误熔断**：真实推理模型会先吐 `delta.reasoning_content` 且 `content=null`，此前仅读 `delta.content` 导致 `StopAsyncIteration` 被误判为上游宕机并静默吞掉异常。已修复：支持透传 `thinking` 参数与 `include_reasoning` 流式输出，并在 `/metrics` 与 `X-Gateway-Fallback-Reason` 中输出**脱敏后的真实上游报错**（自动遮蔽 `Bearer` / `sk-` 密钥）。
+2. **本地回环上游被系统代理劫持**：当本机存在 `HTTP_PROXY` 时，访问 `http://127.0.0.1:8000/v1`（本地 vLLM）默认经代理绕行并返回慢速 `502`。已修复：对 `127.0.0.1` / `localhost` / `::1` 自动禁用环境变量代理（`trust_env=False`）。
+
+> **诚实边界声明**：以上已实弹验证网关异步 SSE 协议、真实公网推理模型对接、SQLite WAL 缓存、限流与熔断自动降级全链路；**真实 Linux GPU 单卡（如 RTX 4090）跑 `vLLM` 并发吞吐**需待接入 GPU 环境后按同目录 `docker-compose.vllm.yml` + `locustfile.py` 实测补录。

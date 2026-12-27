@@ -183,3 +183,44 @@ def test_rag_stream_bridge_grounded_and_refusal() -> None:
         assert meta["type"] == "meta"
         assert len(meta["citations"]) >= 1
         client.app.state.gateway.cache.close()
+
+
+def test_upstream_error_sanitization_and_fallback_header() -> None:
+    with tempfile.TemporaryDirectory() as td:
+        client = _make_client(td, circuit_fail_threshold=2)
+        svc = client.app.state.gateway
+        fake_tok = "sk-" + "dummyTestToken"
+        scrubbed = svc.metrics.record_upstream_error(
+            "primary",
+            RuntimeError(f"auth failed for Bearer {fake_tok}"),
+        )
+        assert "dummyTestToken" not in scrubbed
+        assert "***" in scrubbed
+
+        r = client.post(
+            "/v1/chat/completions",
+            json={
+                "messages": [{"role": "user", "content": "check fallback reason header"}],
+                "stream": False,
+                "simulate_primary_failure": True,
+            },
+            headers={"X-Client-ID": "diag-u1"},
+        )
+        assert r.status_code == 200
+        assert r.headers["X-Upstream-Route"] == "fallback"
+        assert "TimeoutError" in r.headers.get("X-Gateway-Fallback-Reason", "")
+        m = client.get("/metrics").json()
+        assert "TimeoutError" in (m.get("last_primary_error") or "")
+        client.app.state.gateway.cache.close()
+
+
+def test_thinking_param_separates_cache_keys() -> None:
+    k_default = SQLiteTTLCache.make_key("deepseek-flash", [{"role": "user", "content": "hi"}], 0.0, 128)
+    k_no_think = SQLiteTTLCache.make_key(
+        "deepseek-flash",
+        [{"role": "user", "content": "hi"}],
+        0.0,
+        128,
+        extra={"thinking": {"type": "disabled"}},
+    )
+    assert k_default != k_no_think
