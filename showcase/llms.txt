@@ -7,6 +7,7 @@
 - [Home & Interactive RAG Sandbox](https://fire-hogwarts.top/): Live offline-reproducible RAG preview comparing vector-only vs. hybrid + rerank retrieval, service boundaries, transparent pricing, and 1-page scope brief generator.
 - [StoryUI Agent Live Demo (Surgical AST Local-Patch UI Generator)](https://fire-hogwarts.top/demo/story-ui/): Live interactive generative-UI agent that analyzes custom JSON story settings, renders 3 contrasting visual-novel game themes (Dark Gothic, Cyberpunk Neon, Oriental Ink-Wash), and executes real DeepSeek surgical node-level JSON patches with 8-node SHA-256 immutability audit, undo/redo stack, and 390x844 mobile viewport verification.
 - [AI Tech Due Diligence Public Sample (2026 Full-Duplex Voice AI Scorecard)](https://fire-hogwarts.top/tech-due-diligence.html): 4-dimension quantitative scorecard (license compliance, deployment/hidden cost, first-hand community evidence, hype debunking) comparing 7 full-duplex voice AI routes with 40+ primary sources and 10 acceptance test scenarios.
+- [Deep-Dive Technical Write-ups (Published Benchmarks)](https://dev.to/fire_hogwarts/why-i-ditched-heavy-rag-frameworks-atomic-tables-50-question-eval-100-recall5-and-a-265-rps-5co3): English architectural walkthrough on DEV Community; Chinese deep-dive on [Tencent Cloud Developer](https://cloud.tencent.com/developer/article/2823857).
 
 ## Open-Source Engineering Repositories
 
