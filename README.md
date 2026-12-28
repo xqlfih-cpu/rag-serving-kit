@@ -1,13 +1,24 @@
 # rag-serving-kit
 
-面向真实商业交付与工程评测的轻量级 **AI 知识库（RAG）+ 高并发流式网关（vLLM）+ 结构化微调（QLoRA）** 端到端实战底座。
+**单仓一体化的开源轻量级企业私有知识库 RAG + 高并发异步流式网关（FastAPI/vLLM）实战底座** —— 原生同时解决 **① 表格切碎（原子表格父子分块）+ ② 幻觉拒答（前置确定性门禁 + 后置引文白名单）+ ③ 固定 50 题量化消融评测（Recall@5 100%）+ ④ 高并发 FastAPI 异步 SSE 流式网关（265.9 RPS / 299ms 实弹 TTFT / 8ms 缓存命中 / 熔断降级）+ ⑤ 零重框架私有化部署**。
 
 - **在线交互演示与定制主页**：https://fire-hogwarts.top/ （GitHub Pages 镜像：https://xqlfih-cpu.github.io/rag-serving-kit/）
+- **在线可玩 StoryUI Agent Demo（8 节点 AST 局部无损 Patch）**：https://fire-hogwarts.top/demo/story-ui/
 - **AI 技术选型尽调评分卡（公开咨询样板）**：https://fire-hogwarts.top/tech-due-diligence.html （GitHub Pages 镜像：https://xqlfih-cpu.github.io/rag-serving-kit/tech-due-diligence.html）
 - **配套开源多 Agent 工程指挥台骨架**：https://github.com/xqlfih-cpu/agent-workbench-kit （手机遥控派活 + Worktree 隔离 + Diff 审批 + 急停与额度雷达）
 - **零重框架黑盒**：不依赖 LangChain / LlamaIndex，核心检索、分块、融合、拒答、限流、校验全部确定性可测。
-- **数据说话**：每个模块均附独立自动化评测/压测脚本与可复现对比报告。
+- **数据说话**：每个模块均附独立自动化评测/压测脚本、真实模型实弹基准与可复现对比报告。
 - **合规声明**：内置演示语料全部为公开法律法规与通用职场常识，不含任何企业专有数据。
+
+## 为什么不用 4 个重框架硬拼？（五合一工程清单）
+
+| 企业 RAG 落地痛点 | 传统套壳方案常见翻车点 | `rag-serving-kit` 单仓原生解法 | 可复现实测结果 |
+| :--- | :--- | :--- | :--- |
+| **1. 表格被按字符切碎** | 固定字数切块破坏表头与行列关系 | `01_rag_engine/ingest.py` Markdown 标题树 + 原子表格保结构 + 父子分块（子块召回、父块生成） | 42 题 Recall@5 **100.0%** |
+| **2. 精确条款搜不到** | 纯向量对精确编号/专有名词失灵 | `01_rag_engine/retriever.py` BM25 + 向量 RRF 融合 + 绝对饱和定标 + 交叉精排 | MRR@5 **0.976**，要点命中 **97.6%** |
+| **3. 库外问题爱胡编** | 只靠 Prompt 叮嘱「不要编造」 | 前置 `min_retrieval_score=0.22` 确定性拒答（1.6ms / 0 Token）+ 后置引文白名单硬校验 | 库外拒答 **100.0% (8/8)**，引文溯源 **100.0%** |
+| **4. 换策略全靠体感** | 没固定测试集、改完不知好坏 | `01_rag_engine/eval/run_eval.py` 50 题黄金集一键跑三组同口径消融（支持离线/在线双模式） | 50 题在线实测总费 **¥0.2218**（单次 **¥0.0044**） |
+| **5. 高并发/慢响应/单点挂** | 同步阻塞、8–12s 无首字、上游超时即 500 | `02_serving_gateway/` FastAPI 异步 SSE 网关 + SQLite WAL TTL 缓存 + 令牌桶限流 + 3 态熔断自动切备线 | 32 并发 **265.9 RPS**；DeepSeek V4.1 实弹 **299.1ms TTFT** / **8.0ms 缓存命中** / 死主线 **100% 自动降级** |
 
 ## 50 题真大模型在线实测（2026-12-26 · `deepseek-flash`）
 
@@ -23,8 +34,8 @@
 
 | 模块 | 状态 | 核心能力 | 验收产物 |
 | :--- | :--- | :--- | :--- |
-| `01_rag_engine/` | **已完成 W1 封板** | Markdown 标题树 + 原子表格父子分块、BM25 + 向量 RRF 混合检索、绝对饱和定标、Rerank 精排、前置硬拒答 + 后置引文白名单、50 题在线/离线消融评测 | `eval_report_online.md`、`pytest` 7/7 全绿 |
-| `02_serving_gateway/` | **已完成 W2 封板** | FastAPI 异步 SSE 代理（OpenAI 兼容 + RAG 桥接）、按租户 Token 桶限流、SQLite WAL TTL 缓存、3 态熔断器 + 主备自动降级、日预算熔断、单卡 4090 vLLM Compose 编排 | [`gateway_benchmark.md`](02_serving_gateway/loadtest/gateway_benchmark.md)（32 并发 265.9 RPS / 故障 100% 降级 0 错误）、`pytest` 7/7 全绿 |
+| `01_rag_engine/` | **已完成 W1 封板** | Markdown 标题树 + 原子表格父子分块、BM25 + 向量 RRF 混合检索、绝对饱和定标、Rerank 精排、前置硬拒答 + 后置引文白名单、50 题在线/离线消融评测 | `eval_report_online.md`、`pytest` 全绿 |
+| `02_serving_gateway/` | **已完成 W2 实弹封板** | FastAPI 异步 SSE 代理（OpenAI 兼容 + RAG 桥接 + 推理思考流 `reasoning_content` 支持）、回环免代理直连、按租户 Token 桶限流、SQLite WAL TTL 缓存、3 态熔断器 + 主备自动降级、日预算熔断、单卡 4090 vLLM Compose 编排 | [`gateway_benchmark.md`](02_serving_gateway/loadtest/gateway_benchmark.md)（32 并发 265.9 RPS + 5 枪 DeepSeek V4.1 实弹 299.1ms TTFT / 8.0ms 缓存命中）、`pytest` **16/16 全绿** |
 | `03_lora_finetune/` | 待开工（W3） | 脱敏结构化条款抽取数据管线、LLaMA-Factory QLoRA 微调、Base 7B vs QLoRA 7B vs 云端 API 三方横评 | `finetune_roi_report.md` |
 
 ## 快速启动（01_rag_engine）
