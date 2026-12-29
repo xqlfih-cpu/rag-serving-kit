@@ -1,0 +1,54 @@
+### LLaMA-Factory QLoRA Training Config — Single RTX 4090 (24GB VRAM)
+### Target: Qwen2.5-7B-Instruct structured Chinese labor-law clause extraction
+### Estimated wall-clock time on AutoDL RTX 4090: ~15–22 min (~¥1.5–¥3 GPU cost)
+
+### Model
+model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+quantization_bit: 4
+quantization_method: bitsandbytes
+double_quantization: true
+quantization_type: nf4
+trust_remote_code: true
+
+### Method
+stage: sft
+do_train: true
+finetuning_type: lora
+lora_rank: 16
+lora_alpha: 32
+lora_dropout: 0.05
+lora_target: all
+
+### Dataset (points directly to 03_lora_finetune/data/)
+dataset_dir: 03_lora_finetune/data
+dataset: labor_clause_train
+eval_dataset: labor_clause_val
+template: qwen
+cutoff_len: 1024
+overwrite_cache: true
+preprocessing_num_workers: 4
+
+### Output
+output_dir: 03_lora_finetune/saves/qwen25-7b-labor-qlora
+logging_steps: 10
+save_steps: 50
+eval_steps: 50
+plot_loss: true
+overwrite_output_dir: true
+
+### Train Hyperparameters
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 4
+learning_rate: 1.5e-4
+num_train_epochs: 3.0
+lr_scheduler_type: cosine
+warmup_ratio: 0.1
+bf16: true
+ddp_timeout: 180000000
+
+### Eval & Best Checkpoint Selection
+per_device_eval_batch_size: 4
+eval_strategy: steps
+load_best_model_at_end: true
+metric_for_best_model: eval_loss
+greater_is_better: false

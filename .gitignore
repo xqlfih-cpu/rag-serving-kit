@@ -11,4 +11,7 @@ venv/
 01_rag_engine/data/index/
 02_serving_gateway/reports/*.raw.json
 03_lora_finetune/outputs/
+03_lora_finetune/saves/
+03_lora_finetune/exports/
+03_lora_finetune/eval_results/offline_smoke.json
 .DS_Store

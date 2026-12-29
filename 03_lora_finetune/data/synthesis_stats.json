@@ -1,0 +1,19 @@
+{
+  "seed": 20261229,
+  "raw_generated": 1202,
+  "validated_unique": 1000,
+  "dedup_dropped": 1,
+  "rejected_validation": 0,
+  "category_counts": {
+    "工时与加班费": 138,
+    "解除与经济补偿": 159,
+    "试用期": 164,
+    "社保与入职合规": 131,
+    "劳动争议与仲裁": 104,
+    "书面合同与双倍工资": 43,
+    "年休假与医疗期": 120,
+    "竞业限制与服务期": 141
+  },
+  "compliant_count": 327,
+  "non_compliant_count": 673
+}

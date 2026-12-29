@@ -1,0 +1,13 @@
+### Merge QLoRA Adapter back into full-precision BF16 model for vLLM serving
+### Note: Do NOT pass quantization_bit when exporting merged weights.
+
+model_name_or_path: Qwen/Qwen2.5-7B-Instruct
+adapter_name_or_path: 03_lora_finetune/saves/qwen25-7b-labor-qlora
+template: qwen
+finetuning_type: lora
+trust_remote_code: true
+
+export_dir: 03_lora_finetune/exports/qwen25-7b-labor-merged
+export_size: 4
+export_device: auto
+export_legacy_format: false
