@@ -37,7 +37,7 @@
 | :--- | :--- | :--- | :--- |
 | `01_rag_engine/` | **已完成 W1 封板** | Markdown 标题树 + 原子表格父子分块、BM25 + 向量 RRF 混合检索、绝对饱和定标、Rerank 精排、前置硬拒答 + 后置引文白名单、50 题在线/离线消融评测 | `eval_report_online.md`、`pytest` 全绿 |
 | `02_serving_gateway/` | **已完成 W2 实弹封板** | FastAPI 异步 SSE 代理（OpenAI 兼容 + RAG 桥接 + 推理思考流 `reasoning_content` 支持）、回环免代理直连、按租户 Token 桶限流、SQLite WAL TTL 缓存、3 态熔断器 + 主备自动降级、日预算熔断、单卡 4090 vLLM Compose 编排 | [`gateway_benchmark.md`](02_serving_gateway/loadtest/gateway_benchmark.md)（32 并发 265.9 RPS + 5 枪 DeepSeek V4.1 实弹 299.1ms TTFT / 8.0ms 缓存命中）、`pytest` **16/16 全绿** |
-| `03_lora_finetune/` | **W3 无卡底座 + 云端基线已就绪** | 脱敏条款合成与 Pydantic v2 强校验去重、零泄漏 800/100/100 分层切分、LLaMA-Factory QLoRA 24G/8G 双配置与 AutoDL 4090 一键脚本、四维横评引擎（`deepseek-chat` 100 题实弹 95.0% 合法 / 86.2% Macro / ¥13.67/万次） | [`finetune_roi_report.md`](03_lora_finetune/finetune_roi_report.md)、`pytest` **20/20 全绿**（4090 GPU 实跑待周末一键补齐） |
+| `03_lora_finetune/` | **已完成 W3 上卡实弹封板** | 脱敏条款合成与 Pydantic v2 跨字段强校验、零泄漏 800/100/100 切分、纯 PyTorch/PEFT BF16 LoRA 脚本（`train_eval_peft.py`）+ LLaMA-Factory 24G/8G 双配置、四维三方横评引擎 | [`finetune_roi_report.md`](03_lora_finetune/finetune_roi_report.md)（**Base 7B `89.0% / 60.3%`** → **DeepSeek `95.0% / 86.2%`** → **LoRA 7B `100.0% / 99.2%`**，4.6 分钟收敛）、`pytest` **20/20 全绿** |
 
 ## 快速启动（01_rag_engine）
 

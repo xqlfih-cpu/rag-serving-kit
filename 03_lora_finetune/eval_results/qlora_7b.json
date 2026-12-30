@@ -1,0 +1,35 @@
+{
+  "summary": {
+    "endpoint_name": "BF16 LoRA Qwen2.5-7B",
+    "model": "Qwen2.5-7B-Instruct+LoRA",
+    "mode": "live",
+    "hardware": "1x NVIDIA RTX PRO 6000 Blackwell (96GB, PyTorch 2.8.0+cu128, BF16 unmerged PEFT r=16/alpha=32, batch_size=16)",
+    "training": {
+      "trainable_params": 40370176,
+      "all_params": 7655986688,
+      "trainable_pct": 0.5273,
+      "epochs": 3,
+      "steps": 150,
+      "train_wall_sec": 275.7,
+      "val_loss_by_epoch": [0.0159, 0.0023, 0.0010]
+    },
+    "evaluated_at": "2026-12-30T21:24:13+08:00",
+    "sample_count": 100,
+    "json_valid_rate": 1.0,
+    "category_acc": 1.0,
+    "is_compliant_acc": 0.98,
+    "risk_level_acc": 0.98,
+    "statutory_limit_score": 1.0,
+    "legal_basis_score": 1.0,
+    "macro_field_score": 0.992,
+    "latency_mean_ms": 5033.2,
+    "latency_p50_ms": 5053.3,
+    "latency_p95_ms": 5352.9,
+    "wall_clock_total_sec": 34.7,
+    "total_prompt_tokens": 40801,
+    "total_completion_tokens": 12187,
+    "actual_run_cost_rmb": 0.0,
+    "cost_per_10k_rmb": 8.74,
+    "error_breakdown": {}
+  }
+}
